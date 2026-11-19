@@ -3,8 +3,8 @@
 Reproducibility code for:
 
 > Xu, J., Tu, W. & Xu, J. "Effective dimensionality governs when combinatorial design
-> landscapes compress into interpretable laws." *Patterns* (Cell Press), 2026 (in
-> submission).
+> landscapes compress into interpretable laws." *Digital Discovery*, 2026 (under
+> revision).
 
 - **Data (Zenodo):** [10.5281/zenodo.21238983](https://doi.org/10.5281/zenodo.21238983)
 - **ProteinGym source subset (Zenodo):** [10.5281/zenodo.15293562](https://doi.org/10.5281/zenodo.15293562)

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "cdl"
 version = "0.1.0"
-description = "Compressible design laws: reproducibility code for Xu et al. (Patterns)"
+description = "Compressible design laws: reproducibility code for Xu et al. (Digital Discovery)"
 requires-python = ">=3.9"
 dependencies = ["numpy", "scipy", "pandas", "scikit-learn"]
 
