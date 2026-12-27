@@ -12,7 +12,7 @@ be read before running anything.
 |---|---|
 | Repository | `https://github.com/lystoris/compressible-design-laws` |
 | Release | `v1.1.0` — the revised submission |
-| Commit | recorded in §8 below, and pinned by the tag: `git rev-parse v1.1.0` |
+| Commit | whichever commit `v1.1.0` tags; resolve it with `git rev-parse v1.1.0^{commit}` |
 | Code DOI | minted from the GitHub release; cited in the Data Availability Statement |
 | Data DOI | `10.5281/zenodo.21238983` |
 | ProteinGym source | `10.5281/zenodo.15293562` |
@@ -261,8 +261,8 @@ the Supplementary Information prints.
 
 ## 8. Release record — author actions
 
-1. Commit this revision and cut `v1.1.0`. *(Record the commit SHA here once the tag is
-   pushed; the tag pins it either way.)*
+1. Push `main` and cut `v1.1.0` on its tip. The tag, not a SHA written into this
+   file, is the pin: a SHA cannot name the commit that contains it.
 2. Publish the release to Zenodo through the GitHub integration.
 3. Record the version DOI and the concept, all-versions DOI.
 4. Put both in the Data Availability Statement. The editor requires DOIs for the most
