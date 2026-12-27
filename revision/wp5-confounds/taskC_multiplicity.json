@@ -1,0 +1,14 @@
+{
+  "n_estimands_registered": 27,
+  "n_confirmatory": 19,
+  "n_confirmatory_with_a_pvalue": 10,
+  "n_descriptive_pooled": 8,
+  "n_confound_controlled": 11,
+  "largest_confirmatory_p": 0.0507589848203035,
+  "all_survive_holm_at_0p05": false,
+  "marginal_confirmatory_estimands": [
+    "C4",
+    "C1",
+    "C2"
+  ]
+}

@@ -1,0 +1,14 @@
+id,group,nom_d,eff_d,r2_law,r2_bb,N
+beta-carotene,positive,3,1.25,0.92,0.975,32
+tryptophan,negative,5,3.37,-0.269,0.133,307
+limonene,negative,9,5.55,0.39,0.625,30
+isoprenol,negative,121,12.1,0.432,0.449,401
+jervis-RBS,negative,14,3.52,0.54,0.577,60
+vanlent-pCA,negative,19,5.74,0.493,0.513,403
+vanlent-simulator,simulator,7,2.88,0.631,0.871,2000
+poelwijk,keystone,13,3.05,0.243,0.939,2000
+gb1,contrast,4,3.92,0.03,0.211,2000
+avgfp,positive,233,84.13,0.091,0.316,2000
+aav,contrast,28,23.61,0.221,0.532,2000
+smanski-nif,positive,115,49.13,0.04,-0.017,80
+pca-paperA,positive,5,2.08,0.38,0.69,91

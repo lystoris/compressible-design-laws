@@ -1,0 +1,13 @@
+stream,axis,traj,rho,n
+ProteinGym,effective d,t1,-0.8823467982275557,66
+ProteinGym,nominal d,t1,0.3384354193671472,66
+curated panel,effective d,t1,-0.6950224732143763,12
+curated panel,nominal d,t1,0.5362061511060897,12
+ProteinGym,effective d,t2,-0.8840992863709852,66
+ProteinGym,nominal d,t2,0.3522562605195289,66
+curated panel,effective d,t2,-0.5607075940141474,12
+curated panel,nominal d,t2,0.4515615295260281,12
+ProteinGym,effective d,t3,-0.865785850191545,66
+ProteinGym,nominal d,t3,0.3018135417749666,66
+curated panel,effective d,t3,-0.6698575942908741,12
+curated panel,nominal d,t3,0.5647719990759333,12

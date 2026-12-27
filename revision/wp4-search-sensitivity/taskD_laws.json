@@ -1,0 +1,1498 @@
+{
+ "beta-carotene": {
+  "whole": {
+   "law": "+129 +132*C -4.8e-05*C/B +21.9*A*C",
+   "terms": [
+    "C",
+    "C/B",
+    "A*C"
+   ],
+   "kinds": [
+    "linear",
+    "ratio",
+    "product"
+   ],
+   "nodes": 10,
+   "n_vars": 3,
+   "train_r2": 0.968901487619698
+  },
+  "folds": [
+   {
+    "fold": 0,
+    "law": "+121 +138*C -5.07e-05*C/B +20.3*A*C",
+    "terms": [
+     "C",
+     "C/B",
+     "A*C"
+    ],
+    "kinds": [
+     "linear",
+     "ratio",
+     "product"
+    ],
+    "nodes": 10,
+    "train_r2": 0.9677517732417935
+   },
+   {
+    "fold": 1,
+    "law": "+28.2 +148*C +119*A*B -23.5*B^2",
+    "terms": [
+     "C",
+     "A*B",
+     "B^2"
+    ],
+    "kinds": [
+     "linear",
+     "product",
+     "square"
+    ],
+    "nodes": 10,
+    "train_r2": 0.9658120597016073
+   },
+   {
+    "fold": 2,
+    "law": "+126 +87.3*C +31.8*B*C +21.7*A*C",
+    "terms": [
+     "C",
+     "B*C",
+     "A*C"
+    ],
+    "kinds": [
+     "linear",
+     "product",
+     "product"
+    ],
+    "nodes": 10,
+    "train_r2": 0.9809265167380985
+   },
+   {
+    "fold": 3,
+    "law": "+98.2 +141*C +70.4*A*B -2.75e-05*C/B",
+    "terms": [
+     "C",
+     "A*B",
+     "C/B"
+    ],
+    "kinds": [
+     "linear",
+     "product",
+     "ratio"
+    ],
+    "nodes": 10,
+    "train_r2": 0.9602749518039353
+   },
+   {
+    "fold": 4,
+    "law": "+96.6 +145*C +65.1*A*B -3.06e-05*C/B",
+    "terms": [
+     "C",
+     "A*B",
+     "C/B"
+    ],
+    "kinds": [
+     "linear",
+     "product",
+     "ratio"
+    ],
+    "nodes": 10,
+    "train_r2": 0.9612964424742191
+   }
+  ],
+  "library": "inter_nl",
+  "eff_d": 1.26,
+  "r2_oof": 0.9198589664441332
+ },
+ "pca-paperA": {
+  "whole": {
+   "law": "+0.0504 +0.0735*f5=p7_C4H -0.0634*f1=p1_ENO2*f3=p11_ARO7 +0.0345*f4=p5_PAL1*f5=p7_C4H",
+   "terms": [
+    "f5=p7_C4H",
+    "f1=p1_ENO2*f3=p11_ARO7",
+    "f4=p5_PAL1*f5=p7_C4H"
+   ],
+   "kinds": [
+    "linear",
+    "product",
+    "product"
+   ],
+   "nodes": 10,
+   "n_vars": 4,
+   "train_r2": 0.7298522531096583
+  },
+  "folds": [
+   {
+    "fold": 0,
+    "law": "+0.0489 +0.106*f5=p7_C4H -0.0933*f1=p1_ENO2*f2=p4_AROL -0.0665*f2=p9_AROL*f5=p7_C4H",
+    "terms": [
+     "f5=p7_C4H",
+     "f1=p1_ENO2*f2=p4_AROL",
+     "f2=p9_AROL*f5=p7_C4H"
+    ],
+    "kinds": [
+     "linear",
+     "product",
+     "product"
+    ],
+    "nodes": 10,
+    "train_r2": 0.7635007913617715
+   },
+   {
+    "fold": 1,
+    "law": "+0.0479 +0.102*f5=p7_C4H -0.122*f1=p1_ENO2*f3=p11_ARO7 +0.0717*f1=p1_ENO2*f4=p2_PAL1",
+    "terms": [
+     "f5=p7_C4H",
+     "f1=p1_ENO2*f3=p11_ARO7",
+     "f1=p1_ENO2*f4=p2_PAL1"
+    ],
+    "kinds": [
+     "linear",
+     "product",
+     "product"
+    ],
+    "nodes": 10,
+    "train_r2": 0.769855733656062
+   },
+   {
+    "fold": 2,
+    "law": "+0.048 +0.0133*f5=p7_C4H +0.0969*f4=p5_PAL1*f5=p7_C4H +0.111*f4=p2_PAL1*f5=p7_C4H",
+    "terms": [
+     "f5=p7_C4H",
+     "f4=p5_PAL1*f5=p7_C4H",
+     "f4=p2_PAL1*f5=p7_C4H"
+    ],
+    "kinds": [
+     "linear",
+     "product",
+     "product"
+    ],
+    "nodes": 10,
+    "train_r2": 0.7972041536011881
+   },
+   {
+    "fold": 3,
+    "law": "+0.0502 +0.111*f5=p7_C4H -0.159*f2=p4_AROL*f3=p11_ARO7 -0.0386*f1=p1_ARO2*f5=p7_C4H",
+    "terms": [
+     "f5=p7_C4H",
+     "f2=p4_AROL*f3=p11_ARO7",
+     "f1=p1_ARO2*f5=p7_C4H"
+    ],
+    "kinds": [
+     "linear",
+     "product",
+     "product"
+    ],
+    "nodes": 10,
+    "train_r2": 0.7798113598926024
+   },
+   {
+    "fold": 4,
+    "law": "+0.0485 +0.129*f5=p7_C4H -0.065*f1=p1_ARO2*f5=p7_C4H -0.0691*f2=p9_AROL*f5=p7_C4H",
+    "terms": [
+     "f5=p7_C4H",
+     "f1=p1_ARO2*f5=p7_C4H",
+     "f2=p9_AROL*f5=p7_C4H"
+    ],
+    "kinds": [
+     "linear",
+     "product",
+     "product"
+    ],
+    "nodes": 10,
+    "train_r2": 0.8233672780774857
+   }
+  ],
+  "library": "inter",
+  "eff_d": 2.07,
+  "r2_oof": 0.3799494370878227
+ },
+ "RL20_AQUAE_Tsuboyama_2023_1GYZ": {
+  "whole": {
+   "law": "-2.59 +1.55*p19__ +0.685*p9__ -1.23*p9_D -1.04*p9_H -1.04*p9_Q",
+   "terms": [
+    "p19__",
+    "p9__",
+    "p9_D",
+    "p9_H",
+    "p9_Q"
+   ],
+   "kinds": [
+    "linear",
+    "linear",
+    "linear",
+    "linear",
+    "linear"
+   ],
+   "nodes": 10,
+   "n_vars": 5,
+   "train_r2": 0.6591534151737155
+  },
+  "folds": [
+   {
+    "fold": 0,
+    "law": "-2.52 +1.47*p19__ +0.722*p9__ -1.28*p9_D -1.11*p9_E -1.03*p9_H",
+    "terms": [
+     "p19__",
+     "p9__",
+     "p9_D",
+     "p9_E",
+     "p9_H"
+    ],
+    "kinds": [
+     "linear",
+     "linear",
+     "linear",
+     "linear",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.6641985851860849
+   },
+   {
+    "fold": 1,
+    "law": "-2.68 +1.36*p19__ +0.971*p19__*p9__ -1.16*p9_D -0.941*p9_Q",
+    "terms": [
+     "p19__",
+     "p19__*p9__",
+     "p9_D",
+     "p9_Q"
+    ],
+    "kinds": [
+     "linear",
+     "product",
+     "linear",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.6572891147514903
+   },
+   {
+    "fold": 2,
+    "law": "-2.51 +2.15*p19__ -1.38*p9_D -1.2*p9_H -1.23*p9_Q -1.04*p9_E",
+    "terms": [
+     "p19__",
+     "p9_D",
+     "p9_H",
+     "p9_Q",
+     "p9_E"
+    ],
+    "kinds": [
+     "linear",
+     "linear",
+     "linear",
+     "linear",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.6696295499094789
+   },
+   {
+    "fold": 3,
+    "law": "-2.66 +1.65*p19__*p46__ +0.691*p9__ -1.15*p9_D -0.995*p9_H",
+    "terms": [
+     "p19__*p46__",
+     "p9__",
+     "p9_D",
+     "p9_H"
+    ],
+    "kinds": [
+     "product",
+     "linear",
+     "linear",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.6786450479932798
+   },
+   {
+    "fold": 4,
+    "law": "-2.56 +1.09*p19__*p9__ -1.24*p9_D -1.15*p9_Q +1.11*p19__",
+    "terms": [
+     "p19__*p9__",
+     "p9_D",
+     "p9_Q",
+     "p19__"
+    ],
+    "kinds": [
+     "product",
+     "linear",
+     "linear",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.6372608631822119
+   }
+  ],
+  "library": "inter",
+  "eff_d": 2.11,
+  "r2_oof": 0.6453407276556176
+ },
+ "vanlent-simulator": {
+  "whole": {
+   "law": "+0.00433 +0.261*EA/EG +0.172*EC/EG +0.0904*EE",
+   "terms": [
+    "EA/EG",
+    "EC/EG",
+    "EE"
+   ],
+   "kinds": [
+    "ratio",
+    "ratio",
+    "linear"
+   ],
+   "nodes": 10,
+   "n_vars": 4,
+   "train_r2": 0.6745184137377611
+  },
+  "folds": [
+   {
+    "fold": 0,
+    "law": "+0.376 +0.244*EA/EG +0.154*EC/EG -0.103*EG",
+    "terms": [
+     "EA/EG",
+     "EC/EG",
+     "EG"
+    ],
+    "kinds": [
+     "ratio",
+     "ratio",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.6780152636223926
+   },
+   {
+    "fold": 1,
+    "law": "+0.0056 +0.262*EA/EG +0.165*EC/EG +0.0911*EE",
+    "terms": [
+     "EA/EG",
+     "EC/EG",
+     "EE"
+    ],
+    "kinds": [
+     "ratio",
+     "ratio",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.6709723013292828
+   },
+   {
+    "fold": 2,
+    "law": "-0.0119 +0.262*EA/EG +0.176*EC/EG +0.1*EE",
+    "terms": [
+     "EA/EG",
+     "EC/EG",
+     "EE"
+    ],
+    "kinds": [
+     "ratio",
+     "ratio",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.6763626577422442
+   },
+   {
+    "fold": 3,
+    "law": "+0.404 +0.241*EA/EG +0.156*EC/EG -0.115*EG",
+    "terms": [
+     "EA/EG",
+     "EC/EG",
+     "EG"
+    ],
+    "kinds": [
+     "ratio",
+     "ratio",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.6681533130154347
+   },
+   {
+    "fold": 4,
+    "law": "-0.0165 +0.269*EA/EG +0.177*EC/EG +0.0918*EE",
+    "terms": [
+     "EA/EG",
+     "EC/EG",
+     "EE"
+    ],
+    "kinds": [
+     "ratio",
+     "ratio",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.6816428051539739
+   }
+  ],
+  "library": "inter_nl",
+  "eff_d": 2.85,
+  "r2_oof": 0.669582880327757
+ },
+ "tryptophan": {
+  "whole": {
+   "law": "+159 -311*1/TKL1 +0.0425*TAL1 -1.02e-05*TAL1^2",
+   "terms": [
+    "1/TKL1",
+    "TAL1",
+    "TAL1^2"
+   ],
+   "kinds": [
+    "recip",
+    "linear",
+    "square"
+   ],
+   "nodes": 10,
+   "n_vars": 2,
+   "train_r2": 0.2660685307070648
+  },
+  "folds": [
+   {
+    "fold": 0,
+    "law": "+233 -834*1/TKL1 -0.129*TKL1 +1.78e-05*TKL1^2",
+    "terms": [
+     "1/TKL1",
+     "TKL1",
+     "TKL1^2"
+    ],
+    "kinds": [
+     "recip",
+     "linear",
+     "square"
+    ],
+    "nodes": 10,
+    "train_r2": 0.4115893571779682
+   },
+   {
+    "fold": 1,
+    "law": "+157 -328*1/TKL1 +0.0478*TAL1 -1.14e-05*TAL1^2",
+    "terms": [
+     "1/TKL1",
+     "TAL1",
+     "TAL1^2"
+    ],
+    "kinds": [
+     "recip",
+     "linear",
+     "square"
+    ],
+    "nodes": 10,
+    "train_r2": 0.3115980772559124
+   },
+   {
+    "fold": 2,
+    "law": "+171 -301*1/TKL1 -184*1/PFK1 +0.00766*TAL1",
+    "terms": [
+     "1/TKL1",
+     "1/PFK1",
+     "TAL1"
+    ],
+    "kinds": [
+     "recip",
+     "recip",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.2505655862176106
+   },
+   {
+    "fold": 3,
+    "law": "+229 -805*1/TKL1 -0.116*TKL1 +1.6e-05*TKL1^2",
+    "terms": [
+     "1/TKL1",
+     "TKL1",
+     "TKL1^2"
+    ],
+    "kinds": [
+     "recip",
+     "linear",
+     "square"
+    ],
+    "nodes": 10,
+    "train_r2": 0.41101307819272503
+   },
+   {
+    "fold": 4,
+    "law": "+178 -394*1/TKL1 -0.629*TKL1/PFK1 +0.00709*TAL1",
+    "terms": [
+     "1/TKL1",
+     "TKL1/PFK1",
+     "TAL1"
+    ],
+    "kinds": [
+     "recip",
+     "ratio",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.313053492144718
+   }
+  ],
+  "library": "inter_nl",
+  "eff_d": 3.39,
+  "r2_oof": -0.268659349414323
+ },
+ "gb1": {
+  "whole": {
+   "law": "+0.052 +0.342*p267__ +1.22*p265_W*p267_L +0.926*p280_G*p267_L",
+   "terms": [
+    "p267__",
+    "p265_W*p267_L",
+    "p280_G*p267_L"
+   ],
+   "kinds": [
+    "linear",
+    "product",
+    "product"
+   ],
+   "nodes": 10,
+   "n_vars": 4,
+   "train_r2": 0.10118046656064461
+  },
+  "folds": [
+   {
+    "fold": 0,
+    "law": "+0.0528 +1.38*p265_W*p267_L +0.344*p267__ +2.58*p280_G*p267_F",
+    "terms": [
+     "p265_W*p267_L",
+     "p267__",
+     "p280_G*p267_F"
+    ],
+    "kinds": [
+     "product",
+     "linear",
+     "product"
+    ],
+    "nodes": 10,
+    "train_r2": 0.11670851921208625
+   },
+   {
+    "fold": 1,
+    "law": "+0.0523 +0.333*p267__ +1.22*p265_W*p267_L +2.94*p280_G*p265_L",
+    "terms": [
+     "p267__",
+     "p265_W*p267_L",
+     "p280_G*p265_L"
+    ],
+    "kinds": [
+     "linear",
+     "product",
+     "product"
+    ],
+    "nodes": 10,
+    "train_r2": 0.13192124563419572
+   },
+   {
+    "fold": 2,
+    "law": "+0.0544 +0.346*p267__ +2.58*p280_G*p267_F +1.32*p267_C*p280_G",
+    "terms": [
+     "p267__",
+     "p280_G*p267_F",
+     "p267_C*p280_G"
+    ],
+    "kinds": [
+     "linear",
+     "product",
+     "product"
+    ],
+    "nodes": 10,
+    "train_r2": 0.10783137542938404
+   },
+   {
+    "fold": 3,
+    "law": "+0.0605 +2.45*p265_W*p267_L +0.912*p267__*p280__ +0.243*p267__",
+    "terms": [
+     "p265_W*p267_L",
+     "p267__*p280__",
+     "p267__"
+    ],
+    "kinds": [
+     "product",
+     "product",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.12833358746217338
+   },
+   {
+    "fold": 4,
+    "law": "+0.0522 +0.359*p267__ +2.58*p280_G*p267_F +1.46*p267_C*p265_L",
+    "terms": [
+     "p267__",
+     "p280_G*p267_F",
+     "p267_C*p265_L"
+    ],
+    "kinds": [
+     "linear",
+     "product",
+     "product"
+    ],
+    "nodes": 10,
+    "train_r2": 0.10814715758598148
+   }
+  ],
+  "library": "inter",
+  "eff_d": 3.93,
+  "r2_oof": -0.1139402168152106
+ },
+ "poelwijk": {
+  "whole": {
+   "law": "+0.893 -0.516*b9 +0.605*b2*b9 -0.309*b2 -0.203*b4",
+   "terms": [
+    "b9",
+    "b2*b9",
+    "b2",
+    "b4"
+   ],
+   "kinds": [
+    "linear",
+    "product",
+    "linear",
+    "linear"
+   ],
+   "nodes": 10,
+   "n_vars": 3,
+   "train_r2": 0.2863203855928479
+  },
+  "folds": [
+   {
+    "fold": 0,
+    "law": "+0.896 -0.525*b9 +0.635*b2*b9 -0.322*b2 -0.197*b4",
+    "terms": [
+     "b9",
+     "b2*b9",
+     "b2",
+     "b4"
+    ],
+    "kinds": [
+     "linear",
+     "product",
+     "linear",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.28784332467128826
+   },
+   {
+    "fold": 1,
+    "law": "+0.876 -0.505*b9 +0.593*b2*b9 -0.293*b2 -0.199*b4",
+    "terms": [
+     "b9",
+     "b2*b9",
+     "b2",
+     "b4"
+    ],
+    "kinds": [
+     "linear",
+     "product",
+     "linear",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.27704423839979475
+   },
+   {
+    "fold": 2,
+    "law": "+0.892 -0.512*b9 +0.593*b2*b9 -0.304*b2 -0.205*b4",
+    "terms": [
+     "b9",
+     "b2*b9",
+     "b2",
+     "b4"
+    ],
+    "kinds": [
+     "linear",
+     "product",
+     "linear",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.284433345896725
+   },
+   {
+    "fold": 3,
+    "law": "+1 -0.675*b9 -0.653*b4 +0.924*b4*b9 -0.0825*b1",
+    "terms": [
+     "b9",
+     "b4",
+     "b4*b9",
+     "b1"
+    ],
+    "kinds": [
+     "linear",
+     "linear",
+     "product",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.49913902860440174
+   },
+   {
+    "fold": 4,
+    "law": "+0.892 -0.512*b9 +0.592*b2*b9 -0.305*b2 -0.203*b4",
+    "terms": [
+     "b9",
+     "b2*b9",
+     "b2",
+     "b4"
+    ],
+    "kinds": [
+     "linear",
+     "product",
+     "linear",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.28382193126882915
+   }
+  ],
+  "library": "inter",
+  "eff_d": 4.02,
+  "r2_oof": 0.31845119758584084
+ },
+ "PHOT_CHLRE_Chen_2023": {
+  "whole": {
+   "law": "+0.321 +0.397*p46__*p30__ +0.287*p59__*p30__ +0.219*p6_S",
+   "terms": [
+    "p46__*p30__",
+    "p59__*p30__",
+    "p6_S"
+   ],
+   "kinds": [
+    "product",
+    "product",
+    "linear"
+   ],
+   "nodes": 10,
+   "n_vars": 4,
+   "train_r2": 0.6702732843305688
+  },
+  "folds": [
+   {
+    "fold": 0,
+    "law": "+0.325 +0.39*p46__*p30__ +0.291*p59__*p75__ +0.214*p6_S",
+    "terms": [
+     "p46__*p30__",
+     "p59__*p75__",
+     "p6_S"
+    ],
+    "kinds": [
+     "product",
+     "product",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.6669678342912456
+   },
+   {
+    "fold": 1,
+    "law": "+0.315 +0.402*p46__*p30__ +0.286*p59__*p75__ +0.224*p6_S",
+    "terms": [
+     "p46__*p30__",
+     "p59__*p75__",
+     "p6_S"
+    ],
+    "kinds": [
+     "product",
+     "product",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.6803515489528731
+   },
+   {
+    "fold": 2,
+    "law": "+0.324 +0.401*p46__*p30__ +0.282*p59__*p75__ +0.219*p6_S",
+    "terms": [
+     "p46__*p30__",
+     "p59__*p75__",
+     "p6_S"
+    ],
+    "kinds": [
+     "product",
+     "product",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.6651977768625461
+   },
+   {
+    "fold": 3,
+    "law": "+0.315 +0.407*p46__*p30__ +0.292*p59__*p30__ +0.216*p6_S",
+    "terms": [
+     "p46__*p30__",
+     "p59__*p30__",
+     "p6_S"
+    ],
+    "kinds": [
+     "product",
+     "product",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.6778041223438992
+   },
+   {
+    "fold": 4,
+    "law": "+0.325 +0.394*p46__*p75__ +0.286*p59__*p50__ +0.219*p6_S",
+    "terms": [
+     "p46__*p75__",
+     "p59__*p50__",
+     "p6_S"
+    ],
+    "kinds": [
+     "product",
+     "product",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.6642704871283311
+   }
+  ],
+  "library": "inter",
+  "eff_d": 4.53,
+  "r2_oof": 0.6610434067692882
+ },
+ "limonene": {
+  "whole": {
+   "law": "-10.6 -0.332*Q40322_MENSP^2 -2.85*Q40322_MENSP*Q9FD86_STAAU +15*Q40322_MENSP",
+   "terms": [
+    "Q40322_MENSP^2",
+    "Q40322_MENSP*Q9FD86_STAAU",
+    "Q40322_MENSP"
+   ],
+   "kinds": [
+    "square",
+    "product",
+    "linear"
+   ],
+   "nodes": 10,
+   "n_vars": 2,
+   "train_r2": 0.7518601573016926
+  },
+  "folds": [
+   {
+    "fold": 0,
+    "law": "+14.9 +6.5*Q40322_MENSP/ERG8_YEAST -6.09*1/KIME_YEAST -5.93*Q9FD86_STAAU",
+    "terms": [
+     "Q40322_MENSP/ERG8_YEAST",
+     "1/KIME_YEAST",
+     "Q9FD86_STAAU"
+    ],
+    "kinds": [
+     "ratio",
+     "recip",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.7855870364786317
+   },
+   {
+    "fold": 1,
+    "law": "-12.6 +3.67*MVD1_YEAST*Q40322_MENSP +14.1*Q8LKJ3_ABIGR/ATOB_ECOLI -10.4*Q8LKJ3_ABIGR",
+    "terms": [
+     "MVD1_YEAST*Q40322_MENSP",
+     "Q8LKJ3_ABIGR/ATOB_ECOLI",
+     "Q8LKJ3_ABIGR"
+    ],
+    "kinds": [
+     "product",
+     "ratio",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.7350477656274444
+   },
+   {
+    "fold": 2,
+    "law": "-49.1 -0.0454*Q40322_MENSP^2 +20.8*Q8LKJ3_ABIGR/Q9FD86_STAAU +36.1*IDI_ECOLI",
+    "terms": [
+     "Q40322_MENSP^2",
+     "Q8LKJ3_ABIGR/Q9FD86_STAAU",
+     "IDI_ECOLI"
+    ],
+    "kinds": [
+     "square",
+     "ratio",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.7880841642206686
+   },
+   {
+    "fold": 3,
+    "law": "+2.3 +2.49*IDI_ECOLI*Q40322_MENSP +21.3*Q8LKJ3_ABIGR/Q9FD87_STAAU -9.49*Q8LKJ3_ABIGR",
+    "terms": [
+     "IDI_ECOLI*Q40322_MENSP",
+     "Q8LKJ3_ABIGR/Q9FD87_STAAU",
+     "Q8LKJ3_ABIGR"
+    ],
+    "kinds": [
+     "product",
+     "ratio",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.8364599792127685
+   },
+   {
+    "fold": 4,
+    "law": "-6.21 -0.0239*Q40322_MENSP^2 -2.1*Q40322_MENSP*Q9FD86_STAAU +10.8*Q40322_MENSP",
+    "terms": [
+     "Q40322_MENSP^2",
+     "Q40322_MENSP*Q9FD86_STAAU",
+     "Q40322_MENSP"
+    ],
+    "kinds": [
+     "square",
+     "product",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.8723245012159178
+   }
+  ],
+  "library": "inter_nl",
+  "eff_d": 6.17,
+  "r2_oof": 0.3896046941721766
+ },
+ "isoprenol": {
+  "whole": {
+   "law": "+190 +114*PP_0815 +126*PP_0812 +130*PP_0528 +103*PP_0813 +95.2*PP_0814",
+   "terms": [
+    "PP_0815",
+    "PP_0812",
+    "PP_0528",
+    "PP_0813",
+    "PP_0814"
+   ],
+   "kinds": [
+    "linear",
+    "linear",
+    "linear",
+    "linear",
+    "linear"
+   ],
+   "nodes": 10,
+   "n_vars": 5,
+   "train_r2": 0.45143558986320265
+  },
+  "folds": [
+   {
+    "fold": 0,
+    "law": "+188 +109*PP_0815 +143*PP_0812 +131*PP_0528 +98.5*PP_0814 +95*PP_0813",
+    "terms": [
+     "PP_0815",
+     "PP_0812",
+     "PP_0528",
+     "PP_0814",
+     "PP_0813"
+    ],
+    "kinds": [
+     "linear",
+     "linear",
+     "linear",
+     "linear",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.46665578730099344
+   },
+   {
+    "fold": 1,
+    "law": "+186 +123*PP_0815 +132*PP_0812 +151*PP_0528 +106*PP_0814 +95*PP_0813",
+    "terms": [
+     "PP_0815",
+     "PP_0812",
+     "PP_0528",
+     "PP_0814",
+     "PP_0813"
+    ],
+    "kinds": [
+     "linear",
+     "linear",
+     "linear",
+     "linear",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.49137860405142597
+   },
+   {
+    "fold": 2,
+    "law": "+194 +116*PP_0815 +119*PP_0812 +104*PP_0813 +119*PP_0528 +78.4*PP_0814",
+    "terms": [
+     "PP_0815",
+     "PP_0812",
+     "PP_0813",
+     "PP_0528",
+     "PP_0814"
+    ],
+    "kinds": [
+     "linear",
+     "linear",
+     "linear",
+     "linear",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.44543635945574656
+   },
+   {
+    "fold": 3,
+    "law": "+194 +109*PP_0815 +124*PP_0528 +118*PP_0812 +108*PP_0813 +102*PP_0814",
+    "terms": [
+     "PP_0815",
+     "PP_0528",
+     "PP_0812",
+     "PP_0813",
+     "PP_0814"
+    ],
+    "kinds": [
+     "linear",
+     "linear",
+     "linear",
+     "linear",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.41758143942159154
+   },
+   {
+    "fold": 4,
+    "law": "+190 +112*PP_0815 +114*PP_0813 +128*PP_0528 +118*PP_0812 +95.2*PP_0814",
+    "terms": [
+     "PP_0815",
+     "PP_0813",
+     "PP_0528",
+     "PP_0812",
+     "PP_0814"
+    ],
+    "kinds": [
+     "linear",
+     "linear",
+     "linear",
+     "linear",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.44570278518965256
+   }
+  ],
+  "library": "inter",
+  "eff_d": 12.1,
+  "r2_oof": 0.43218272838447924
+ },
+ "DLG4_HUMAN_Faure_2021": {
+  "whole": {
+   "law": "-1.46 +0.547*p324__*p323__ +0.531*p363__*p335__ +0.19*p359_L",
+   "terms": [
+    "p324__*p323__",
+    "p363__*p335__",
+    "p359_L"
+   ],
+   "kinds": [
+    "product",
+    "product",
+    "linear"
+   ],
+   "nodes": 10,
+   "n_vars": 5,
+   "train_r2": 0.43029325817216146
+  },
+  "folds": [
+   {
+    "fold": 0,
+    "law": "-1.46 +0.541*p324__*p323__ +0.534*p363__*p335__ +0.191*p359_L",
+    "terms": [
+     "p324__*p323__",
+     "p363__*p335__",
+     "p359_L"
+    ],
+    "kinds": [
+     "product",
+     "product",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.41863947043786043
+   },
+   {
+    "fold": 1,
+    "law": "-1.43 +0.524*p324__*p323__ +0.513*p363__*p379__ +0.204*p359_L",
+    "terms": [
+     "p324__*p323__",
+     "p363__*p379__",
+     "p359_L"
+    ],
+    "kinds": [
+     "product",
+     "product",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.42453231678574344
+   },
+   {
+    "fold": 2,
+    "law": "-1.45 +0.559*p324__*p323__ +0.523*p363__*p335__ +0.184*p359_L",
+    "terms": [
+     "p324__*p323__",
+     "p363__*p335__",
+     "p359_L"
+    ],
+    "kinds": [
+     "product",
+     "product",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.43263140318560633
+   },
+   {
+    "fold": 3,
+    "law": "-1.47 +0.548*p324__*p323__ +0.549*p363__*p335__ +0.183*p359_L",
+    "terms": [
+     "p324__*p323__",
+     "p363__*p335__",
+     "p359_L"
+    ],
+    "kinds": [
+     "product",
+     "product",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.44021672602074013
+   },
+   {
+    "fold": 4,
+    "law": "-1.46 +0.559*p324__*p323__ +0.525*p363__*p322__ +0.183*p359_L",
+    "terms": [
+     "p324__*p323__",
+     "p363__*p322__",
+     "p359_L"
+    ],
+    "kinds": [
+     "product",
+     "product",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.4377421833498112
+   }
+  ],
+  "library": "inter",
+  "eff_d": 14.31,
+  "r2_oof": 0.4121687717382314
+ },
+ "SPG1_STRSG_Olson_2014": {
+  "whole": {
+   "law": "-9.71 +2.93*p267__*p257__ +2.97*p253__*p269__ +2.5*p278__",
+   "terms": [
+    "p267__*p257__",
+    "p253__*p269__",
+    "p278__"
+   ],
+   "kinds": [
+    "product",
+    "product",
+    "linear"
+   ],
+   "nodes": 10,
+   "n_vars": 5,
+   "train_r2": 0.30139522069357727
+  },
+  "folds": [
+   {
+    "fold": 0,
+    "law": "-9.56 +2.91*p267__*p269__ +2.92*p253__*p257__ +2.43*p278__",
+    "terms": [
+     "p267__*p269__",
+     "p253__*p257__",
+     "p278__"
+    ],
+    "kinds": [
+     "product",
+     "product",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.3005789598775974
+   },
+   {
+    "fold": 1,
+    "law": "-9.68 +2.91*p267__*p257__ +2.95*p253__*p269__ +2.5*p278__",
+    "terms": [
+     "p267__*p257__",
+     "p253__*p269__",
+     "p278__"
+    ],
+    "kinds": [
+     "product",
+     "product",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.29234404384465307
+   },
+   {
+    "fold": 2,
+    "law": "-9.86 +2.95*p253__*p267__ +3.01*p257__*p269__ +2.59*p278__",
+    "terms": [
+     "p253__*p267__",
+     "p257__*p269__",
+     "p278__"
+    ],
+    "kinds": [
+     "product",
+     "product",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.28942990417544545
+   },
+   {
+    "fold": 3,
+    "law": "-9.79 +2.99*p267__*p257__ +2.99*p269__*p253__ +2.54*p278__",
+    "terms": [
+     "p267__*p257__",
+     "p269__*p253__",
+     "p278__"
+    ],
+    "kinds": [
+     "product",
+     "product",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.3160163155943383
+   },
+   {
+    "fold": 4,
+    "law": "-9.65 +2.95*p267__*p269__ +2.92*p253__*p257__ +2.48*p278__",
+    "terms": [
+     "p267__*p269__",
+     "p253__*p257__",
+     "p278__"
+    ],
+    "kinds": [
+     "product",
+     "product",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.30868544532773523
+   }
+  ],
+  "library": "inter",
+  "eff_d": 25.8,
+  "r2_oof": 0.30324932517551306
+ },
+ "avgfp": {
+  "whole": {
+   "law": "-0.973 +1.17*p83__*p100__ +1.32*p85__*p74__ +1.3*p27__",
+   "terms": [
+    "p83__*p100__",
+    "p85__*p74__",
+    "p27__"
+   ],
+   "kinds": [
+    "product",
+    "product",
+    "linear"
+   ],
+   "nodes": 10,
+   "n_vars": 5,
+   "train_r2": 0.1266223676938818
+  },
+  "folds": [
+   {
+    "fold": 0,
+    "law": "-1.02 +1.23*p100__*p74__ +1.25*p83__*p85__ +1.36*p66__",
+    "terms": [
+     "p100__*p74__",
+     "p83__*p85__",
+     "p66__"
+    ],
+    "kinds": [
+     "product",
+     "product",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.13112545268065
+   },
+   {
+    "fold": 1,
+    "law": "-0.96 +1.27*p83__*p85__ +1.17*p100__*p74__ +1.32*p27__",
+    "terms": [
+     "p83__*p85__",
+     "p100__*p74__",
+     "p27__"
+    ],
+    "kinds": [
+     "product",
+     "product",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.1333410556846757
+   },
+   {
+    "fold": 2,
+    "law": "-1.1 +1.19*p83__*p100__ +1.36*p66__*p27__ +1.37*p85__",
+    "terms": [
+     "p83__*p100__",
+     "p66__*p27__",
+     "p85__"
+    ],
+    "kinds": [
+     "product",
+     "product",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.12817981175199145
+   },
+   {
+    "fold": 3,
+    "law": "-0.993 +1.21*p85__*p83__ +1.23*p55__*p66__ +1.36*p74__",
+    "terms": [
+     "p85__*p83__",
+     "p55__*p66__",
+     "p74__"
+    ],
+    "kinds": [
+     "product",
+     "product",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.1149554625366711
+   },
+   {
+    "fold": 4,
+    "law": "-0.975 +1.17*p83__*p100__ +1.36*p66__*p85__ +1.26*p74__",
+    "terms": [
+     "p83__*p100__",
+     "p66__*p85__",
+     "p74__"
+    ],
+    "kinds": [
+     "product",
+     "product",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.13869790761979617
+   }
+  ],
+  "library": "inter",
+  "eff_d": 80.81,
+  "r2_oof": 0.10218604239375328
+ },
+ "D7PM05_CLYGR_Somermeyer_2022": {
+  "whole": {
+   "law": "-2.36e+04 +1.24e+04*p97__*p186__ +1.31e+04*p65__*p69__ +1.27e+04*p224__",
+   "terms": [
+    "p97__*p186__",
+    "p65__*p69__",
+    "p224__"
+   ],
+   "kinds": [
+    "product",
+    "product",
+    "linear"
+   ],
+   "nodes": 10,
+   "n_vars": 5,
+   "train_r2": 0.11116545037190251
+  },
+  "folds": [
+   {
+    "fold": 0,
+    "law": "-2.35e+04 +1.28e+04*p97__*p186__ +1.3e+04*p65__*p69__ +1.24e+04*p224__",
+    "terms": [
+     "p97__*p186__",
+     "p65__*p69__",
+     "p224__"
+    ],
+    "kinds": [
+     "product",
+     "product",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.11868009497775711
+   },
+   {
+    "fold": 1,
+    "law": "-2.07e+04 +1.2e+04*p97__*p186__ +1.29e+04*p69__*p224__ +1.03e+04*p199__",
+    "terms": [
+     "p97__*p186__",
+     "p69__*p224__",
+     "p199__"
+    ],
+    "kinds": [
+     "product",
+     "product",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.109506675357817
+   },
+   {
+    "fold": 2,
+    "law": "-2.39e+04 +1.25e+04*p97__*p186__ +1.3e+04*p65__*p69__ +1.3e+04*p70__",
+    "terms": [
+     "p97__*p186__",
+     "p65__*p69__",
+     "p70__"
+    ],
+    "kinds": [
+     "product",
+     "product",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.10877121067856443
+   },
+   {
+    "fold": 3,
+    "law": "-2.47e+04 +1.28e+04*p97__*p186__ +1.34e+04*p65__*p69__ +1.33e+04*p224__",
+    "terms": [
+     "p97__*p186__",
+     "p65__*p69__",
+     "p224__"
+    ],
+    "kinds": [
+     "product",
+     "product",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.11360617317327293
+   },
+   {
+    "fold": 4,
+    "law": "-2.31e+04 +1.2e+04*p97__*p186__ +1.26e+04*p65__*p224__ +1.29e+04*p70__",
+    "terms": [
+     "p97__*p186__",
+     "p65__*p224__",
+     "p70__"
+    ],
+    "kinds": [
+     "product",
+     "product",
+     "linear"
+    ],
+    "nodes": 10,
+    "train_r2": 0.11044227917015226
+   }
+  ],
+  "library": "inter",
+  "eff_d": 105.87,
+  "r2_oof": 0.098838694011527
+ }
+}

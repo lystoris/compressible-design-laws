@@ -1,0 +1,35 @@
+# Pinned environment for Xu et al., "Effective dimensionality ... interpretable laws"
+# Digital Discovery DD-ART-07-2026-000490 — revision round 1.
+#
+# These are the EXACT versions under which the results in results/ were produced and
+# re-verified (verify.py, 17/17 checks passed) on 2026-12-27. Recorded in response to
+# Referee 3, major comment 1 ("provide a pinned software environment").
+#
+# Interpreter: CPython 3.9.6 (macOS system interpreter, /usr/bin/python3)
+# Platform of record: macOS-26.6.2-arm64-arm-64bit
+#
+# Install:
+#   python3 -m venv .venv && . .venv/bin/activate
+#   pip install -r requirements-lock.txt
+#   pip install -e .
+
+numpy==1.26.4
+scipy==1.13.1
+pandas==2.3.3
+scikit-learn==1.6.1
+
+# Test extra
+pytest>=7.0,<9
+
+# ---------------------------------------------------------------------------
+# Figure rendering (not required for verify.py; all headline numbers reproduce
+# in pure Python). R of record: 4.2.2 (2022-10-31).
+#
+#   ggplot2   4.0.2
+#   patchwork 1.3.2
+#   scales    1.4.0
+#   dplyr     1.1.4
+#
+# Install in R:
+#   install.packages(c("ggplot2","patchwork","scales","dplyr"))
+# ---------------------------------------------------------------------------

@@ -1,4 +1,4 @@
-.PHONY: data reproduce figures verify test test-all
+.PHONY: data reproduce figures verify verify-original verify-revision test test-all
 
 # Download and unpack the Zenodo data archive (10.5281/zenodo.21238983) into data/.
 # Safe to re-run: no-ops if data/cleaned/manifest.csv is already present.
@@ -22,9 +22,18 @@ figures:
 	/usr/bin/python3 scripts/build_figure_data.py
 	Rscript figures/R/make_all.R
 
-# Headline-number reproduction gate: checks 17 numbers reported in the paper
-# against results/, exits non-zero on any mismatch.
-verify:
+# Headline-number gates. Both exit non-zero on any mismatch.
+#   verify-revision  the 40 numbers reported in the revised manuscript, against the
+#                    78-landscape artefacts in revision/
+#   verify-original  the 17 numbers reported in the original submission, against the
+#                    82-landscape canon in results/
+# See REPRODUCING.md section 2 for why there are two panels and two gates.
+verify: verify-revision verify-original
+
+verify-revision:
+	/usr/bin/python3 verify_revision.py
+
+verify-original:
 	/usr/bin/python3 verify.py
 
 # Fast test suite (excludes slow reproduction tests).

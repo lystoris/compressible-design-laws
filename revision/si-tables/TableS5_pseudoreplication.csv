@@ -1,0 +1,7 @@
+Trajectory,Panel stage,Study groups,Assays,Study-collapsed rho,95% CI lower,95% CI upper,CI width,P(rho >= 0),Bootstrap resamples,Most influential study (jackknife),rho without it
+t1,as submitted,16,69,-0.4765,-0.9043,0.1316,1.036,0.064,10000,Wu_2016,-0.7393
+t1,after de-duplication,13,66,-0.7143,-0.949,-0.1525,0.7965,0.0094,10000,Araya_2012,-0.8462
+t2,as submitted,16,69,-0.5324,-0.9367,0.0893,1.026,0.0471,10000,Wu_2016,-0.8107
+t2,after de-duplication,13,66,-0.8297,-0.9777,-0.3903,0.5874,0.0015,10000,Araya_2012,-0.9371
+t3,as submitted,16,69,-0.4382,-0.931,0.197,1.128,0.0899,10000,Wu_2016,-0.7464
+t3,after de-duplication,13,66,-0.7637,-0.9666,-0.25,0.7166,0.004,10000,Araya_2012,-0.9161

@@ -1,0 +1,38 @@
+{
+  "nom_d | cubic in rank(eff_d)": {
+    "rho_median": 0.3285170149065698,
+    "rho_min": 0.29976264737348446,
+    "rho_max": 0.3338387997134979,
+    "p_perm_max": 0.0066849665751671245
+  },
+  "nom_d | effective-d decile dummies (no functional form)": {
+    "rho_median": 0.3193493348910879,
+    "rho_min": 0.27550079970732805,
+    "rho_max": 0.3582712525229518,
+    "p_perm_max": 0.013534932325338374
+  },
+  "nom_d | linear (published form)": {
+    "rho_median": 0.3598902221036755,
+    "rho_min": 0.348423049818823,
+    "rho_max": 0.3736606143189963,
+    "p_perm_max": 0.0012999935000325
+  },
+  "redundancy | cubic in rank(eff_d)": {
+    "rho_median": -0.4793433715719331,
+    "rho_min": -0.49582581861527847,
+    "rho_max": -0.47570086545303863,
+    "p_perm_max": 2.9999850000749997e-05
+  },
+  "redundancy | effective-d decile dummies (no functional form)": {
+    "rho_median": -0.4908597814679942,
+    "rho_min": -0.4976183496178904,
+    "rho_max": -0.4405420163275876,
+    "p_perm_max": 7.499962500187499e-05
+  },
+  "redundancy | linear (published form)": {
+    "rho_median": -0.5113801684736656,
+    "rho_min": -0.5139003144757158,
+    "rho_max": -0.5022084097202102,
+    "p_perm_max": 9.999950000249999e-06
+  }
+}

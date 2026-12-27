@@ -1,0 +1,15 @@
+id,source,eff_d,nom_d,N,library,r2_oof,r2_published,n_terms,nodes,n_vars,operator_types,train_r2_whole,mean_fold_jaccard,n_distinct_fold_laws,law
+beta-carotene,curated,1.26,3,32,inter_nl,0.9199,0.92,3,10,3,"linear,product,ratio",0.9689,0.43,4,+129 +132*C -4.8e-05*C/B +21.9*A*C
+pca-paperA,curated,2.07,5,91,inter,0.3799,0.38,3,10,4,"linear,product",0.7299,0.26,5,+0.0504 +0.0735*f5=p7_C4H -0.0634*f1=p1_ENO2*f3=p11_ARO7 +0.0345*f4=p5_PAL1*f5=p7_C4H
+RL20_AQUAE_Tsuboyama_2023_1GYZ,ProteinGym,2.11,59,1461,inter,0.6453,0.645,5,10,5,linear,0.6592,0.431,4,-2.59 +1.55*p19__ +0.685*p9__ -1.23*p9_D -1.04*p9_H -1.04*p9_Q
+vanlent-simulator,curated,2.85,7,2000,inter_nl,0.6696,0.67,3,10,4,"linear,ratio",0.6745,0.7,2,+0.00433 +0.261*EA/EG +0.172*EC/EG +0.0904*EE
+tryptophan,curated,3.39,5,307,inter_nl,-0.2687,-0.269,3,10,2,"linear,recip,square",0.2661,0.37,4,+159 -311*1/TKL1 +0.0425*TAL1 -1.02e-05*TAL1^2
+gb1,curated,3.93,4,2000,inter,-0.1139,-0.114,3,10,4,"linear,product",0.1012,0.38,5,+0.052 +0.342*p267__ +1.22*p265_W*p267_L +0.926*p280_G*p267_L
+poelwijk,curated,4.02,13,2000,inter,0.3185,0.318,4,10,3,"linear,product",0.2863,0.733,2,+0.893 -0.516*b9 +0.605*b2*b9 -0.309*b2 -0.203*b4
+PHOT_CHLRE_Chen_2023,ProteinGym,4.53,33,1500,inter,0.661,0.661,3,10,4,"linear,product",0.6703,0.53,3,+0.321 +0.397*p46__*p30__ +0.287*p59__*p30__ +0.219*p6_S
+limonene,curated,6.17,9,30,inter_nl,0.3896,0.39,3,10,2,"linear,product,square",0.7519,0.04,5,-10.6 -0.332*Q40322_MENSP^2 -2.85*Q40322_MENSP*Q9FD86_STAAU +15*Q40322_MENSP
+isoprenol,curated,12.1,121,401,inter,0.4322,0.432,5,10,5,linear,0.4514,1.0,1,+190 +114*PP_0815 +126*PP_0812 +130*PP_0528 +103*PP_0813 +95.2*PP_0814
+DLG4_HUMAN_Faure_2021,ProteinGym,14.31,84,1500,inter,0.4122,0.412,3,10,5,"linear,product",0.4303,0.65,3,-1.46 +0.547*p324__*p323__ +0.531*p363__*p335__ +0.19*p359_L
+SPG1_STRSG_Olson_2014,ProteinGym,25.8,55,1500,inter,0.3032,0.303,3,10,5,"linear,product",0.3014,0.31,4,-9.71 +2.93*p267__*p257__ +2.97*p253__*p269__ +2.5*p278__
+avgfp,curated,80.81,233,2000,inter,0.1022,0.102,3,10,5,"linear,product",0.1266,0.09,5,-0.973 +1.17*p83__*p100__ +1.32*p85__*p74__ +1.3*p27__
+D7PM05_CLYGR_Somermeyer_2022,ProteinGym,105.87,234,1500,inter,0.0988,0.099,3,10,5,"linear,product",0.1112,0.37,4,-2.36e+04 +1.24e+04*p97__*p186__ +1.31e+04*p65__*p69__ +1.27e+04*p224__

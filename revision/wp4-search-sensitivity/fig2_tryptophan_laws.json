@@ -1,0 +1,30 @@
+{
+ "raw (round-08, audited) | inter_nl": [
+  "1/TKL1 + TKL1 + TKL1^2",
+  "1/TKL1 + TAL1 + TAL1^2",
+  "1/TKL1 + 1/PFK1 + TAL1",
+  "1/TKL1 + TKL1 + TKL1^2",
+  "1/TKL1 + TKL1/PFK1 + TAL1"
+ ],
+ "raw (round-08, audited) | inter": [
+  "TAL1 + TAL1*TKL1 + PCK1*CDC19",
+  "TAL1 + TAL1*TKL1 + PFK1 + PCK1",
+  "TAL1*PFK1 + PCK1*CDC19 + TKL1",
+  "TAL1 + TAL1*TKL1 + PFK1 + PCK1",
+  "TAL1 + TAL1*TKL1 + PFK1 + PCK1"
+ ],
+ "log10 (round-03, Fig 2A) | inter_nl": [
+  "TAL1*PFK1 + 1/TKL1 + TKL1",
+  "TAL1*PFK1 + 1/TKL1 + TKL1",
+  "TAL1*PFK1 + 1/TKL1 + TKL1",
+  "TAL1*PFK1 + PFK1/TKL1 + TKL1",
+  "TAL1*PFK1 + 1/TKL1 + TKL1"
+ ],
+ "log10 (round-03, Fig 2A) | inter": [
+  "TAL1*PFK1 + PCK1*TKL1 + CDC19",
+  "TAL1*PFK1 + PCK1*TKL1 + TAL1",
+  "TAL1*PFK1 + PCK1*TKL1 + PFK1",
+  "TAL1*PFK1 + PCK1*TKL1 + TAL1",
+  "TAL1*PFK1 + PCK1*TKL1 + PFK1"
+ ]
+}

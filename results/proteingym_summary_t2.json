@@ -1,0 +1,10 @@
+{
+  "traj": "t2",
+  "n_assays": 69,
+  "partial_effd": -0.8207633150219911,
+  "partial_nomd": 0.3446169547795355,
+  "rho_effd": -0.7953524065376949,
+  "rho_nomd": -0.08869813877924801,
+  "n_compress_0p7": 0,
+  "effd_beats_nomd": true
+}

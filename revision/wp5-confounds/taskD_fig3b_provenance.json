@@ -1,0 +1,83 @@
+{
+  "published_legend": {
+    "rho": "0.71 [0.37, 0.75] across three trajectories, 'computed on the absolute test-R2det'",
+    "p": "3.3e-4, 'audited cluster-robust permutation', 45 (d,k,sigma) clusters"
+  },
+  "rho_provenance": {
+    "absolute_estimand_by_traj": {
+      "t1": 0.37420986470503775,
+      "t2": 0.7519418267998922,
+      "t3": 0.7035501476394491
+    },
+    "median_min_max_absolute": [
+      0.7035501476394491,
+      0.37420986470503775,
+      0.7519418267998922
+    ],
+    "lambda_estimand_by_traj": {
+      "t1": 0.1326509291969192,
+      "t2": 0.6384042973448262,
+      "t3": 0.6841878144533983
+    },
+    "median_min_max_lambda": [
+      0.6384042973448262,
+      0.1326509291969192,
+      0.6841878144533983
+    ]
+  },
+  "round02_published_summaries": {
+    "t1": {
+      "rho": 0.1326509291969192,
+      "ci_lower": 0.0346835805757288,
+      "ci_upper": 0.22717395208751937,
+      "p_value": 0.00639872025594881
+    },
+    "t2": {
+      "rho": 0.6384042973448262,
+      "ci_lower": 0.5597381571504948,
+      "ci_upper": 0.7094610515875593,
+      "p_value": 9.554578010088509e-48
+    },
+    "t3": {
+      "rho": 0.6841878144533983,
+      "ci_lower": 0.5986683684652004,
+      "ci_upper": 0.7358633675435045,
+      "p_value": 0.0003332222592469177,
+      "p_value_cell": 0.0003332222592469177
+    }
+  },
+  "recomputed_on_published_grid": {
+    "absolute_r2_law": {
+      "rho": 0.7035501476394491,
+      "n_cells": 405,
+      "n_clusters": 45,
+      "cluster_perm_p_nperm3000_published_settings": 0.0003332222592469177,
+      "cluster_perm_exceedances_nperm3000": 0,
+      "cluster_perm_p_nperm200000": 4.9999750001249995e-06,
+      "cluster_perm_exceedances_nperm200000": 0,
+      "cluster_boot_ci95": [
+        0.6239738674038345,
+        0.7526130312145581
+      ],
+      "cell_perm_p_nperm200000": 4.9999750001249995e-06,
+      "cell_perm_exceedances": 0,
+      "analytic_spearman_p": 9.264610775844492e-62
+    },
+    "lambda_ratio": {
+      "rho": 0.6841878144533983,
+      "n_cells": 405,
+      "n_clusters": 45,
+      "cluster_perm_p_nperm3000_published_settings": 0.0003332222592469177,
+      "cluster_perm_exceedances_nperm3000": 0,
+      "cluster_perm_p_nperm200000": 4.9999750001249995e-06,
+      "cluster_perm_exceedances_nperm200000": 0,
+      "cluster_boot_ci95": [
+        0.5974048393404412,
+        0.7378788426247489
+      ],
+      "cell_perm_p_nperm200000": 4.9999750001249995e-06,
+      "cell_perm_exceedances": 0,
+      "analytic_spearman_p": 3.2752363447663495e-57
+    }
+  }
+}

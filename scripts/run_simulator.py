@@ -35,6 +35,10 @@ import argparse
 import numpy as np
 import pandas as pd
 from numpy.random import default_rng
+# run from a bare checkout, with no install step
+import sys as _sys, pathlib as _pathlib
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parent.parent / "src"))
+
 
 from cdl.simulator import load_simulator
 from cdl.sim_engine import eval_N, SEED, NS

@@ -1,0 +1,6 @@
+landscape,source,group,N_total,N_avail,reason
+beta-carotene,panel,positive,32,32,N_avail=32 < 200 (= smallest pilot 50 + minimum held-out set 150); cannot support a pilot/held-out split
+limonene,panel,negative,30,30,N_avail=30 < 200 (= smallest pilot 50 + minimum held-out set 150); cannot support a pilot/held-out split
+jervis-RBS,panel,negative,60,60,N_avail=60 < 200 (= smallest pilot 50 + minimum held-out set 150); cannot support a pilot/held-out split
+smanski-nif,panel,positive,80,80,N_avail=80 < 200 (= smallest pilot 50 + minimum held-out set 150); cannot support a pilot/held-out split
+pca-paperA,panel,positive,91,91,N_avail=91 < 200 (= smallest pilot 50 + minimum held-out set 150); cannot support a pilot/held-out split

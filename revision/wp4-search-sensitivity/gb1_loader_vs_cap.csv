@@ -1,0 +1,7 @@
+traj,seed,max_n,curated_loader_r2,pg_loader_r2,design_matrices_identical,cols_curated,cols_pg,rows_curated,rows_pg
+t1,1,1500,-0.0937,-0.0937,True,76,76,1500,1500
+t1,1,2000,0.0811,0.0811,True,76,76,2000,2000
+t2,2,1500,-0.3866,-0.3866,True,76,76,1500,1500
+t2,2,2000,0.0295,0.0295,True,76,76,2000,2000
+t3,3,1500,-0.4565,-0.4565,True,76,76,1500,1500
+t3,3,2000,-0.1139,-0.1139,True,76,76,2000,2000

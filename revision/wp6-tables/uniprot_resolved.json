@@ -1,0 +1,579 @@
+{
+ "A4_HUMAN": {
+  "accession": "P05067",
+  "entry_name": "A4_HUMAN",
+  "length": 770,
+  "organism": "Homo sapiens",
+  "protein_name": "Amyloid-beta precursor protein",
+  "resolved_via": "id:A4_HUMAN",
+  "taxon_id": 9606
+ },
+ "AMFR_HUMAN": {
+  "accession": "Q9UKV5",
+  "entry_name": "AMFR_HUMAN",
+  "length": 643,
+  "organism": "Homo sapiens",
+  "protein_name": "E3 ubiquitin-protein ligase AMFR",
+  "resolved_via": "id:AMFR_HUMAN",
+  "taxon_id": 9606
+ },
+ "BBC1_YEAST": {
+  "accession": "P47068",
+  "entry_name": "BBC1_YEAST",
+  "length": 1157,
+  "organism": "Saccharomyces cerevisiae (strain ATCC 204508 / S288c)",
+  "protein_name": "Myosin tail region-interacting protein MTI1",
+  "resolved_via": "id:BBC1_YEAST",
+  "taxon_id": 559292
+ },
+ "BCHB_CHLTE": {
+  "accession": "Q9F715",
+  "entry_name": "BCHB_CHLTE",
+  "length": 537,
+  "organism": "Chlorobaculum tepidum (strain ATCC 49652 / DSM 12025 / NBRC 103806 / TLS)",
+  "protein_name": "Light-independent protochlorophyllide reductase subunit B",
+  "resolved_via": "id:BCHB_CHLTE",
+  "taxon_id": 194439
+ },
+ "CATR_CHLRE": {
+  "accession": "P05434",
+  "entry_name": "CATR_CHLRE",
+  "length": 169,
+  "organism": "Chlamydomonas reinhardtii",
+  "protein_name": "Caltractin",
+  "resolved_via": "id:CATR_CHLRE",
+  "taxon_id": 3055
+ },
+ "CBPA2_HUMAN": {
+  "accession": "P48052",
+  "entry_name": "CBPA2_HUMAN",
+  "length": 419,
+  "organism": "Homo sapiens",
+  "protein_name": "Carboxypeptidase A2",
+  "resolved_via": "id:CBPA2_HUMAN",
+  "taxon_id": 9606
+ },
+ "CBX4_HUMAN": {
+  "accession": "O00257",
+  "entry_name": "CBX4_HUMAN",
+  "length": 560,
+  "organism": "Homo sapiens",
+  "protein_name": "E3 SUMO-protein ligase CBX4",
+  "resolved_via": "id:CBX4_HUMAN",
+  "taxon_id": 9606
+ },
+ "CSN4_MOUSE": {
+  "accession": "O88544",
+  "entry_name": "CSN4_MOUSE",
+  "length": 406,
+  "organism": "Mus musculus",
+  "protein_name": "COP9 signalosome complex subunit 4",
+  "resolved_via": "id:CSN4_MOUSE",
+  "taxon_id": 10090
+ },
+ "CUE1_YEAST": {
+  "accession": "P38428",
+  "entry_name": "CUE1_YEAST",
+  "length": 203,
+  "organism": "Saccharomyces cerevisiae (strain ATCC 204508 / S288c)",
+  "protein_name": "Coupling of ubiquitin conjugation to ER degradation protein 1",
+  "resolved_via": "id:CUE1_YEAST",
+  "taxon_id": 559292
+ },
+ "D7PM05_CLYGR": {
+  "accession": "D7PM05",
+  "entry_name": "D7PM05_CLYGR",
+  "length": 235,
+  "organism": "Clytia gregaria",
+  "protein_name": "Green-fluorescent protein 10",
+  "resolved_via": "id:D7PM05_CLYGR",
+  "taxon_id": 27801
+ },
+ "DLG4_HUMAN": {
+  "accession": "P78352",
+  "entry_name": "DLG4_HUMAN",
+  "length": 724,
+  "organism": "Homo sapiens",
+  "protein_name": "MAGUK scaffold protein DLG4",
+  "resolved_via": "id:DLG4_HUMAN",
+  "taxon_id": 9606
+ },
+ "DNJA1_HUMAN": {
+  "accession": "P31689",
+  "entry_name": "DNJA1_HUMAN",
+  "length": 397,
+  "organism": "Homo sapiens",
+  "protein_name": "DnaJ homolog subfamily A member 1",
+  "resolved_via": "id:DNJA1_HUMAN",
+  "taxon_id": 9606
+ },
+ "DOCK1_MOUSE": {
+  "accession": "Q8BUR4",
+  "entry_name": "DOCK1_MOUSE",
+  "length": 1865,
+  "organism": "Mus musculus",
+  "protein_name": "Dedicator of cytokinesis protein 1",
+  "resolved_via": "id:DOCK1_MOUSE",
+  "taxon_id": 10090
+ },
+ "EPHB2_HUMAN": {
+  "accession": "P29323",
+  "entry_name": "EPHB2_HUMAN",
+  "length": 1055,
+  "organism": "Homo sapiens",
+  "protein_name": "Ephrin type-B receptor 2",
+  "resolved_via": "id:EPHB2_HUMAN",
+  "taxon_id": 9606
+ },
+ "F7YBW8_MESOW": {
+  "accession": "F7YBW8",
+  "entry_name": "F7YBW8_MESOW",
+  "length": 93,
+  "organism": "Mesorhizobium opportunistum (strain LMG 24607 / HAMBI 3007 / WSM2075)",
+  "protein_name": "Addiction module antidote protein, CopG/Arc/MetJ family",
+  "resolved_via": "id:F7YBW8_MESOW",
+  "taxon_id": 536019
+ },
+ "FECA_ECOLI": {
+  "accession": "P13036",
+  "entry_name": "FECA_ECOLI",
+  "length": 774,
+  "organism": "Escherichia coli (strain K12)",
+  "protein_name": "Fe(3+) dicitrate transport protein FecA",
+  "resolved_via": "id:FECA_ECOLI",
+  "taxon_id": 83333
+ },
+ "GCN4_YEAST": {
+  "accession": "P03069",
+  "entry_name": "GCN4_YEAST",
+  "length": 281,
+  "organism": "Saccharomyces cerevisiae (strain ATCC 204508 / S288c)",
+  "protein_name": "General control transcription factor GCN4",
+  "resolved_via": "id:GCN4_YEAST",
+  "taxon_id": 559292
+ },
+ "GRB2_HUMAN": {
+  "accession": "P62993",
+  "entry_name": "GRB2_HUMAN",
+  "length": 217,
+  "organism": "Homo sapiens",
+  "protein_name": "Growth factor receptor-bound protein 2",
+  "resolved_via": "id:GRB2_HUMAN",
+  "taxon_id": 9606
+ },
+ "HECD1_HUMAN": {
+  "accession": "Q9ULT8",
+  "entry_name": "HECD1_HUMAN",
+  "length": 2610,
+  "organism": "Homo sapiens",
+  "protein_name": "E3 ubiquitin-protein ligase HECTD1",
+  "resolved_via": "id:HECD1_HUMAN",
+  "taxon_id": 9606
+ },
+ "HIS7_YEAST": {
+  "accession": "P06633",
+  "entry_name": "HIS7_YEAST",
+  "length": 220,
+  "organism": "Saccharomyces cerevisiae (strain ATCC 204508 / S288c)",
+  "protein_name": "Imidazoleglycerol-phosphate dehydratase",
+  "resolved_via": "id:HIS7_YEAST",
+  "taxon_id": 559292
+ },
+ "ISDH_STAAW": {
+  "accession": "Q8NW39",
+  "entry_name": "ISDH_STAAW",
+  "length": 895,
+  "organism": "Staphylococcus aureus (strain MW2)",
+  "protein_name": "Iron-regulated surface determinant protein H",
+  "resolved_via": "id:ISDH_STAAW",
+  "taxon_id": 196620
+ },
+ "MAFG_MOUSE": {
+  "accession": "O54790",
+  "entry_name": "MAFG_MOUSE",
+  "length": 162,
+  "organism": "Mus musculus",
+  "protein_name": "Transcription factor MafG",
+  "resolved_via": "id:MAFG_MOUSE",
+  "taxon_id": 10090
+ },
+ "MBD11_ARATH": {
+  "accession": "Q9LW00",
+  "entry_name": "MBD11_ARATH",
+  "length": 254,
+  "organism": "Arabidopsis thaliana",
+  "protein_name": "Methyl-CpG-binding domain-containing protein 11",
+  "resolved_via": "id:MBD11_ARATH",
+  "taxon_id": 3702
+ },
+ "MYO3_YEAST": {
+  "accession": "P36006",
+  "entry_name": "MYO3_YEAST",
+  "length": 1272,
+  "organism": "Saccharomyces cerevisiae (strain ATCC 204508 / S288c)",
+  "protein_name": "Myosin-3",
+  "resolved_via": "id:MYO3_YEAST",
+  "taxon_id": 559292
+ },
+ "NKX31_HUMAN": {
+  "accession": "Q99801",
+  "entry_name": "NKX31_HUMAN",
+  "length": 234,
+  "organism": "Homo sapiens",
+  "protein_name": "Homeobox protein Nkx-3.1",
+  "resolved_via": "id:NKX31_HUMAN",
+  "taxon_id": 9606
+ },
+ "NUSA_ECOLI": {
+  "accession": "P0AFF6",
+  "entry_name": "NUSA_ECOLI",
+  "length": 495,
+  "organism": "Escherichia coli (strain K12)",
+  "protein_name": "Transcription termination/antitermination protein NusA",
+  "resolved_via": "id:NUSA_ECOLI",
+  "taxon_id": 83333
+ },
+ "NUSG_MYCTU": {
+  "accession": "P9WIU9",
+  "entry_name": "NUSG_MYCTU",
+  "length": 238,
+  "organism": "Mycobacterium tuberculosis (strain ATCC 25618 / H37Rv)",
+  "protein_name": "Transcription termination/antitermination protein NusG",
+  "resolved_via": "id:NUSG_MYCTU",
+  "taxon_id": 83332
+ },
+ "OBSCN_HUMAN": {
+  "accession": "Q5VST9",
+  "entry_name": "OBSCN_HUMAN",
+  "length": 7968,
+  "organism": "Homo sapiens",
+  "protein_name": "Obscurin",
+  "resolved_via": "id:OBSCN_HUMAN",
+  "taxon_id": 9606
+ },
+ "ODP2_GEOSE": {
+  "accession": "P11961",
+  "entry_name": "ODP2_GEOSE",
+  "length": 428,
+  "organism": "Geobacillus stearothermophilus",
+  "protein_name": "Dihydrolipoyllysine-residue acetyltransferase component of pyruvate dehydrogenase complex",
+  "resolved_via": "id:ODP2_GEOSE",
+  "taxon_id": 1422
+ },
+ "PABP_YEAST": {
+  "accession": "P04147",
+  "entry_name": "PABP_YEAST",
+  "length": 577,
+  "organism": "Saccharomyces cerevisiae (strain ATCC 204508 / S288c)",
+  "protein_name": "Polyadenylate-binding protein, cytoplasmic and nuclear",
+  "resolved_via": "id:PABP_YEAST",
+  "taxon_id": 559292
+ },
+ "PHOT_CHLRE": {
+  "accession": "Q8LPD9",
+  "entry_name": "PHOT_CHLRE",
+  "length": 749,
+  "organism": "Chlamydomonas reinhardtii",
+  "protein_name": "Phototropin",
+  "resolved_via": "id:PHOT_CHLRE",
+  "taxon_id": 3055
+ },
+ "PIN1_HUMAN": {
+  "accession": "Q13526",
+  "entry_name": "PIN1_HUMAN",
+  "length": 163,
+  "organism": "Homo sapiens",
+  "protein_name": "Peptidyl-prolyl cis-trans isomerase NIMA-interacting 1",
+  "resolved_via": "id:PIN1_HUMAN",
+  "taxon_id": 9606
+ },
+ "PITX2_HUMAN": {
+  "accession": "Q99697",
+  "entry_name": "PITX2_HUMAN",
+  "length": 317,
+  "organism": "Homo sapiens",
+  "protein_name": "Pituitary homeobox 2",
+  "resolved_via": "id:PITX2_HUMAN",
+  "taxon_id": 9606
+ },
+ "POLG_PESV": {
+  "accession": "Q9QEJ5",
+  "entry_name": "POLG_PESV",
+  "length": 2254,
+  "organism": "Porcine enteric sapovirus (isolate Swine/United States/Cowden/1980)",
+  "protein_name": "Genome polyprotein",
+  "resolved_via": "id:POLG_PESV",
+  "taxon_id": 523795
+ },
+ "PR40A_HUMAN": {
+  "accession": "O75400",
+  "entry_name": "PR40A_HUMAN",
+  "length": 957,
+  "organism": "Homo sapiens",
+  "protein_name": "Pre-mRNA-processing factor 40 homolog A",
+  "resolved_via": "id:PR40A_HUMAN",
+  "taxon_id": 9606
+ },
+ "PSAE_PICP2": {
+  "accession": "P31969",
+  "entry_name": "PSAE_PICP2",
+  "length": 70,
+  "organism": "Picosynechococcus sp. (strain ATCC 27264 / PCC 7002 / PR-6)",
+  "protein_name": "Photosystem I reaction center subunit IV",
+  "resolved_via": "id:PSAE_PICP2",
+  "taxon_id": 32049
+ },
+ "Q6WV12_9ALTO": {
+  "accession": "Q6WV12",
+  "entry_name": "Q6WV12_9ALTO",
+  "length": 222,
+  "organism": "Pontellina plumata",
+  "protein_name": "Green fluorescent protein 2",
+  "resolved_via": "accession:Q6WV12 (mnemonic Q6WV12_9MAXI is stale)",
+  "stale_mnemonic": "Q6WV12_9MAXI",
+  "taxon_id": 239963
+ },
+ "Q8WTC7_9CNID": {
+  "accession": "Q8WTC7",
+  "entry_name": "Q8WTC7_9CNID",
+  "length": 238,
+  "organism": "Aequorea macrodactyla",
+  "protein_name": "Green fluorescent protein",
+  "resolved_via": "id:Q8WTC7_9CNID",
+  "taxon_id": 147615
+ },
+ "RAD_ANTMA": {
+  "accession": "Q58FS3",
+  "entry_name": "RAD_ANTMA",
+  "length": 93,
+  "organism": "Antirrhinum majus",
+  "protein_name": "Transcription factor RADIALIS",
+  "resolved_via": "id:RAD_ANTMA",
+  "taxon_id": 4151
+ },
+ "RASK_HUMAN": {
+  "accession": "P01116",
+  "entry_name": "RASK_HUMAN",
+  "length": 189,
+  "organism": "Homo sapiens",
+  "protein_name": "GTPase KRas",
+  "resolved_via": "id:RASK_HUMAN",
+  "taxon_id": 9606
+ },
+ "RBP1_HUMAN": {
+  "accession": "Q15311",
+  "entry_name": "RBP1_HUMAN",
+  "length": 655,
+  "organism": "Homo sapiens",
+  "protein_name": "RalA-binding protein 1",
+  "resolved_via": "id:RBP1_HUMAN",
+  "taxon_id": 9606
+ },
+ "RCD1_ARATH": {
+  "accession": "Q8RY59",
+  "entry_name": "RCD1_ARATH",
+  "length": 589,
+  "organism": "Arabidopsis thaliana",
+  "protein_name": "Inactive poly [ADP-ribose] polymerase RCD1",
+  "resolved_via": "id:RCD1_ARATH",
+  "taxon_id": 3702
+ },
+ "RCRO_LAMBD": {
+  "accession": "P03040",
+  "entry_name": "RCRO_LAMBD",
+  "length": 66,
+  "organism": "Escherichia phage lambda",
+  "protein_name": "Regulatory protein cro",
+  "resolved_via": "id:RCRO_LAMBD",
+  "taxon_id": 2681611
+ },
+ "RD23A_HUMAN": {
+  "accession": "P54725",
+  "entry_name": "RD23A_HUMAN",
+  "length": 363,
+  "organism": "Homo sapiens",
+  "protein_name": "Lysine-specific demethylase RAD23A",
+  "resolved_via": "id:RD23A_HUMAN",
+  "taxon_id": 9606
+ },
+ "RFAH_ECOLI": {
+  "accession": "P0AFW0",
+  "entry_name": "RFAH_ECOLI",
+  "length": 162,
+  "organism": "Escherichia coli (strain K12)",
+  "protein_name": "Transcription antitermination protein RfaH",
+  "resolved_via": "id:RFAH_ECOLI",
+  "taxon_id": 83333
+ },
+ "RL20_AQUAE": {
+  "accession": "O67086",
+  "entry_name": "RL20_AQUAE",
+  "length": 118,
+  "organism": "Aquifex aeolicus (strain VF5)",
+  "protein_name": "Large ribosomal subunit protein bL20",
+  "resolved_via": "id:RL20_AQUAE",
+  "taxon_id": 224324
+ },
+ "RPC1_BP434": {
+  "accession": "P16117",
+  "entry_name": "RPC1_BP434",
+  "length": 95,
+  "organism": "Enterobacteria phage 434",
+  "protein_name": "Repressor protein CI",
+  "resolved_via": "id:RPC1_BP434",
+  "taxon_id": 10712
+ },
+ "SAV1_MOUSE": {
+  "accession": "Q8VEB2",
+  "entry_name": "SAV1_MOUSE",
+  "length": 386,
+  "organism": "Mus musculus",
+  "protein_name": "Protein salvador homolog 1",
+  "resolved_via": "id:SAV1_MOUSE",
+  "taxon_id": 10090
+ },
+ "SDA_BACSU": {
+  "accession": "Q7WY62",
+  "entry_name": "SDA_BACSU",
+  "length": 52,
+  "organism": "Bacillus subtilis (strain 168)",
+  "protein_name": "Sporulation inhibitor sda",
+  "resolved_via": "id:SDA_BACSU",
+  "taxon_id": 224308
+ },
+ "SPA_STAAU": {
+  "accession": "P38507",
+  "entry_name": "SPA_STAAU",
+  "length": 508,
+  "organism": "Staphylococcus aureus",
+  "protein_name": "Immunoglobulin G-binding protein A",
+  "resolved_via": "id:SPA_STAAU",
+  "taxon_id": 1280
+ },
+ "SPG1_STRSG": {
+  "accession": "P06654",
+  "entry_name": "SPG1_STRSG",
+  "length": 448,
+  "organism": "Streptococcus sp. group G",
+  "protein_name": "Immunoglobulin G-binding protein G",
+  "resolved_via": "id:SPG1_STRSG",
+  "taxon_id": 1320
+ },
+ "SPG2_STRSG": {
+  "accession": "P19909",
+  "entry_name": "SPG2_STRSG",
+  "length": 593,
+  "organism": "Streptococcus sp. group G",
+  "protein_name": "Immunoglobulin G-binding protein G",
+  "resolved_via": "id:SPG2_STRSG",
+  "taxon_id": 1320
+ },
+ "SPTN1_CHICK": {
+  "accession": "P07751",
+  "entry_name": "SPTN1_CHICK",
+  "length": 2477,
+  "organism": "Gallus gallus",
+  "protein_name": "Spectrin alpha chain, non-erythrocytic 1",
+  "resolved_via": "id:SPTN1_CHICK",
+  "taxon_id": 9031
+ },
+ "SR43C_ARATH": {
+  "accession": "O22265",
+  "entry_name": "SR43C_ARATH",
+  "length": 373,
+  "organism": "Arabidopsis thaliana",
+  "protein_name": "Signal recognition particle 43 kDa protein, chloroplastic",
+  "resolved_via": "id:SR43C_ARATH",
+  "taxon_id": 3702
+ },
+ "SRBS1_HUMAN": {
+  "accession": "Q9BX66",
+  "entry_name": "SRBS1_HUMAN",
+  "length": 1292,
+  "organism": "Homo sapiens",
+  "protein_name": "Sorbin and SH3 domain-containing protein 1",
+  "resolved_via": "id:SRBS1_HUMAN",
+  "taxon_id": 9606
+ },
+ "TCRG1_MOUSE": {
+  "accession": "Q8CGF7",
+  "entry_name": "TCRG1_MOUSE",
+  "length": 1100,
+  "organism": "Mus musculus",
+  "protein_name": "Transcription elongation regulator 1",
+  "resolved_via": "id:TCRG1_MOUSE",
+  "taxon_id": 10090
+ },
+ "THO1_YEAST": {
+  "accession": "P40040",
+  "entry_name": "THO1_YEAST",
+  "length": 218,
+  "organism": "Saccharomyces cerevisiae (strain ATCC 204508 / S288c)",
+  "protein_name": "Protein THO1",
+  "resolved_via": "id:THO1_YEAST",
+  "taxon_id": 559292
+ },
+ "TNKS2_HUMAN": {
+  "accession": "Q9H2K2",
+  "entry_name": "TNKS2_HUMAN",
+  "length": 1166,
+  "organism": "Homo sapiens",
+  "protein_name": "Poly [ADP-ribose] polymerase tankyrase-2",
+  "resolved_via": "id:TNKS2_HUMAN",
+  "taxon_id": 9606
+ },
+ "UBE4B_HUMAN": {
+  "accession": "O95155",
+  "entry_name": "UBE4B_HUMAN",
+  "length": 1302,
+  "organism": "Homo sapiens",
+  "protein_name": "Ubiquitin conjugation factor E4 B",
+  "resolved_via": "id:UBE4B_HUMAN",
+  "taxon_id": 9606
+ },
+ "UBR5_HUMAN": {
+  "accession": "O95071",
+  "entry_name": "UBR5_HUMAN",
+  "length": 2799,
+  "organism": "Homo sapiens",
+  "protein_name": "E3 ubiquitin-protein ligase UBR5",
+  "resolved_via": "id:UBR5_HUMAN",
+  "taxon_id": 9606
+ },
+ "VILI_CHICK": {
+  "accession": "P02640",
+  "entry_name": "VILI_CHICK",
+  "length": 826,
+  "organism": "Gallus gallus",
+  "protein_name": "Villin-1",
+  "resolved_via": "id:VILI_CHICK",
+  "taxon_id": 9031
+ },
+ "YAIA_ECOLI": {
+  "accession": "P0AAN5",
+  "entry_name": "YAIA_ECOLI",
+  "length": 63,
+  "organism": "Escherichia coli (strain K12)",
+  "protein_name": "Uncharacterized protein YaiA",
+  "resolved_via": "id:YAIA_ECOLI",
+  "taxon_id": 83333
+ },
+ "YAP1_HUMAN": {
+  "accession": "P46937",
+  "entry_name": "YAP1_HUMAN",
+  "length": 504,
+  "organism": "Homo sapiens",
+  "protein_name": "Transcriptional coactivator YAP1",
+  "resolved_via": "id:YAP1_HUMAN",
+  "taxon_id": 9606
+ },
+ "YNZC_BACSU": {
+  "accession": "O31818",
+  "entry_name": "YNZC_BACSU",
+  "length": 77,
+  "organism": "Bacillus subtilis (strain 168)",
+  "protein_name": "UPF0291 protein YnzC",
+  "resolved_via": "id:YNZC_BACSU",
+  "taxon_id": 224308
+ }
+}

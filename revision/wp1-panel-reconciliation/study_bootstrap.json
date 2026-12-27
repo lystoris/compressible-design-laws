@@ -1,0 +1,287 @@
+{
+  "t1": {
+    "before": {
+      "n_groups": 16,
+      "n_assays": 69,
+      "rho": -0.4764705882352941,
+      "ci95": [
+        -0.9043419566539467,
+        0.1316245867652826
+      ],
+      "ci_width": 1.0359665434192293,
+      "boot_n": 10000,
+      "frac_boots_weaker_than_-0.5": 0.5205,
+      "frac_boots_positive": 0.064,
+      "jackknife_top3": [
+        {
+          "dropped": "Wu_2016",
+          "rho": -0.7392857142857142,
+          "delta": -0.2628151260504201
+        },
+        {
+          "dropped": "Aakre_2015",
+          "rho": -0.36428571428571427,
+          "delta": 0.11218487394957982
+        },
+        {
+          "dropped": "Araya_2012",
+          "rho": -0.5499999999999999,
+          "delta": -0.07352941176470584
+        }
+      ],
+      "studies": [
+        "Aakre_2015",
+        "Araya_2012",
+        "Chen_2023",
+        "Ding_2023",
+        "Faure_2021",
+        "Melamed_2013",
+        "Olson_2014",
+        "Pokusaeva_2019",
+        "Sarkisyan_2016",
+        "Seuma_2022",
+        "Sinai_2021",
+        "Somermeyer_2022",
+        "Staller_2018",
+        "Tsuboyama_2023",
+        "Weng_2022",
+        "Wu_2016"
+      ]
+    },
+    "after": {
+      "n_groups": 13,
+      "n_assays": 66,
+      "rho": -0.7142857142857143,
+      "ci95": [
+        -0.9490084985835694,
+        -0.15254237288135594
+      ],
+      "ci_width": 0.7964661257022134,
+      "boot_n": 10000,
+      "frac_boots_weaker_than_-0.5": 0.1766,
+      "frac_boots_positive": 0.0094,
+      "jackknife_top3": [
+        {
+          "dropped": "Araya_2012",
+          "rho": -0.8461538461538463,
+          "delta": -0.13186813186813195
+        },
+        {
+          "dropped": "Aakre_2015",
+          "rho": -0.6363636363636365,
+          "delta": 0.07792207792207784
+        },
+        {
+          "dropped": "Tsuboyama_2023",
+          "rho": -0.6363636363636365,
+          "delta": 0.07792207792207784
+        }
+      ],
+      "studies": [
+        "Aakre_2015",
+        "Araya_2012",
+        "Chen_2023",
+        "Ding_2023",
+        "Faure_2021",
+        "Melamed_2013",
+        "Olson_2014",
+        "Pokusaeva_2019",
+        "Seuma_2022",
+        "Somermeyer_2022",
+        "Staller_2018",
+        "Tsuboyama_2023",
+        "Weng_2022"
+      ]
+    }
+  },
+  "t2": {
+    "before": {
+      "n_groups": 16,
+      "n_assays": 69,
+      "rho": -0.5323529411764706,
+      "ci95": [
+        -0.9367469879518072,
+        0.08929237739872059
+      ],
+      "ci_width": 1.0260393653505278,
+      "boot_n": 10000,
+      "frac_boots_weaker_than_-0.5": 0.4334,
+      "frac_boots_positive": 0.0471,
+      "jackknife_top3": [
+        {
+          "dropped": "Wu_2016",
+          "rho": -0.8107142857142855,
+          "delta": -0.2783613445378149
+        },
+        {
+          "dropped": "Aakre_2015",
+          "rho": -0.4392857142857142,
+          "delta": 0.09306722689075636
+        },
+        {
+          "dropped": "Araya_2012",
+          "rho": -0.5857142857142856,
+          "delta": -0.05336134453781505
+        }
+      ],
+      "studies": [
+        "Aakre_2015",
+        "Araya_2012",
+        "Chen_2023",
+        "Ding_2023",
+        "Faure_2021",
+        "Melamed_2013",
+        "Olson_2014",
+        "Pokusaeva_2019",
+        "Sarkisyan_2016",
+        "Seuma_2022",
+        "Sinai_2021",
+        "Somermeyer_2022",
+        "Staller_2018",
+        "Tsuboyama_2023",
+        "Weng_2022",
+        "Wu_2016"
+      ]
+    },
+    "after": {
+      "n_groups": 13,
+      "n_assays": 66,
+      "rho": -0.8296703296703297,
+      "ci95": [
+        -0.9776536312849162,
+        -0.39028944911297886
+      ],
+      "ci_width": 0.5873641821719373,
+      "boot_n": 10000,
+      "frac_boots_weaker_than_-0.5": 0.0514,
+      "frac_boots_positive": 0.0015,
+      "jackknife_top3": [
+        {
+          "dropped": "Araya_2012",
+          "rho": -0.9370629370629372,
+          "delta": -0.10739260739260748
+        },
+        {
+          "dropped": "Ding_2023",
+          "rho": -0.7832167832167832,
+          "delta": 0.04645354645354649
+        },
+        {
+          "dropped": "Tsuboyama_2023",
+          "rho": -0.7832167832167832,
+          "delta": 0.04645354645354649
+        }
+      ],
+      "studies": [
+        "Aakre_2015",
+        "Araya_2012",
+        "Chen_2023",
+        "Ding_2023",
+        "Faure_2021",
+        "Melamed_2013",
+        "Olson_2014",
+        "Pokusaeva_2019",
+        "Seuma_2022",
+        "Somermeyer_2022",
+        "Staller_2018",
+        "Tsuboyama_2023",
+        "Weng_2022"
+      ]
+    }
+  },
+  "t3": {
+    "before": {
+      "n_groups": 16,
+      "n_assays": 69,
+      "rho": -0.4382352941176471,
+      "ci95": [
+        -0.9310344827586207,
+        0.1969702665755297
+      ],
+      "ci_width": 1.1280047493341503,
+      "boot_n": 10000,
+      "frac_boots_weaker_than_-0.5": 0.554,
+      "frac_boots_positive": 0.0899,
+      "jackknife_top3": [
+        {
+          "dropped": "Wu_2016",
+          "rho": -0.7464285714285712,
+          "delta": -0.3081932773109241
+        },
+        {
+          "dropped": "Araya_2012",
+          "rho": -0.5464285714285714,
+          "delta": -0.10819327731092426
+        },
+        {
+          "dropped": "Ding_2023",
+          "rho": -0.3714285714285714,
+          "delta": 0.06680672268907573
+        }
+      ],
+      "studies": [
+        "Aakre_2015",
+        "Araya_2012",
+        "Chen_2023",
+        "Ding_2023",
+        "Faure_2021",
+        "Melamed_2013",
+        "Olson_2014",
+        "Pokusaeva_2019",
+        "Sarkisyan_2016",
+        "Seuma_2022",
+        "Sinai_2021",
+        "Somermeyer_2022",
+        "Staller_2018",
+        "Tsuboyama_2023",
+        "Weng_2022",
+        "Wu_2016"
+      ]
+    },
+    "after": {
+      "n_groups": 13,
+      "n_assays": 66,
+      "rho": -0.7637362637362637,
+      "ci95": [
+        -0.9665738161559888,
+        -0.24998249299719913
+      ],
+      "ci_width": 0.7165913231587897,
+      "boot_n": 10000,
+      "frac_boots_weaker_than_-0.5": 0.1161,
+      "frac_boots_positive": 0.004,
+      "jackknife_top3": [
+        {
+          "dropped": "Araya_2012",
+          "rho": -0.9160839160839163,
+          "delta": -0.15234765234765257
+        },
+        {
+          "dropped": "Ding_2023",
+          "rho": -0.6993006993006995,
+          "delta": 0.0644355644355642
+        },
+        {
+          "dropped": "Aakre_2015",
+          "rho": -0.7062937062937064,
+          "delta": 0.05744255744255733
+        }
+      ],
+      "studies": [
+        "Aakre_2015",
+        "Araya_2012",
+        "Chen_2023",
+        "Ding_2023",
+        "Faure_2021",
+        "Melamed_2013",
+        "Olson_2014",
+        "Pokusaeva_2019",
+        "Seuma_2022",
+        "Somermeyer_2022",
+        "Staller_2018",
+        "Tsuboyama_2023",
+        "Weng_2022"
+      ]
+    }
+  }
+}

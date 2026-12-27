@@ -1,0 +1,9 @@
+{
+  "traj": "t1",
+  "n": 13,
+  "partial_effd": -0.7241200588099453,
+  "partial_nomd": 0.549929022847814,
+  "rho_effd": -0.5879120879120878,
+  "rho_nomd": -0.20082549947646627,
+  "effd_beats_nomd": true
+}

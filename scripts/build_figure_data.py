@@ -47,6 +47,10 @@ import json
 
 import pandas as pd
 from scipy import stats
+# run from a bare checkout, with no install step
+import sys as _sys, pathlib as _pathlib
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parent.parent / "src"))
+
 
 from cdl.stats import eta2
 from cdl.simulator import load_simulator, enzyme_sensitivity

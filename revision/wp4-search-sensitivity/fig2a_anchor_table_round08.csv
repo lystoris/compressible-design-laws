@@ -1,0 +1,5 @@
+anchor,id,d,N,nfolds,r2_law,r2_blackbox,lambda_ratio,lambda_clipped,median_nodes,screened_features,library,allow_nonlinear,example_law,canonical_r2_law,canonical_r2_blackbox,delta_r2_law,reproduces_canonical
+betacarotene,beta-carotene,3,32,5,0.9199,0.9751,0.9434,0.9434,10,3,inter_nl,True,C + C/B + A*C,0.9199,0.9751,-0.0,True
+tryptophan,tryptophan,5,307,5,-0.2687,0.1333,-2.0162,0.0,10,5,inter_nl,True,1/TKL1 + TKL1 + TKL1^2,0.3296,0.3815,-0.5983,False
+limonene,limonene,9,30,5,0.3896,0.6251,0.6233,0.6233,10,9,inter_nl,True,Q40322_MENSP/ERG8_YEAST + 1/KIME_YEAST + Q9FD86_STAAU,0.3896,0.6251,0.0,True
+isoprenol,isoprenol,121,401,5,0.4322,0.4493,0.9619,0.9619,10,40,inter,False,PP_0815 + PP_0812 + PP_0528 + PP_0814 + PP_0813,0.4322,0.4564,-0.0,True

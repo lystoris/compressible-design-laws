@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software or data, please cite the paper below."
-title: "Compressible design laws: reproducibility code for \"Effective dimensionality governs when combinatorial design landscapes compress into interpretable laws\""
+title: "Compressible design laws: reproducibility code for \"Effective dimensionality predicts when biological design landscapes compress into interpretable laws\""
 type: software
 authors:
   - given-names: Joshua
@@ -11,15 +11,18 @@ authors:
     family-names: Xu
 repository-code: "https://github.com/lystoris/compressible-design-laws"
 license: MIT
-version: 0.1.0
-date-released: "2026-01-01"
+version: 1.1.0
+date-released: "2026-12-27"
 identifiers:
   - type: doi
     value: 10.5281/zenodo.21238983
     description: "Data archive (Zenodo) accompanying this code release"
+  - type: doi
+    value: 10.5281/zenodo.15293562
+    description: "ProteinGym substitution assays (Zenodo), the source of the combinatorial subset"
 preferred-citation:
   type: article
-  title: "Effective dimensionality governs when combinatorial design landscapes compress into interpretable laws"
+  title: "Effective dimensionality predicts when biological design landscapes compress into interpretable laws"
   authors:
     - given-names: Joshua
       family-names: Xu

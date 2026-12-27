@@ -1,8 +1,8 @@
 # Data archive: `compressible-design-laws`
 
 This folder is the **data payload** for the code release accompanying Xu, Tu & Xu,
-"Effective dimensionality governs when combinatorial design landscapes compress into interpretable
-laws". It is **not committed to git** (the repo `.gitignore` excludes `data/**`); it is
+"Effective dimensionality predicts when biological design landscapes compress into interpretable
+laws" (*Digital Discovery*). It is **not committed to git** (the repo `.gitignore` excludes `data/**`); it is
 uploaded to Zenodo and fetched by `scripts/fetch_data.py` / `make data`.
 
 **Zenodo DOI: [10.5281/zenodo.21238983](https://doi.org/10.5281/zenodo.21238983)** — `make data`

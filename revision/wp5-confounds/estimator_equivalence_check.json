@@ -1,0 +1,475 @@
+{
+  "max_abs_diff_k1": 0.0,
+  "cases": [
+    {
+      "traj": "t1",
+      "panel": "pooled_n79",
+      "y": "r2_law",
+      "x": "eff_d",
+      "control": "nom_d",
+      "published": -0.7937105145932059,
+      "generalised": -0.7937105145932059,
+      "abs_diff": 0.0
+    },
+    {
+      "traj": "t1",
+      "panel": "pooled_n79",
+      "y": "r2_law",
+      "x": "nom_d",
+      "control": "eff_d",
+      "published": 0.35989022210367533,
+      "generalised": 0.35989022210367533,
+      "abs_diff": 0.0
+    },
+    {
+      "traj": "t1",
+      "panel": "pooled_n79",
+      "y": "r2_law",
+      "x": "eff_d",
+      "control": "N",
+      "published": -0.7704268102128851,
+      "generalised": -0.7704268102128851,
+      "abs_diff": 0.0
+    },
+    {
+      "traj": "t1",
+      "panel": "pooled_n79",
+      "y": "r2_law",
+      "x": "eff_d",
+      "control": "r2_bb",
+      "published": -0.5689567724920316,
+      "generalised": -0.5689567724920316,
+      "abs_diff": 0.0
+    },
+    {
+      "traj": "t1",
+      "panel": "pooled_n79",
+      "y": "r2_law",
+      "x": "eff_d",
+      "control": "p_encoded",
+      "published": -0.7565585567521442,
+      "generalised": -0.7565585567521442,
+      "abs_diff": 0.0
+    },
+    {
+      "traj": "t1",
+      "panel": "curated",
+      "y": "r2_law",
+      "x": "eff_d",
+      "control": "nom_d",
+      "published": -0.7241200588099453,
+      "generalised": -0.7241200588099453,
+      "abs_diff": 0.0
+    },
+    {
+      "traj": "t1",
+      "panel": "curated",
+      "y": "r2_law",
+      "x": "nom_d",
+      "control": "eff_d",
+      "published": 0.549929022847814,
+      "generalised": 0.549929022847814,
+      "abs_diff": 0.0
+    },
+    {
+      "traj": "t1",
+      "panel": "curated",
+      "y": "r2_law",
+      "x": "eff_d",
+      "control": "N",
+      "published": -0.5701724022455011,
+      "generalised": -0.5701724022455011,
+      "abs_diff": 0.0
+    },
+    {
+      "traj": "t1",
+      "panel": "curated",
+      "y": "r2_law",
+      "x": "eff_d",
+      "control": "r2_bb",
+      "published": -0.12702814485538144,
+      "generalised": -0.12702814485538144,
+      "abs_diff": 0.0
+    },
+    {
+      "traj": "t1",
+      "panel": "curated",
+      "y": "r2_law",
+      "x": "eff_d",
+      "control": "p_encoded",
+      "published": -0.39038780081504126,
+      "generalised": -0.39038780081504126,
+      "abs_diff": 0.0
+    },
+    {
+      "traj": "t1",
+      "panel": "ProteinGym",
+      "y": "r2_law",
+      "x": "eff_d",
+      "control": "nom_d",
+      "published": -0.8823467982275557,
+      "generalised": -0.8823467982275557,
+      "abs_diff": 0.0
+    },
+    {
+      "traj": "t1",
+      "panel": "ProteinGym",
+      "y": "r2_law",
+      "x": "nom_d",
+      "control": "eff_d",
+      "published": 0.3384354193671472,
+      "generalised": 0.3384354193671472,
+      "abs_diff": 0.0
+    },
+    {
+      "traj": "t1",
+      "panel": "ProteinGym",
+      "y": "r2_law",
+      "x": "eff_d",
+      "control": "N",
+      "published": -0.8708812542054805,
+      "generalised": -0.8708812542054805,
+      "abs_diff": 0.0
+    },
+    {
+      "traj": "t1",
+      "panel": "ProteinGym",
+      "y": "r2_law",
+      "x": "eff_d",
+      "control": "r2_bb",
+      "published": -0.7434953901553114,
+      "generalised": -0.7434953901553114,
+      "abs_diff": 0.0
+    },
+    {
+      "traj": "t1",
+      "panel": "ProteinGym",
+      "y": "r2_law",
+      "x": "eff_d",
+      "control": "p_encoded",
+      "published": -0.8655383181105102,
+      "generalised": -0.8655383181105102,
+      "abs_diff": 0.0
+    },
+    {
+      "traj": "t2",
+      "panel": "pooled_n79",
+      "y": "r2_law",
+      "x": "eff_d",
+      "control": "nom_d",
+      "published": -0.7744441422452243,
+      "generalised": -0.7744441422452243,
+      "abs_diff": 0.0
+    },
+    {
+      "traj": "t2",
+      "panel": "pooled_n79",
+      "y": "r2_law",
+      "x": "nom_d",
+      "control": "eff_d",
+      "published": 0.37366061431899644,
+      "generalised": 0.37366061431899644,
+      "abs_diff": 0.0
+    },
+    {
+      "traj": "t2",
+      "panel": "pooled_n79",
+      "y": "r2_law",
+      "x": "eff_d",
+      "control": "N",
+      "published": -0.7393042940678487,
+      "generalised": -0.7393042940678487,
+      "abs_diff": 0.0
+    },
+    {
+      "traj": "t2",
+      "panel": "pooled_n79",
+      "y": "r2_law",
+      "x": "eff_d",
+      "control": "r2_bb",
+      "published": -0.4804949801325974,
+      "generalised": -0.4804949801325974,
+      "abs_diff": 0.0
+    },
+    {
+      "traj": "t2",
+      "panel": "pooled_n79",
+      "y": "r2_law",
+      "x": "eff_d",
+      "control": "p_encoded",
+      "published": -0.7369183889911077,
+      "generalised": -0.7369183889911077,
+      "abs_diff": 0.0
+    },
+    {
+      "traj": "t2",
+      "panel": "curated",
+      "y": "r2_law",
+      "x": "eff_d",
+      "control": "nom_d",
+      "published": -0.6223167882681483,
+      "generalised": -0.6223167882681483,
+      "abs_diff": 0.0
+    },
+    {
+      "traj": "t2",
+      "panel": "curated",
+      "y": "r2_law",
+      "x": "nom_d",
+      "control": "eff_d",
+      "published": 0.509348888959695,
+      "generalised": 0.509348888959695,
+      "abs_diff": 0.0
+    },
+    {
+      "traj": "t2",
+      "panel": "curated",
+      "y": "r2_law",
+      "x": "eff_d",
+      "control": "N",
+      "published": -0.3883704739819133,
+      "generalised": -0.3883704739819133,
+      "abs_diff": 0.0
+    },
+    {
+      "traj": "t2",
+      "panel": "curated",
+      "y": "r2_law",
+      "x": "eff_d",
+      "control": "r2_bb",
+      "published": 0.16639676095649847,
+      "generalised": 0.16639676095649847,
+      "abs_diff": 0.0
+    },
+    {
+      "traj": "t2",
+      "panel": "curated",
+      "y": "r2_law",
+      "x": "eff_d",
+      "control": "p_encoded",
+      "published": -0.13050174271075393,
+      "generalised": -0.13050174271075393,
+      "abs_diff": 0.0
+    },
+    {
+      "traj": "t2",
+      "panel": "ProteinGym",
+      "y": "r2_law",
+      "x": "eff_d",
+      "control": "nom_d",
+      "published": -0.8840992863709852,
+      "generalised": -0.8840992863709852,
+      "abs_diff": 0.0
+    },
+    {
+      "traj": "t2",
+      "panel": "ProteinGym",
+      "y": "r2_law",
+      "x": "nom_d",
+      "control": "eff_d",
+      "published": 0.3522562605195289,
+      "generalised": 0.3522562605195289,
+      "abs_diff": 0.0
+    },
+    {
+      "traj": "t2",
+      "panel": "ProteinGym",
+      "y": "r2_law",
+      "x": "eff_d",
+      "control": "N",
+      "published": -0.872020477232938,
+      "generalised": -0.872020477232938,
+      "abs_diff": 0.0
+    },
+    {
+      "traj": "t2",
+      "panel": "ProteinGym",
+      "y": "r2_law",
+      "x": "eff_d",
+      "control": "r2_bb",
+      "published": -0.7178962458488317,
+      "generalised": -0.7178962458488317,
+      "abs_diff": 0.0
+    },
+    {
+      "traj": "t2",
+      "panel": "ProteinGym",
+      "y": "r2_law",
+      "x": "eff_d",
+      "control": "p_encoded",
+      "published": -0.8671596670237575,
+      "generalised": -0.8671596670237575,
+      "abs_diff": 0.0
+    },
+    {
+      "traj": "t3",
+      "panel": "pooled_n79",
+      "y": "r2_law",
+      "x": "eff_d",
+      "control": "nom_d",
+      "published": -0.7640957942022407,
+      "generalised": -0.7640957942022407,
+      "abs_diff": 0.0
+    },
+    {
+      "traj": "t3",
+      "panel": "pooled_n79",
+      "y": "r2_law",
+      "x": "nom_d",
+      "control": "eff_d",
+      "published": 0.34842304981882305,
+      "generalised": 0.34842304981882305,
+      "abs_diff": 0.0
+    },
+    {
+      "traj": "t3",
+      "panel": "pooled_n79",
+      "y": "r2_law",
+      "x": "eff_d",
+      "control": "N",
+      "published": -0.7347314865785008,
+      "generalised": -0.7347314865785008,
+      "abs_diff": 0.0
+    },
+    {
+      "traj": "t3",
+      "panel": "pooled_n79",
+      "y": "r2_law",
+      "x": "eff_d",
+      "control": "r2_bb",
+      "published": -0.5056975612437199,
+      "generalised": -0.5056975612437199,
+      "abs_diff": 0.0
+    },
+    {
+      "traj": "t3",
+      "panel": "pooled_n79",
+      "y": "r2_law",
+      "x": "eff_d",
+      "control": "p_encoded",
+      "published": -0.7314237424005547,
+      "generalised": -0.7314237424005547,
+      "abs_diff": 0.0
+    },
+    {
+      "traj": "t3",
+      "panel": "curated",
+      "y": "r2_law",
+      "x": "eff_d",
+      "control": "nom_d",
+      "published": -0.7049622336027027,
+      "generalised": -0.7049622336027027,
+      "abs_diff": 0.0
+    },
+    {
+      "traj": "t3",
+      "panel": "curated",
+      "y": "r2_law",
+      "x": "nom_d",
+      "control": "eff_d",
+      "published": 0.6008434567127314,
+      "generalised": 0.6008434567127314,
+      "abs_diff": 0.0
+    },
+    {
+      "traj": "t3",
+      "panel": "curated",
+      "y": "r2_law",
+      "x": "eff_d",
+      "control": "N",
+      "published": -0.4243427025177343,
+      "generalised": -0.4243427025177343,
+      "abs_diff": 0.0
+    },
+    {
+      "traj": "t3",
+      "panel": "curated",
+      "y": "r2_law",
+      "x": "eff_d",
+      "control": "r2_bb",
+      "published": -0.07605376759804856,
+      "generalised": -0.07605376759804856,
+      "abs_diff": 0.0
+    },
+    {
+      "traj": "t3",
+      "panel": "curated",
+      "y": "r2_law",
+      "x": "eff_d",
+      "control": "p_encoded",
+      "published": -0.23592573098065062,
+      "generalised": -0.23592573098065062,
+      "abs_diff": 0.0
+    },
+    {
+      "traj": "t3",
+      "panel": "ProteinGym",
+      "y": "r2_law",
+      "x": "eff_d",
+      "control": "nom_d",
+      "published": -0.865785850191545,
+      "generalised": -0.865785850191545,
+      "abs_diff": 0.0
+    },
+    {
+      "traj": "t3",
+      "panel": "ProteinGym",
+      "y": "r2_law",
+      "x": "nom_d",
+      "control": "eff_d",
+      "published": 0.3018135417749666,
+      "generalised": 0.3018135417749666,
+      "abs_diff": 0.0
+    },
+    {
+      "traj": "t3",
+      "panel": "ProteinGym",
+      "y": "r2_law",
+      "x": "eff_d",
+      "control": "N",
+      "published": -0.8549911353513626,
+      "generalised": -0.8549911353513626,
+      "abs_diff": 0.0
+    },
+    {
+      "traj": "t3",
+      "panel": "ProteinGym",
+      "y": "r2_law",
+      "x": "eff_d",
+      "control": "r2_bb",
+      "published": -0.7037301017267662,
+      "generalised": -0.7037301017267662,
+      "abs_diff": 0.0
+    },
+    {
+      "traj": "t3",
+      "panel": "ProteinGym",
+      "y": "r2_law",
+      "x": "eff_d",
+      "control": "p_encoded",
+      "published": -0.8527666122404892,
+      "generalised": -0.8527666122404892,
+      "abs_diff": 0.0
+    }
+  ],
+  "manuscript_rederivation": {
+    "t1": {
+      "curated_partial_effd": -0.7241200588099453,
+      "curated_partial_nomd": 0.549929022847814,
+      "pg_partial_effd": -0.8823467982275557,
+      "pg_partial_nomd": 0.3384354193671472
+    },
+    "t2": {
+      "curated_partial_effd": -0.6223167882681483,
+      "curated_partial_nomd": 0.509348888959695,
+      "pg_partial_effd": -0.8840992863709852,
+      "pg_partial_nomd": 0.3522562605195289
+    },
+    "t3": {
+      "curated_partial_effd": -0.7049622336027027,
+      "curated_partial_nomd": 0.6008434567127314,
+      "pg_partial_effd": -0.865785850191545,
+      "pg_partial_nomd": 0.3018135417749666
+    }
+  }
+}

@@ -34,6 +34,10 @@ import sys
 
 import pandas as pd
 from scipy import stats as scipy_stats
+# run from a bare checkout, with no install step
+import sys as _sys, pathlib as _pathlib
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parent / "src"))
+
 
 from cdl.stats import eta2, partial_spearman
 

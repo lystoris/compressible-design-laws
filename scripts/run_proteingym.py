@@ -19,6 +19,10 @@ from __future__ import annotations
 import os, json, warnings, argparse, time
 import numpy as np, pandas as pd
 from scipy import stats
+# run from a bare checkout, with no install step
+import sys as _sys, pathlib as _pathlib
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parent.parent / "src"))
+
 
 from cdl.encoding import parse_aa
 from cdl.compressibility import run_anchor

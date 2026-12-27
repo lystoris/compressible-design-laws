@@ -1,0 +1,11 @@
+estimand_id,description,point_estimate,p_value,holm_threshold,survives_holm,bonferroni_p
+R6,"simulator selection payoff: designs recovered from the true top 100 by the short law vs the tuned black box (median over seeds, per training size)",27.0,1.959837236510562e-06,0.005,True,1.959837236510562e-05
+C5,"whole-panel partial rho(compressibility, effective d | nominal d)",-0.7744441422452243,4.9999750001249995e-06,0.005555555555555556,True,4.9999750001249995e-05
+C6,"whole-panel partial rho(compressibility, effective d | N)",-0.7393042940678487,4.9999750001249995e-06,0.00625,True,4.9999750001249995e-05
+C7,"whole-panel partial rho(compressibility, effective d | encoded feature count)",-0.7369183889911077,4.9999750001249995e-06,0.0071428571428571435,True,4.9999750001249995e-05
+C8,"whole-panel partial rho(compressibility, effective d | black-box ceiling R2det)",-0.5056975612437199,4.9999750001249995e-06,0.008333333333333333,True,4.9999750001249995e-05
+C9,"whole-panel partial rho(compressibility, effective d | N, encoded p, R2bb, nominal d)",-0.6222927780261426,4.9999750001249995e-06,0.01,True,4.9999750001249995e-05
+C3,"ProteinGym partial rho(compressibility, effective d | nominal d)",-0.8823467982275557,1.999960000799984e-05,0.0125,True,0.0001999960000799984
+C4,"ProteinGym partial rho(compressibility, nominal d | effective d)",0.3384354193671472,0.0058598828023439,0.016666666666666666,True,0.058598828023439
+C1,"curated panel partial rho(compressibility, effective d | nominal d)",-0.7049622336027027,0.0079198416031679,0.025,True,0.079198416031679
+C2,"curated panel partial rho(compressibility, nominal d | effective d)",0.549929022847814,0.0507589848203035,0.05,False,0.507589848203035

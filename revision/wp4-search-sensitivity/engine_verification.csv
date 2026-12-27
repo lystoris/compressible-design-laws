@@ -1,0 +1,9 @@
+id,source,N,cols,nom_d,frac_binary,library,n_terms,pub_terms,my_terms,same_terms,r2_wp4,r2_published,abs_diff,sec_pub_greedy_1fold,sec_wp4_greedy_1fold,sec_wp4_end_to_end,sec_total
+beta-carotene,curated,32,3,3,0.0,inter_nl,18,C; C/B; A*C,C; C/B; A*C,True,0.919859,0.92,0.000141,0.02,0.0,0.0,0.0
+pca-paperA,curated,91,15,5,1.0,inter,120,f5=p7_C4H; f1=p1_ENO2*f2=p4_AROL; f2=p9_AROL*f5=p7_C4H,f5=p7_C4H; f1=p1_ENO2*f2=p4_AROL; f2=p9_AROL*f5=p7_C4H,True,0.379949,0.38,5.1e-05,0.12,0.0,0.0,0.1
+tryptophan,curated,307,5,5,0.0,inter_nl,45,1/TKL1; TKL1; TKL1^2,1/TKL1; TKL1; TKL1^2,True,-0.268659,-0.269,0.000341,0.05,0.0,0.0,0.1
+gb1,curated,2000,76,4,1.0,inter,820,p265_W*p267_L; p267__; p280_G*p267_F,p265_W*p267_L; p267__; p280_G*p267_F,True,-0.11394,-0.114,6e-05,1.04,0.008,0.07,1.2
+limonene,curated,30,9,9,0.0,inter_nl,135,Q40322_MENSP/ERG8_YEAST; 1/KIME_YEAST; Q9FD86_STAAU,Q40322_MENSP/ERG8_YEAST; 1/KIME_YEAST; Q9FD86_STAAU,True,0.389605,0.39,0.000395,0.1,0.0,0.0,0.1
+jervis-RBS,curated,60,14,14,1.0,inter,105,rbs2_2_C; rbs2_2_G*rbs2_3_C; rbs1_3_C*rbs2_3_C,rbs2_2_C; rbs2_2_G*rbs2_3_C; rbs1_3_C*rbs2_3_C,True,0.539986,0.54,1.4e-05,0.1,0.0,0.0,0.1
+F7YBW8_MESOW_Aakre_2015,ProteinGym,1500,37,4,1.0,inter,703,p60__*p61__; p60__*p64__; p60__,p60__*p61__; p60__*p64__; p60__,True,0.649455,0.649,0.000455,0.57,0.005,0.04,0.8
+RL20_AQUAE_Tsuboyama_2023_1GYZ,ProteinGym,1461,1121,59,1.0,inter,820,p19__; p9__; p9_D; p9_E; p9_H,p19__; p9__; p9_D; p9_E; p9_H,True,0.645341,0.645,0.000341,1.39,0.013,0.18,1.9

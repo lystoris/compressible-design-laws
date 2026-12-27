@@ -1,0 +1,5 @@
+features,library,gate_equivalent,r2_law,r2_bb,lambda_ratio,lambda_clipped,median_nodes,example_law
+"raw (round-08, audited)",inter_nl,gate ON: reciprocal/ratio allowed,-0.2687,0.1333,-2.0162,0.0,10,1/TKL1 + TKL1 + TKL1^2
+"raw (round-08, audited)",inter,gate OFF: products only,0.0669,0.1333,0.502,0.502,10,TAL1 + TAL1*TKL1 + PCK1*CDC19
+"log10 (round-03, Fig 2A)",inter_nl,gate ON: reciprocal/ratio allowed,0.3296,0.3815,0.8641,0.8641,10,TAL1*PFK1 + 1/TKL1 + TKL1
+"log10 (round-03, Fig 2A)",inter,gate OFF: products only,0.1298,0.3815,0.3402,0.3402,10,TAL1*PFK1 + PCK1*TKL1 + CDC19

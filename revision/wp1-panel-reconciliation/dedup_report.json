@@ -1,0 +1,470 @@
+{
+  "dupes": {
+    "GFP_AEQVI_Sarkisyan_2016": "avgfp",
+    "CAPSD_AAV2S_Sinai_2021": "aav",
+    "SPG1_STRSG_Wu_2016": "gb1"
+  },
+  "before": {
+    "t1": {
+      "label": "before (published, t1)",
+      "n_total": 82,
+      "n_curated": 13,
+      "n_proteingym": 69,
+      "pooled_rho_effd": -0.7211761377050261,
+      "pooled_p_effd": 2.150041215877254e-14,
+      "pooled_rho_nomd": -0.17368532425838487,
+      "pooled_p_nomd": 0.11863504955658748,
+      "partial_effd_curated": -0.7241200588099453,
+      "partial_nomd_curated": 0.549929022847814,
+      "partial_effd_pg": -0.8191518532943004,
+      "partial_nomd_pg": 0.3318951783377946,
+      "n_full_compressors": 1,
+      "full_compressor_ids": [
+        "beta-carotene"
+      ],
+      "n_lowd": 20,
+      "n_lowd_full": 1,
+      "pseudorep": [
+        {
+          "level": "pooled (all 69)",
+          "n": 69,
+          "rho": -0.7953540632721676,
+          "p": 3.279223308143699e-16
+        },
+        {
+          "level": "Tsuboyama within-protocol",
+          "n": 50,
+          "rho": -0.9093288512646807,
+          "p": 6.590713661563512e-20
+        },
+        {
+          "level": "15 other studies",
+          "n": 19,
+          "rho": -0.5280701754385965,
+          "p": 0.02012431576196995
+        },
+        {
+          "level": "study-collapsed",
+          "n": 16,
+          "rho": -0.4764705882352941,
+          "p": 0.062059174189226164
+        }
+      ]
+    },
+    "t2": {
+      "label": "before (published, t2)",
+      "n_total": 82,
+      "n_curated": 13,
+      "n_proteingym": 69,
+      "pooled_rho_effd": -0.6948306733744326,
+      "pooled_p_effd": 4.449823067517871e-13,
+      "pooled_rho_nomd": -0.15208065872586599,
+      "pooled_p_nomd": 0.17258157765702867,
+      "partial_effd_curated": -0.6223167882681483,
+      "partial_nomd_curated": 0.509348888959695,
+      "partial_effd_pg": -0.8207633150219911,
+      "partial_nomd_pg": 0.3446169547795355,
+      "n_full_compressors": 1,
+      "full_compressor_ids": [
+        "beta-carotene"
+      ],
+      "n_lowd": 21,
+      "n_lowd_full": 1,
+      "pseudorep": [
+        {
+          "level": "pooled (all 69)",
+          "n": 69,
+          "rho": -0.7953524065376949,
+          "p": 3.280017893743562e-16
+        },
+        {
+          "level": "Tsuboyama within-protocol",
+          "n": 50,
+          "rho": -0.9015078765677049,
+          "p": 4.386308756035869e-19
+        },
+        {
+          "level": "15 other studies",
+          "n": 19,
+          "rho": -0.556140350877193,
+          "p": 0.0134106833825396
+        },
+        {
+          "level": "study-collapsed",
+          "n": 16,
+          "rho": -0.5323529411764706,
+          "p": 0.033768622960234626
+        }
+      ]
+    },
+    "t3": {
+      "label": "before (published, t3)",
+      "n_total": 82,
+      "n_curated": 13,
+      "n_proteingym": 69,
+      "pooled_rho_effd": -0.6867731492841991,
+      "pooled_p_effd": 1.0546385002864286e-12,
+      "pooled_rho_nomd": -0.14717781786111708,
+      "pooled_p_nomd": 0.18700539101365887,
+      "partial_effd_curated": -0.7049622336027027,
+      "partial_nomd_curated": 0.6008434567127314,
+      "partial_effd_pg": -0.8006606864655397,
+      "partial_nomd_pg": 0.3008321992137689,
+      "n_full_compressors": 1,
+      "full_compressor_ids": [
+        "beta-carotene"
+      ],
+      "n_lowd": 19,
+      "n_lowd_full": 1,
+      "pseudorep": [
+        {
+          "level": "pooled (all 69)",
+          "n": 69,
+          "rho": -0.7796412000277974,
+          "p": 2.9677007688764045e-15
+        },
+        {
+          "level": "Tsuboyama within-protocol",
+          "n": 50,
+          "rho": -0.8961294670340351,
+          "p": 1.4764860744602056e-18
+        },
+        {
+          "level": "15 other studies",
+          "n": 19,
+          "rho": -0.46842105263157896,
+          "p": 0.04309342451548045
+        },
+        {
+          "level": "study-collapsed",
+          "n": 16,
+          "rho": -0.4382352941176471,
+          "p": 0.08953003199187995
+        }
+      ]
+    }
+  },
+  "after": {
+    "t1": {
+      "label": "after dedup (t1)",
+      "n_total": 79,
+      "n_curated": 13,
+      "n_proteingym": 66,
+      "pooled_rho_effd": -0.7695374072796533,
+      "pooled_p_effd": 1.1750693341181735e-16,
+      "pooled_rho_nomd": -0.20155282665983956,
+      "pooled_p_nomd": 0.07487734519823719,
+      "partial_effd_curated": -0.7241200588099453,
+      "partial_nomd_curated": 0.549929022847814,
+      "partial_effd_pg": -0.8823467982275557,
+      "partial_nomd_pg": 0.3384354193671472,
+      "n_full_compressors": 1,
+      "full_compressor_ids": [
+        "beta-carotene"
+      ],
+      "n_lowd": 19,
+      "n_lowd_full": 1,
+      "pseudorep": [
+        {
+          "level": "pooled (all 66)",
+          "n": 66,
+          "rho": -0.8675615586623368,
+          "p": 4.384943318322283e-21
+        },
+        {
+          "level": "Tsuboyama within-protocol",
+          "n": 50,
+          "rho": -0.9093288512646807,
+          "p": 6.590713661563512e-20
+        },
+        {
+          "level": "12 other studies",
+          "n": 16,
+          "rho": -0.7382352941176471,
+          "p": 0.001092850811848153
+        },
+        {
+          "level": "study-collapsed",
+          "n": 13,
+          "rho": -0.7142857142857143,
+          "p": 0.006088305245824148
+        }
+      ]
+    },
+    "t2": {
+      "label": "after dedup (t2)",
+      "n_total": 79,
+      "n_curated": 13,
+      "n_proteingym": 66,
+      "pooled_rho_effd": -0.741599975999854,
+      "pooled_p_effd": 5.401339020304402e-15,
+      "pooled_rho_nomd": -0.18050780168418318,
+      "pooled_p_nomd": 0.11140213639639238,
+      "partial_effd_curated": -0.6223167882681483,
+      "partial_nomd_curated": 0.509348888959695,
+      "partial_effd_pg": -0.8840992863709852,
+      "partial_nomd_pg": 0.3522562605195289,
+      "n_full_compressors": 1,
+      "full_compressor_ids": [
+        "beta-carotene"
+      ],
+      "n_lowd": 20,
+      "n_lowd_full": 1,
+      "pseudorep": [
+        {
+          "level": "pooled (all 66)",
+          "n": 66,
+          "rho": -0.8685051048214307,
+          "p": 3.541316120485492e-21
+        },
+        {
+          "level": "Tsuboyama within-protocol",
+          "n": 50,
+          "rho": -0.9015078765677049,
+          "p": 4.386308756035869e-19
+        },
+        {
+          "level": "12 other studies",
+          "n": 16,
+          "rho": -0.8117647058823528,
+          "p": 0.00013432237477471032
+        },
+        {
+          "level": "study-collapsed",
+          "n": 13,
+          "rho": -0.8296703296703297,
+          "p": 0.00045028629554621293
+        }
+      ]
+    },
+    "t3": {
+      "label": "after dedup (t3)",
+      "n_total": 79,
+      "n_curated": 13,
+      "n_proteingym": 66,
+      "pooled_rho_effd": -0.735303962899696,
+      "pooled_p_effd": 1.1967377893551989e-14,
+      "pooled_rho_nomd": -0.17394297736596115,
+      "pooled_p_nomd": 0.1252489509461186,
+      "partial_effd_curated": -0.7049622336027027,
+      "partial_nomd_curated": 0.6008434567127314,
+      "partial_effd_pg": -0.865785850191545,
+      "partial_nomd_pg": 0.3018135417749666,
+      "n_full_compressors": 1,
+      "full_compressor_ids": [
+        "beta-carotene"
+      ],
+      "n_lowd": 18,
+      "n_lowd_full": 1,
+      "pseudorep": [
+        {
+          "level": "pooled (all 66)",
+          "n": 66,
+          "rho": -0.8530572199842184,
+          "p": 9.659013405685822e-20
+        },
+        {
+          "level": "Tsuboyama within-protocol",
+          "n": 50,
+          "rho": -0.8961294670340351,
+          "p": 1.4764860744602056e-18
+        },
+        {
+          "level": "12 other studies",
+          "n": 16,
+          "rho": -0.7147058823529412,
+          "p": 0.0018627410999474353
+        },
+        {
+          "level": "study-collapsed",
+          "n": 13,
+          "rho": -0.7637362637362637,
+          "p": 0.002376614797908446
+        }
+      ]
+    }
+  },
+  "consensus_before": {
+    "pooled_rho_effd": {
+      "median": -0.6948306733744326,
+      "min": -0.7211761377050261,
+      "max": -0.6867731492841991
+    },
+    "pooled_rho_nomd": {
+      "median": -0.15208065872586599,
+      "min": -0.17368532425838487,
+      "max": -0.14717781786111708
+    },
+    "partial_effd_curated": {
+      "median": -0.7049622336027027,
+      "min": -0.7241200588099453,
+      "max": -0.6223167882681483
+    },
+    "partial_nomd_curated": {
+      "median": 0.549929022847814,
+      "min": 0.509348888959695,
+      "max": 0.6008434567127314
+    },
+    "partial_effd_pg": {
+      "median": -0.8191518532943004,
+      "min": -0.8207633150219911,
+      "max": -0.8006606864655397
+    },
+    "partial_nomd_pg": {
+      "median": 0.3318951783377946,
+      "min": 0.3008321992137689,
+      "max": 0.3446169547795355
+    }
+  },
+  "consensus_after": {
+    "pooled_rho_effd": {
+      "median": -0.741599975999854,
+      "min": -0.7695374072796533,
+      "max": -0.735303962899696
+    },
+    "pooled_rho_nomd": {
+      "median": -0.18050780168418318,
+      "min": -0.20155282665983956,
+      "max": -0.17394297736596115
+    },
+    "partial_effd_curated": {
+      "median": -0.7049622336027027,
+      "min": -0.7241200588099453,
+      "max": -0.6223167882681483
+    },
+    "partial_nomd_curated": {
+      "median": 0.549929022847814,
+      "min": 0.509348888959695,
+      "max": 0.6008434567127314
+    },
+    "partial_effd_pg": {
+      "median": -0.8823467982275557,
+      "min": -0.8840992863709852,
+      "max": -0.865785850191545
+    },
+    "partial_nomd_pg": {
+      "median": 0.3384354193671472,
+      "min": 0.3018135417749666,
+      "max": 0.3522562605195289
+    }
+  },
+  "encoding_comparison": [
+    {
+      "traj": "t1",
+      "assay": "GFP_AEQVI_Sarkisyan_2016",
+      "curated_id": "avgfp",
+      "nom_d_curated": 233.0,
+      "nom_d_pg": 233.0,
+      "eff_d_curated": 93.18,
+      "eff_d_pg": 90.06,
+      "r2_curated": 0.073,
+      "r2_pg": 0.083,
+      "N_curated": 2000,
+      "N_pg": 1500
+    },
+    {
+      "traj": "t1",
+      "assay": "CAPSD_AAV2S_Sinai_2021",
+      "curated_id": "aav",
+      "nom_d_curated": 28.0,
+      "nom_d_pg": 28.0,
+      "eff_d_curated": 22.91,
+      "eff_d_pg": 22.9,
+      "r2_curated": 0.24,
+      "r2_pg": 0.234,
+      "N_curated": 2000,
+      "N_pg": 1500
+    },
+    {
+      "traj": "t1",
+      "assay": "SPG1_STRSG_Wu_2016",
+      "curated_id": "gb1",
+      "nom_d_curated": 4.0,
+      "nom_d_pg": 4.0,
+      "eff_d_curated": 3.89,
+      "eff_d_pg": 3.94,
+      "r2_curated": 0.081,
+      "r2_pg": -0.094,
+      "N_curated": 2000,
+      "N_pg": 1500
+    },
+    {
+      "traj": "t2",
+      "assay": "GFP_AEQVI_Sarkisyan_2016",
+      "curated_id": "avgfp",
+      "nom_d_curated": 233.0,
+      "nom_d_pg": 233.0,
+      "eff_d_curated": 84.13,
+      "eff_d_pg": 81.51,
+      "r2_curated": 0.091,
+      "r2_pg": 0.077,
+      "N_curated": 2000,
+      "N_pg": 1500
+    },
+    {
+      "traj": "t2",
+      "assay": "CAPSD_AAV2S_Sinai_2021",
+      "curated_id": "aav",
+      "nom_d_curated": 28.0,
+      "nom_d_pg": 28.0,
+      "eff_d_curated": 23.61,
+      "eff_d_pg": 23.6,
+      "r2_curated": 0.221,
+      "r2_pg": 0.218,
+      "N_curated": 2000,
+      "N_pg": 1500
+    },
+    {
+      "traj": "t2",
+      "assay": "SPG1_STRSG_Wu_2016",
+      "curated_id": "gb1",
+      "nom_d_curated": 4.0,
+      "nom_d_pg": 4.0,
+      "eff_d_curated": 3.92,
+      "eff_d_pg": 3.95,
+      "r2_curated": 0.03,
+      "r2_pg": -0.387,
+      "N_curated": 2000,
+      "N_pg": 1500
+    },
+    {
+      "traj": "t3",
+      "assay": "GFP_AEQVI_Sarkisyan_2016",
+      "curated_id": "avgfp",
+      "nom_d_curated": 233.0,
+      "nom_d_pg": 233.0,
+      "eff_d_curated": 80.81,
+      "eff_d_pg": 79.58,
+      "r2_curated": 0.102,
+      "r2_pg": 0.083,
+      "N_curated": 2000,
+      "N_pg": 1500
+    },
+    {
+      "traj": "t3",
+      "assay": "CAPSD_AAV2S_Sinai_2021",
+      "curated_id": "aav",
+      "nom_d_curated": 28.0,
+      "nom_d_pg": 28.0,
+      "eff_d_curated": 22.98,
+      "eff_d_pg": 22.79,
+      "r2_curated": 0.214,
+      "r2_pg": 0.218,
+      "N_curated": 2000,
+      "N_pg": 1500
+    },
+    {
+      "traj": "t3",
+      "assay": "SPG1_STRSG_Wu_2016",
+      "curated_id": "gb1",
+      "nom_d_curated": 4.0,
+      "nom_d_pg": 4.0,
+      "eff_d_curated": 3.93,
+      "eff_d_pg": 3.95,
+      "r2_curated": -0.114,
+      "r2_pg": -0.457,
+      "N_curated": 2000,
+      "N_pg": 1500
+    }
+  ]
+}

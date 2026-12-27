@@ -1,0 +1,19 @@
+traj,x,adjustment,n,df_controls,rho,p_permutation
+t1,nom_d,linear (published form),79,1,0.3598902221036755,0.0007149964250178749
+t1,nom_d,cubic in rank(eff_d),79,3,0.3285170149065698,0.0024999875000624996
+t1,nom_d,effective-d decile dummies (no functional form),79,9,0.3193493348910879,0.0035999820000899995
+t1,redundancy,linear (published form),79,1,-0.5022084097202102,9.999950000249999e-06
+t1,redundancy,cubic in rank(eff_d),79,3,-0.49582581861527847,4.9999750001249995e-06
+t1,redundancy,effective-d decile dummies (no functional form),79,9,-0.4908597814679942,9.999950000249999e-06
+t2,nom_d,linear (published form),79,1,0.3736606143189963,0.00042999785001074993
+t2,nom_d,cubic in rank(eff_d),79,3,0.3338387997134979,0.0022449887750561246
+t2,nom_d,effective-d decile dummies (no functional form),79,9,0.3582712525229518,0.001054994725026375
+t2,redundancy,linear (published form),79,1,-0.5139003144757158,4.9999750001249995e-06
+t2,redundancy,cubic in rank(eff_d),79,3,-0.47570086545303863,2.9999850000749997e-05
+t2,redundancy,effective-d decile dummies (no functional form),79,9,-0.4976183496178904,9.999950000249999e-06
+t3,nom_d,linear (published form),79,1,0.348423049818823,0.0012999935000325
+t3,nom_d,cubic in rank(eff_d),79,3,0.29976264737348446,0.0066849665751671245
+t3,nom_d,effective-d decile dummies (no functional form),79,9,0.27550079970732805,0.013534932325338374
+t3,redundancy,linear (published form),79,1,-0.5113801684736656,9.999950000249999e-06
+t3,redundancy,cubic in rank(eff_d),79,3,-0.4793433715719331,2.4999875000624998e-05
+t3,redundancy,effective-d decile dummies (no functional form),79,9,-0.4405420163275876,7.499962500187499e-05

@@ -31,6 +31,10 @@ os.environ.setdefault("NUMEXPR_NUM_THREADS", "1")
 
 import argparse, json, warnings, time
 import pandas as pd
+# run from a bare checkout, with no install step
+import sys as _sys, pathlib as _pathlib
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parent.parent / "src"))
+
 
 from cdl.generators import make_decoupled
 from cdl.compressibility import run_anchor
