@@ -1,4 +1,4 @@
-Landscape ID,Legacy ID,R2det_t1,effd_t1,R2det_t2,effd_t2,R2det_t3,effd_t3
+Landscape ID,Legacy ID,"Compressibility, trajectory 1","Effective d, trajectory 1","Compressibility, trajectory 2","Effective d, trajectory 2","Compressibility, trajectory 3","Effective d, trajectory 3"
 BCAR_YARLI_Tu_2026,beta-carotene,0.92,1.26,0.92,1.25,0.92,1.26
 TRP_YEAST_Zhang_2020,tryptophan,-0.269,3.38,-0.269,3.37,-0.269,3.39
 LIMO_ECOLI_Radivojevic_2020,limonene,0.39,5.8,0.39,5.55,0.39,6.17

@@ -7,7 +7,7 @@ BY SET (78 landscapes; 12 curated), never by row count -- a count check cannot
 detect a substitution, which is how the design-resampling bootstrap came to be
 summarised over the wrong 78 landscapes (verification-notes 17).
 """
-import sys, json
+import sys, json, re
 import numpy as np, pandas as pd
 from pathlib import Path
 from scipy import stats
@@ -57,6 +57,15 @@ add(1, "proteingym_panel", s1, 66, require=["Assay ID", "Study", "DOI"])
 s2 = pd.read_csv(NW / "wp6-tables/TableS2_trajectories.csv")
 assert (s2["Landscape ID"] == DROP_NEW).sum() == 1, "smanski row not found in S2"
 s2 = s2[s2["Landscape ID"] != DROP_NEW].reset_index(drop=True)
+# Referee 2 comment 4 asks that every column be defined, so no header is left
+# as a code identifier.
+s2 = s2.rename(columns={
+    "R2det_t1": "Compressibility, trajectory 1",
+    "R2det_t2": "Compressibility, trajectory 2",
+    "R2det_t3": "Compressibility, trajectory 3",
+    "effd_t1": "Effective d, trajectory 1",
+    "effd_t2": "Effective d, trajectory 2",
+    "effd_t3": "Effective d, trajectory 3"})
 add(2, "per_trajectory", s2, 12)
 
 # ---- S3  Curated panel provenance -----------------------------------------
@@ -105,7 +114,23 @@ s4 = s4.drop(columns=["stage"]).rename(columns={
     "pg_partial_nomd": "ProteinGym partial, nominal d",
     "cur_partial_effd": "Curated partial, effective d",
     "cur_partial_nomd": "Curated partial, nominal d",
-    "cur_raw_rho": "Curated raw rho"})
+    "cur_raw_rho": "Curated raw rho",
+    # the twelve the first pass missed
+    "cur_partial_effd_given_ceiling": "Curated partial | ceiling",
+    "n_full_compressors": "Full compressors",
+    "n_lowd": "Landscapes with effective d < 5",
+    "n_lowd_compressing": "Of those, fully compressing",
+    "pooled_rho_effd_p": "p, pooled rho, effective d",
+    "pooled_rho_nomd_p": "p, pooled rho, nominal d",
+    "pooled_partial_ceiling_p": "p, pooled partial | ceiling",
+    "pooled_partial_all4_p": "p, pooled partial | all four",
+    "cur_raw_p": "p, curated raw rho",
+    "cur_partial_effd_p": "p, curated partial, effective d",
+    "cur_partial_ceiling_p": "p, curated partial | ceiling",
+    "pg_partial_effd_p": "p, ProteinGym partial, effective d"})
+# nothing may ship as a bare code identifier
+_raw = [c for c in s4.columns if re.fullmatch(r"[a-z0-9]+(_[a-z0-9]+)+", str(c))]
+assert not _raw, "Table S4 still has code-style headers: %s" % _raw
 add(4, "dedup_before_after", s4, 9)
 
 # ---- S5  Study-level structure and pseudoreplication ----------------------
