@@ -326,7 +326,18 @@ s14 = agg.merge(g, on="model", how="left").rename(columns={
 add(14, "model_class_comparison", s14, 6, require=["Model class"])
 
 # ---- S15  Negative held-out scores, fold by fold --------------------------
+# Restricted to the audited panel. The diagnostics file still carries
+# smanski-nif, the dataset withdrawn during panel reconciliation; leaving it in
+# made the table diagnose a landscape that appears nowhere in Table 1, and its
+# fold laws print unfilled slots as "slot99=nan" -- which is exactly the
+# formatting artefact Referee 2's comment 4 asks us to clear. Dropping it leaves
+# the two entries whose compressibility interval reaches below zero, which is what
+# the text says the table covers.
 neg = pd.read_csv(NW / "wp6-tables/negative_r2_diagnostics.csv")
+_dropped = sorted(set(neg.landscape) - set(EST.loc[EST.id != "smanski-nif", "id"]))
+neg = neg[neg.landscape != "smanski-nif"].reset_index(drop=True)
+assert not neg.astype(str).apply(lambda c: c.str.contains("=nan", na=False)).any().any(), \
+    "Table S15 still contains '=nan' placeholders"
 s15 = neg.rename(columns={
     "landscape": "Landscape", "trajectory": "Trajectory", "fold": "Fold",
     "n_train": "Training designs", "n_test": "Test designs", "terms": "Terms in law",
@@ -334,7 +345,7 @@ s15 = neg.rename(columns={
     "pred_min": "Predicted minimum", "pred_max": "Predicted maximum",
     "y_test_min": "Observed minimum", "y_test_max": "Observed maximum",
     "ssr_fold": "Fold squared error", "share_of_total_SStot": "Share of total variance"})
-add(15, "negative_r2_folds", s15, 18)
+add(15, "negative_r2_folds", s15, 12)
 
 # ---- S16  Register of headline statistics ---------------------------------
 reg = pd.read_csv(NW / "wp5-confounds/taskC_headline_statistics_n78.csv")
