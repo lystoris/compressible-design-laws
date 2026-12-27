@@ -173,8 +173,8 @@ rather than against the paper's 0.73, and only the confound-controlled partial c
 
 `revision/claim-artefact-map.csv` gives, for every number and panel in the revised paper:
 the manuscript location, the published value, the artefact file, the script that produced
-it, and **which of the three search engines was used where**. 71 rows: 40 numeric claims,
-15 displayed panels and tables, 16 supplementary tables.
+it, and **which of the three search engines was used where**. 73 rows: 40 numeric claims,
+17 displayed panels and tables, 16 supplementary tables.
 
 The three engines, since the paper's claims do not all come from one search:
 

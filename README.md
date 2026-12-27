@@ -78,7 +78,7 @@ every script under `revision/` put `src/` on the path themselves.
 
 For what each check covers, which claim maps to which artefact, and which of the three
 search engines produced it, see [`REPRODUCING.md`](REPRODUCING.md) §2 and §4 and
-[`revision/claim-artefact-map.csv`](revision/claim-artefact-map.csv) — 71 rows covering
+[`revision/claim-artefact-map.csv`](revision/claim-artefact-map.csv) — 73 rows covering
 every number and panel in the paper.
 
 ## Reproduce
