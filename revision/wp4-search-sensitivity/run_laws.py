@@ -13,7 +13,7 @@ by the frac_binary gate, top-40 prescreen):
     operator types, and cross-fold term-set agreement (mean pairwise Jaccard).
 
 Usage:
-  PYTHONPATH=../analysis-base/src:../analysis-base/scripts \
+  PYTHONPATH=../../src:../../scripts \
   /usr/bin/python3 run_laws.py --traj t3 [--budget 10]
 Seed: subsample seed 3 (t3); KFold(5, shuffle=True, random_state=0).
 """

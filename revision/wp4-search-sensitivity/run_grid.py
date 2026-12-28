@@ -13,7 +13,7 @@ black-box ceiling (r2_bb) likewise does not depend on the symbolic search and
 is reused from WP-1 as a control.
 
 Usage:
-  PYTHONPATH=../analysis-base/src:../analysis-base/scripts \
+  PYTHONPATH=../../src:../../scripts \
   /usr/bin/python3 run_grid.py --traj t3 --max-seconds 5400
 Seeds: subsample seed = 3 for t3 (published); KFold random_state=0 (published).
 """

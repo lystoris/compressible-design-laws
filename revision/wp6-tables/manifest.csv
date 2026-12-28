@@ -1,55 +1,54 @@
 path,kind,role,exists,sha256,bytes,rows,manifest_written_utc,paths_relative_to
-new-work/wp6-tables/landscape_registry.csv,output,machine-readable supplementary table: 79 landscapes x 52 fields,True,3bfd018f6f0ad96156756d7bcb97bc6cad4192d52a02f5d0583eafad20251a1b,96843,79,2026-12-17T14:15:21Z,.
-new-work/analysis-base/data/cleaned/manifest.csv,input,input to landscape_registry.csv,True,59ff10f5dc5fe2435b921e324d20ff9b9a850494e42beb46490dada6629278fa,4264,15,2026-12-17T14:15:21Z,.
-new-work/analysis-base/data/proteingym/proteingym_ref.csv,input,input to landscape_registry.csv,True,a8f498011532a74aa9fe556a50555a75e928c5837d19c06a87592ae04049b308,208734,217,2026-12-17T14:15:21Z,.
-new-work/wp6-tables/curated_metadata.csv,input,input to landscape_registry.csv,True,5ccc6591c5631cdd4f970e497bfa7f9e3b146820ea0ac8a69a4124500c274438,16779,13,2026-12-17T14:15:21Z,.
-new-work/wp6-tables/uniprot_resolved.json,input,input to landscape_registry.csv,True,6a7150fafa049172109b3fc6c801b8ee13a0634a03522ee57e662ec99227725f,15899,,2026-12-17T14:15:21Z,.
-new-work/wp6-tables/doi_verification.csv,input,input to landscape_registry.csv,True,06f98121bb23342ca76ec87ccfc89c74fe10b2ee7ded2864e1b6eed790dd715a,9176,32,2026-12-17T14:15:21Z,.
-new-work/analysis-base/results/panel_t1.csv,input,input to landscape_registry.csv,True,aae46211eaf3842390677ed0c7f58238cf9708131c7cd64fd4f294cf5615a3ea,591,13,2026-12-17T14:15:21Z,.
-new-work/analysis-base/results/panel_t2.csv,input,input to landscape_registry.csv,True,596fd653873bb2b7e01d3a2319064e0a22c43ff070b304ac51cf90e3d21e192e,592,13,2026-12-17T14:15:21Z,.
-new-work/analysis-base/results/panel_t3.csv,input,input to landscape_registry.csv,True,ed77206c4de6ec6c46474811a0b425acd15dea0cc4646cbe7d39b692d2a6ad5d,593,13,2026-12-17T14:15:21Z,.
-new-work/analysis-base/results/proteingym_t1.csv,input,input to landscape_registry.csv,True,b7a76cfa9bc8683a45d52eca9f334dacb0f39e7611ed14c97e00817f5fae506b,3812,69,2026-12-17T14:15:21Z,.
-new-work/analysis-base/results/proteingym_t2.csv,input,input to landscape_registry.csv,True,350164f47562d6a4d9c057e095948b26a25ea4d7a4141b48bdfd29154914c8c0,3815,69,2026-12-17T14:15:21Z,.
-new-work/analysis-base/results/proteingym_t3.csv,input,input to landscape_registry.csv,True,34fc9f90c85fedcafcd6554c9b9e4c9184afb4e68687beb3dc7789694a3ce812,3811,69,2026-12-17T14:15:21Z,.
-new-work/wp6-tables/Table1_panel.csv,output,"Table 1, 13 curated landscapes",True,d9d32c841565d8b9f7238ca9a5972716b3772d1b672d08337f0961fe8d1b6b5d,7130,13,2026-12-17T14:15:21Z,.
-new-work/wp6-tables/Table1_panel.md,output,"Table 1, typeset view + footnote",True,08daaa7a7e88b269cc5511892dc5e4efdadfd7e3b68b3e5a81ee8b02791e3927,6030,,2026-12-17T14:15:21Z,.
-new-work/wp6-tables/TableS1_proteingym.csv,output,"Table S1, 66 ProteinGym assays",True,5679816bc4885af9cfbe0ef83e1874e884c6b496fff78c8109f5b31d6d7e4d2e,29662,66,2026-12-17T14:15:21Z,.
-new-work/wp6-tables/TableS1_proteingym.md,output,"Table S1, typeset view + footnote",True,4021298f67f3418631bd57bd3a6c6a1cf25d29cdf14eb07eefc7b72f9d446b03,15960,,2026-12-17T14:15:21Z,.
-new-work/wp6-tables/TableS2_trajectories.csv,output,"Table S2, per-trajectory robustness",True,be4b4e3a5ff1ffc3a2420f1890843b951e368614d26952e32fbb73af5d17b300,933,13,2026-12-17T14:15:21Z,.
-new-work/wp6-tables/negative_r2_diagnostics.csv,output,per-fold evidence behind every negative R2det,True,704f80003746a039a5aee871741d47357d91b70a9d7b7877cceb8fefc5f3c06d,2149,18,2026-12-17T14:15:21Z,.
-new-work/analysis-base/data/cleaned/tryptophan.csv,input,input to negative_r2_diagnostics.csv,True,fbbe5c802371c017024144140b3c83d9b87686f31d8325da4cededd60f55c6c6,17423,307,2026-12-17T14:15:21Z,.
-new-work/analysis-base/data/cleaned/smanski-nif.csv,input,input to negative_r2_diagnostics.csv,True,4eb83ee60f0eb9fb1a2d73e34ad212864c0ae48deb68cf12ac856f27613f7a10,47771,80,2026-12-17T14:15:21Z,.
-new-work/analysis-base/data/cleaned/gb1.csv,input,input to negative_r2_diagnostics.csv,True,fb0a3e2e89b3693c7b9effd49d6ac77a174ffa6679906cdf059df18e1b39b68e,5499031,149360,2026-12-17T14:15:21Z,.
-new-work/analysis-base/src/cdl/compressibility.py,input,input to negative_r2_diagnostics.csv,True,48d1b3bc8619ed12f7bb0420864a67f1ade4e2406d04656159536aabaeb6d4b2,3010,,2026-12-17T14:15:21Z,.
-new-work/analysis-base/src/cdl/blackbox.py,input,input to negative_r2_diagnostics.csv,True,2c226a6c1ef58f0d059640c242a9f26c91418c7889605e2622e858ef497d58d5,1257,,2026-12-17T14:15:21Z,.
-new-work/analysis-base/src/cdl/stats.py,input,input to negative_r2_diagnostics.csv,True,a1fab3e2dbcddde48fae6719ca662ccbe4556a40098d643859a7586bbb9c4ef7,839,,2026-12-17T14:15:21Z,.
-new-work/wp6-tables/build_registry.py,wp6,WP-6 script or document,True,f2114a39ccc5a7d58c6c46037fdb443d83af0381740195e2aeb04b3b733f0b52,16160,,2026-12-17T14:15:21Z,.
-new-work/wp6-tables/make_tables_fixed.py,wp6,WP-6 script or document,True,883b2c6272889635ff1bd6428be89787d19bb7c4615ef6d4a8750e252e27b083,13372,,2026-12-17T14:15:21Z,.
-new-work/wp6-tables/verify_dois.py,wp6,WP-6 script or document,True,8b4a19d1f0ae0501a8f8e34b998a09b9d804c230fffdb95eb88b07d41d58059a,4149,,2026-12-17T14:15:21Z,.
-new-work/wp6-tables/fetch_uniprot.py,wp6,WP-6 script or document,True,9e07143ed383f15fa9b26993b8743b092a5aa13f5d674afbfd815454ed79a9c7,3999,,2026-12-17T14:15:21Z,.
-new-work/wp6-tables/explain_negative_r2.py,wp6,WP-6 script or document,True,94c273c5122256bdabe82625e485b88dca9976f93c87af416c5d157b2723a673,6060,,2026-12-17T14:15:21Z,.
-new-work/wp6-tables/build_manifest.py,wp6,WP-6 script or document,True,ebd6ac1d35bb6d4c65adb76e7e0a4eb06fdc4f28f9762d96bd465f27f551c316,7497,,2026-12-17T14:15:21Z,.
-new-work/wp6-tables/data-dictionary.md,wp6,WP-6 script or document,True,4544d73854fd321d13ee8608e9de6e3d1c0ef320eb71f6e6bc20b2089f00e767,19100,,2026-12-17T14:15:21Z,.
-new-work/wp6-tables/wp6-findings.md,wp6,WP-6 script or document,True,d48891589d897e7b649ae86d93ef776b96ca9cf07c9f3aebcceb188add693bc3,22763,,2026-12-17T14:15:21Z,.
-new-work/wp6-tables/consistency-audit.md,wp6,WP-6 script or document,True,01c82acc835005695f1414d586c1c1daa33e95f4438cdeaf55b0ab01623c63af,17556,,2026-12-17T14:15:21Z,.
-new-work/wp6-tables/make_tables_ORIGINAL.py,wp6,WP-6 script or document,True,d45a7fac84b58418a534276de2e33d8f49024849b84bf50a777a084e5b53b016,6147,,2026-12-17T14:15:21Z,.
-new-work/wp6-tables/negative_r2_diagnostics.log,wp6,WP-6 script or document,True,4e52a7e756c84cf7e5d98a2917d4542351295439ee17877805271ddfbf30883c,3557,,2026-12-17T14:15:21Z,.
-new-work/wp6-tables/manifest-edges.csv,wp6,WP-6 script or document,True,b2dcc91b7536a29aa9490fc82b280c69e4e99b19addb81ea02f9ab46e10b4592,3803,28,2026-12-17T14:15:21Z,.
-../../../paper/datasets/Tu 2026 Metab Eng - beta-carotene/beta-carotene.csv,raw-source,raw primary source for curated landscape 'beta-carotene' (READ-ONLY),True,85ffb34556c32ab30a2126a1c9a5611f4135d748078d20c5aaea301c035eafba,618,32,2026-12-17T14:15:21Z,.
-../../../paper/datasets/Tu 2026 Metab Eng - beta-carotene/carotene_ml_framework.r,raw-source,raw primary source for curated landscape 'beta-carotene' (READ-ONLY),True,771eb5bbab21808c2331e27d00b0d725763c855152ad868dea4580cac3e71002,11768,,2026-12-17T14:15:21Z,.
-../../../paper/datasets/Zhang 2020 Nat Commu - tryptophan/tryptophan.csv,raw-source,raw primary source for curated landscape 'tryptophan' (READ-ONLY),True,38f90596470f71f4f2bc54b36dc15baaeb19cfbe8a54b69e8995effa09cf4927,17424,307,2026-12-17T14:15:21Z,.
-../../../paper/datasets/Radivojević 2020 Nat Commun - limonene/Limonene_data_for_ART.csv,raw-source,raw primary source for curated landscape 'limonene' (READ-ONLY),True,92f9a9cf766175afca652c197960a34bb91b358ef5da0ab90c083c57f40df5c1,80417,330,2026-12-17T14:15:21Z,.
-../../../paper/datasets/Carruthers 2025 Nat Commun - isoprenol/Isoprenol_250317_All_Data.csv,raw-source,raw primary source for curated landscape 'isoprenol' (READ-ONLY),True,d586d2784c457661efb5a435d32ab9b67ca52bd7292bfdefd7a17191c0bd9d4d,94013,1506,2026-12-17T14:15:21Z,.
-../../../paper/datasets/Jervis 2019 ACS SynBio - RBS limonene/jervis_rbs_limonene.csv,raw-source,raw primary source for curated landscape 'jervis-RBS' (READ-ONLY),True,cff16b5bb00eed98afab655e36c0c01f07391f1c40004172d45bc237bebb9871,4148,60,2026-12-17T14:15:21Z,.
-../../../paper/datasets/van Lent 2025 bioRxiv - pCA/vanlent_pcoumaric.csv,raw-source,raw primary source for curated landscape 'vanlent-pCA' (READ-ONLY),True,30848a8f41241794fdbbdf3bdedf496d18ebabf807d3b8b58678b8db0159f70d,101729,403,2026-12-17T14:15:21Z,.
-../../../paper/datasets/van Lent 2023 ACS SynBio - simulator/simulator_combinatorial.csv,raw-source,raw primary source for curated landscape 'vanlent-simulator' (READ-ONLY),True,761498036d510c1a11ba4d2b13296d9cd7886ed07b92699fa7190a649c209c20,13408682,279936,2026-12-17T14:15:21Z,.
-../../../paper/datasets/Poelwijk 2019 Nat Commun/41467_2019_12130_MOESM7_ESM.xlsx,raw-source,raw primary source for curated landscape 'poelwijk' (READ-ONLY),True,d893d36645d10334b326696e98edbb7222b15bbeb946176482ed83637120904b,737089,,2026-12-17T14:15:21Z,.
-../../../paper/datasets/Wu 2016 eLife - GB1/SPG1_STRSG_Wu_2016.csv,raw-source,raw primary source for curated landscape 'gb1' (READ-ONLY),True,d8faee338a3a53ba89b9ddc4be8dbdc244d3d2c84ddbc1ccc00ff4418ae71fcc,72860422,149360,2026-12-17T14:15:21Z,.
-../../../paper/datasets/Sarkisyan 2016 Nature - avGFP/GFP_AEQVI_Sarkisyan_2016.csv,raw-source,raw primary source for curated landscape 'avgfp' (READ-ONLY),True,05b97d36a23363331b271edc56f1496b9a539109fd006e65532f91e9903a0838,14347114,51714,2026-12-17T14:15:21Z,.
-../../../paper/datasets/Bryant 2021 Nat Biotechnol - AAV/CAPSD_AAV2S_Sinai_2021.csv,raw-source,raw primary source for curated landscape 'aav' (READ-ONLY),True,fb05b6e80081005d2850e312b8dac907ea880009d487698bfcccab8187e24c55,33124725,42328,2026-12-17T14:15:21Z,.
-../../../paper/datasets/Smanski 2014 Nat Biotechnol /41587_2014_BFnbt3063_MOESM30_ESM.xlsx,raw-source,raw primary source for curated landscape 'smanski-nif' (READ-ONLY),True,06f406705812d65adf93ac4fbe15bf5666c6faddad88c0bcaf34373e1bf0252b,71473,,2026-12-17T14:15:21Z,.
-../../../paper/datasets/van der Hoek 2024 ACS SynBio - pCA/complete_dataset.csv,raw-source,raw primary source for curated landscape 'pca-paperA' (READ-ONLY),True,9eb7dc4d817d0793839f53ce986e18942bcb399f3373c2779f290ef1a1ffa6fa,13084,91,2026-12-17T14:15:21Z,.
-new-work/analysis-base/tables/make_tables.py,input,"ORIGINAL generator replaced by make_tables_fixed.py (READ-ONLY, unmodified)",True,d45a7fac84b58418a534276de2e33d8f49024849b84bf50a777a084e5b53b016,6147,,2026-12-17T14:15:21Z,.
-new-work/analysis-base/tables/Table1_panel.csv,input,"SUBMITTED table superseded by the wp6-tables copy (READ-ONLY, unmodified)",True,d6b5760c702f5ea4459867f2619ab90035c16bd7ae771fadf17382f45571f424,1957,13,2026-12-17T14:15:21Z,.
-new-work/analysis-base/tables/TableS1_proteingym.csv,input,"SUBMITTED table superseded by the wp6-tables copy (READ-ONLY, unmodified)",True,23b2cb3c1d695aff169e7a9b6c27036631e401d8612a18bc5a082f61714bccb5,3967,69,2026-12-17T14:15:21Z,.
-new-work/analysis-base/tables/TableS2_trajectories.csv,input,"SUBMITTED table superseded by the wp6-tables copy (READ-ONLY, unmodified)",True,567963e727e00e2b8dd50e9922e32d68f8f491191b491bb1722e54bb33e98d96,613,13,2026-12-17T14:15:21Z,.
+revision/wp6-tables/landscape_registry.csv,output,machine-readable supplementary table: 79 landscapes x 52 fields,True,3bfd018f6f0ad96156756d7bcb97bc6cad4192d52a02f5d0583eafad20251a1b,96843,79,2026-12-28T17:20:02Z,.
+data/cleaned/manifest.csv,input,input to landscape_registry.csv,True,59ff10f5dc5fe2435b921e324d20ff9b9a850494e42beb46490dada6629278fa,4264,15,2026-12-28T17:20:02Z,.
+data/proteingym/proteingym_ref.csv,input,input to landscape_registry.csv,True,a8f498011532a74aa9fe556a50555a75e928c5837d19c06a87592ae04049b308,208734,217,2026-12-28T17:20:02Z,.
+revision/wp6-tables/curated_metadata.csv,input,input to landscape_registry.csv,True,5ccc6591c5631cdd4f970e497bfa7f9e3b146820ea0ac8a69a4124500c274438,16779,13,2026-12-28T17:20:02Z,.
+revision/wp6-tables/uniprot_resolved.json,input,input to landscape_registry.csv,True,6a7150fafa049172109b3fc6c801b8ee13a0634a03522ee57e662ec99227725f,15899,,2026-12-28T17:20:02Z,.
+revision/wp6-tables/doi_verification.csv,input,input to landscape_registry.csv,True,06f98121bb23342ca76ec87ccfc89c74fe10b2ee7ded2864e1b6eed790dd715a,9176,32,2026-12-28T17:20:02Z,.
+results/panel_t1.csv,input,input to landscape_registry.csv,True,aae46211eaf3842390677ed0c7f58238cf9708131c7cd64fd4f294cf5615a3ea,591,13,2026-12-28T17:20:02Z,.
+results/panel_t2.csv,input,input to landscape_registry.csv,True,596fd653873bb2b7e01d3a2319064e0a22c43ff070b304ac51cf90e3d21e192e,592,13,2026-12-28T17:20:02Z,.
+results/panel_t3.csv,input,input to landscape_registry.csv,True,ed77206c4de6ec6c46474811a0b425acd15dea0cc4646cbe7d39b692d2a6ad5d,593,13,2026-12-28T17:20:02Z,.
+results/proteingym_t1.csv,input,input to landscape_registry.csv,True,b7a76cfa9bc8683a45d52eca9f334dacb0f39e7611ed14c97e00817f5fae506b,3812,69,2026-12-28T17:20:02Z,.
+results/proteingym_t2.csv,input,input to landscape_registry.csv,True,350164f47562d6a4d9c057e095948b26a25ea4d7a4141b48bdfd29154914c8c0,3815,69,2026-12-28T17:20:02Z,.
+results/proteingym_t3.csv,input,input to landscape_registry.csv,True,34fc9f90c85fedcafcd6554c9b9e4c9184afb4e68687beb3dc7789694a3ce812,3811,69,2026-12-28T17:20:02Z,.
+revision/wp6-tables/Table1_panel.csv,output,"Table 1, 13 curated landscapes",True,d9d32c841565d8b9f7238ca9a5972716b3772d1b672d08337f0961fe8d1b6b5d,7130,13,2026-12-28T17:20:02Z,.
+revision/wp6-tables/Table1_panel.md,output,"Table 1, typeset view + footnote",True,08daaa7a7e88b269cc5511892dc5e4efdadfd7e3b68b3e5a81ee8b02791e3927,6030,,2026-12-28T17:20:02Z,.
+revision/wp6-tables/TableS1_proteingym.csv,output,"Table S1, 66 ProteinGym assays",True,5679816bc4885af9cfbe0ef83e1874e884c6b496fff78c8109f5b31d6d7e4d2e,29662,66,2026-12-28T17:20:02Z,.
+revision/wp6-tables/TableS1_proteingym.md,output,"Table S1, typeset view + footnote",True,4021298f67f3418631bd57bd3a6c6a1cf25d29cdf14eb07eefc7b72f9d446b03,15960,,2026-12-28T17:20:02Z,.
+revision/wp6-tables/TableS2_trajectories.csv,output,"Table S2, per-trajectory robustness",True,be4b4e3a5ff1ffc3a2420f1890843b951e368614d26952e32fbb73af5d17b300,933,13,2026-12-28T17:20:02Z,.
+revision/wp6-tables/negative_r2_diagnostics.csv,output,per-fold evidence behind every negative R2det,True,704f80003746a039a5aee871741d47357d91b70a9d7b7877cceb8fefc5f3c06d,2149,18,2026-12-28T17:20:02Z,.
+data/cleaned/tryptophan.csv,input,input to negative_r2_diagnostics.csv,True,fbbe5c802371c017024144140b3c83d9b87686f31d8325da4cededd60f55c6c6,17423,307,2026-12-28T17:20:02Z,.
+data/cleaned/smanski-nif.csv,input,input to negative_r2_diagnostics.csv,True,4eb83ee60f0eb9fb1a2d73e34ad212864c0ae48deb68cf12ac856f27613f7a10,47771,80,2026-12-28T17:20:02Z,.
+data/cleaned/gb1.csv,input,input to negative_r2_diagnostics.csv,True,fb0a3e2e89b3693c7b9effd49d6ac77a174ffa6679906cdf059df18e1b39b68e,5499031,149360,2026-12-28T17:20:02Z,.
+src/cdl/compressibility.py,input,input to negative_r2_diagnostics.csv,True,48d1b3bc8619ed12f7bb0420864a67f1ade4e2406d04656159536aabaeb6d4b2,3010,,2026-12-28T17:20:02Z,.
+src/cdl/blackbox.py,input,input to negative_r2_diagnostics.csv,True,2c226a6c1ef58f0d059640c242a9f26c91418c7889605e2622e858ef497d58d5,1257,,2026-12-28T17:20:02Z,.
+src/cdl/stats.py,input,input to negative_r2_diagnostics.csv,True,a1fab3e2dbcddde48fae6719ca662ccbe4556a40098d643859a7586bbb9c4ef7,839,,2026-12-28T17:20:02Z,.
+revision/wp6-tables/build_registry.py,wp6,WP-6 script or document,True,e2f48c7edf3c53d2dd20d43e3b24d27dcbea129708ed50b4714fa750d850f6c6,16054,,2026-12-28T17:20:02Z,.
+revision/wp6-tables/make_tables_fixed.py,wp6,WP-6 script or document,True,200d3684281fa0a5836244b22fe84f8df61887cdc71e1a4f5ffba5ea92a20a32,13333,,2026-12-28T17:20:02Z,.
+revision/wp6-tables/verify_dois.py,wp6,WP-6 script or document,True,2cc3d25f3f934103db3ac09e58b2ad0f2b9b19b7c5a7686f42b32aeb7355f71c,4138,,2026-12-28T17:20:02Z,.
+revision/wp6-tables/fetch_uniprot.py,wp6,WP-6 script or document,True,3ce71195cffb03a8723f5ec40a5c62d1dcaeb5bb1a4aab2ba3478c12273e9f5d,3988,,2026-12-28T17:20:02Z,.
+revision/wp6-tables/explain_negative_r2.py,wp6,WP-6 script or document,True,ab10346df154072d22f9e2d98a12968039f81a3413730f09146e8964c77f2a1f,6013,,2026-12-28T17:20:02Z,.
+revision/wp6-tables/build_manifest.py,wp6,WP-6 script or document,True,9d1ecf4914b9126f6c4ed641e56dd6d1e06e4e40a1456b74cebcceb5f6ee8601,7444,,2026-12-28T17:20:02Z,.
+revision/wp6-tables/data-dictionary.md,wp6,WP-6 script or document,True,4544d73854fd321d13ee8608e9de6e3d1c0ef320eb71f6e6bc20b2089f00e767,19100,,2026-12-28T17:20:02Z,.
+revision/wp6-tables/wp6-findings.md,wp6,WP-6 script or document,True,5e11929d6365d14dfc3cf38b412e1331658d8810d9506536cc98d94d5ffa4031,23120,,2026-12-28T17:20:02Z,.
+revision/wp6-tables/consistency-audit.md,wp6,WP-6 script or document,True,01c82acc835005695f1414d586c1c1daa33e95f4438cdeaf55b0ab01623c63af,17556,,2026-12-28T17:20:02Z,.
+revision/wp6-tables/make_tables_ORIGINAL.py,wp6,WP-6 script or document,True,d45a7fac84b58418a534276de2e33d8f49024849b84bf50a777a084e5b53b016,6147,,2026-12-28T17:20:02Z,.
+revision/wp6-tables/manifest-edges.csv,wp6,WP-6 script or document,True,bd62e6891d8f782f26026d009f6fac3c3604eb19e83c1b5f036e7c4cf2835b7a,3366,28,2026-12-28T17:20:02Z,.
+../paper/datasets/Tu 2026 Metab Eng - beta-carotene/beta-carotene.csv,raw-source,raw primary source for curated landscape 'beta-carotene' (READ-ONLY),True,85ffb34556c32ab30a2126a1c9a5611f4135d748078d20c5aaea301c035eafba,618,32,2026-12-28T17:20:02Z,.
+../paper/datasets/Tu 2026 Metab Eng - beta-carotene/carotene_ml_framework.r,raw-source,raw primary source for curated landscape 'beta-carotene' (READ-ONLY),True,771eb5bbab21808c2331e27d00b0d725763c855152ad868dea4580cac3e71002,11768,,2026-12-28T17:20:02Z,.
+../paper/datasets/Zhang 2020 Nat Commu - tryptophan/tryptophan.csv,raw-source,raw primary source for curated landscape 'tryptophan' (READ-ONLY),True,38f90596470f71f4f2bc54b36dc15baaeb19cfbe8a54b69e8995effa09cf4927,17424,307,2026-12-28T17:20:02Z,.
+../paper/datasets/Radivojević 2020 Nat Commun - limonene/Limonene_data_for_ART.csv,raw-source,raw primary source for curated landscape 'limonene' (READ-ONLY),True,92f9a9cf766175afca652c197960a34bb91b358ef5da0ab90c083c57f40df5c1,80417,330,2026-12-28T17:20:02Z,.
+../paper/datasets/Carruthers 2025 Nat Commun - isoprenol/Isoprenol_250317_All_Data.csv,raw-source,raw primary source for curated landscape 'isoprenol' (READ-ONLY),True,d586d2784c457661efb5a435d32ab9b67ca52bd7292bfdefd7a17191c0bd9d4d,94013,1506,2026-12-28T17:20:02Z,.
+../paper/datasets/Jervis 2019 ACS SynBio - RBS limonene/jervis_rbs_limonene.csv,raw-source,raw primary source for curated landscape 'jervis-RBS' (READ-ONLY),True,cff16b5bb00eed98afab655e36c0c01f07391f1c40004172d45bc237bebb9871,4148,60,2026-12-28T17:20:02Z,.
+../paper/datasets/van Lent 2025 bioRxiv - pCA/vanlent_pcoumaric.csv,raw-source,raw primary source for curated landscape 'vanlent-pCA' (READ-ONLY),True,30848a8f41241794fdbbdf3bdedf496d18ebabf807d3b8b58678b8db0159f70d,101729,403,2026-12-28T17:20:02Z,.
+../paper/datasets/van Lent 2023 ACS SynBio - simulator/simulator_combinatorial.csv,raw-source,raw primary source for curated landscape 'vanlent-simulator' (READ-ONLY),True,761498036d510c1a11ba4d2b13296d9cd7886ed07b92699fa7190a649c209c20,13408682,279936,2026-12-28T17:20:02Z,.
+../paper/datasets/Poelwijk 2019 Nat Commun/41467_2019_12130_MOESM7_ESM.xlsx,raw-source,raw primary source for curated landscape 'poelwijk' (READ-ONLY),True,d893d36645d10334b326696e98edbb7222b15bbeb946176482ed83637120904b,737089,,2026-12-28T17:20:02Z,.
+../paper/datasets/Wu 2016 eLife - GB1/SPG1_STRSG_Wu_2016.csv,raw-source,raw primary source for curated landscape 'gb1' (READ-ONLY),True,d8faee338a3a53ba89b9ddc4be8dbdc244d3d2c84ddbc1ccc00ff4418ae71fcc,72860422,149360,2026-12-28T17:20:02Z,.
+../paper/datasets/Sarkisyan 2016 Nature - avGFP/GFP_AEQVI_Sarkisyan_2016.csv,raw-source,raw primary source for curated landscape 'avgfp' (READ-ONLY),True,05b97d36a23363331b271edc56f1496b9a539109fd006e65532f91e9903a0838,14347114,51714,2026-12-28T17:20:02Z,.
+../paper/datasets/Bryant 2021 Nat Biotechnol - AAV/CAPSD_AAV2S_Sinai_2021.csv,raw-source,raw primary source for curated landscape 'aav' (READ-ONLY),True,fb05b6e80081005d2850e312b8dac907ea880009d487698bfcccab8187e24c55,33124725,42328,2026-12-28T17:20:02Z,.
+../paper/datasets/Smanski 2014 Nat Biotechnol /41587_2014_BFnbt3063_MOESM30_ESM.xlsx,raw-source,raw primary source for curated landscape 'smanski-nif' (READ-ONLY),True,06f406705812d65adf93ac4fbe15bf5666c6faddad88c0bcaf34373e1bf0252b,71473,,2026-12-28T17:20:02Z,.
+../paper/datasets/van der Hoek 2024 ACS SynBio - pCA/complete_dataset.csv,raw-source,raw primary source for curated landscape 'pca-paperA' (READ-ONLY),True,9eb7dc4d817d0793839f53ce986e18942bcb399f3373c2779f290ef1a1ffa6fa,13084,91,2026-12-28T17:20:02Z,.
+tables/make_tables.py,input,"ORIGINAL generator replaced by make_tables_fixed.py (READ-ONLY, unmodified)",True,d45a7fac84b58418a534276de2e33d8f49024849b84bf50a777a084e5b53b016,6147,,2026-12-28T17:20:02Z,.
+tables/Table1_panel.csv,input,"SUBMITTED table superseded by the wp6-tables copy (READ-ONLY, unmodified)",True,d6b5760c702f5ea4459867f2619ab90035c16bd7ae771fadf17382f45571f424,1957,13,2026-12-28T17:20:02Z,.
+tables/TableS1_proteingym.csv,input,"SUBMITTED table superseded by the wp6-tables copy (READ-ONLY, unmodified)",True,23b2cb3c1d695aff169e7a9b6c27036631e401d8612a18bc5a082f61714bccb5,3967,69,2026-12-28T17:20:02Z,.
+tables/TableS2_trajectories.csv,input,"SUBMITTED table superseded by the wp6-tables copy (READ-ONLY, unmodified)",True,567963e727e00e2b8dd50e9922e32d68f8f491191b491bb1722e54bb33e98d96,613,13,2026-12-28T17:20:02Z,.

@@ -20,8 +20,8 @@ import pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__))
 NEWWORK = os.path.normpath(os.path.join(HERE, ".."))
 ROUND = os.path.normpath(os.path.join(NEWWORK, ".."))
-BASE = os.path.join(NEWWORK, "analysis-base")
-PAPER = os.path.normpath(os.path.join(ROUND, "..", "..", "..", "paper"))
+BASE = os.path.join(NEWWORK, "..")
+PAPER = os.path.normpath(os.path.join(ROUND, "..", "paper"))
 
 # output -> (role, [input paths])  All paths absolute here; recorded relative below.
 OUTPUTS = {
@@ -123,7 +123,7 @@ def main():
     for s in ("build_registry.py", "make_tables_fixed.py", "verify_dois.py", "fetch_uniprot.py",
               "explain_negative_r2.py", "build_manifest.py", "curated_metadata.csv",
               "data-dictionary.md", "wp6-findings.md", "consistency-audit.md",
-              "make_tables_ORIGINAL.py", "negative_r2_diagnostics.log",
+              "make_tables_ORIGINAL.py", 
               "manifest-edges.csv", "landscape_registry.csv"):
         add(os.path.join(HERE, s), "WP-6 script or document", "wp6")
 

@@ -5,7 +5,7 @@ Re-runs the published engine fold by fold for the landscapes that produce a nega
 out-of-sample score, and records where the loss comes from. Nothing here changes the
 analysis; it instruments it.
 
-What the code actually does (verified by reading analysis-base/src/cdl/):
+What the code actually does (verified by reading src/cdl/):
   compressibility.run_anchor  -> KFold(n_splits=min(5, n), shuffle=True, random_state=0);
                                  each design is predicted by a model fitted WITHOUT it;
                                  the per-fold predictions are pooled into one vector and
@@ -20,8 +20,8 @@ What the code actually does (verified by reading analysis-base/src/cdl/):
 
 Writes negative_r2_diagnostics.csv (one row per fold) and prints a summary.
 
-Run: PYTHONPATH=../analysis-base/src /usr/bin/python3 explain_negative_r2.py
-     PYTHONPATH=../analysis-base/src /usr/bin/python3 explain_negative_r2.py --no-blackbox
+Run: PYTHONPATH=../../src /usr/bin/python3 explain_negative_r2.py
+     PYTHONPATH=../../src /usr/bin/python3 explain_negative_r2.py --no-blackbox
 """
 from __future__ import annotations
 
@@ -33,7 +33,7 @@ import pandas as pd
 from sklearn.model_selection import KFold
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BASE = os.path.normpath(os.path.join(HERE, "..", "analysis-base"))
+BASE = os.path.normpath(os.path.join(HERE, "..", ".."))
 CLEANED = os.path.join(BASE, "data", "cleaned")
 
 # (legacy id, manifest encoding, allow_nonlinear as the driver's frac_binary<0.5 gate decides)

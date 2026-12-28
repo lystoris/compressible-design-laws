@@ -21,7 +21,7 @@ p <- ggplot(d, aes(bf, n_full, colour = Library, linetype = Selector,
   geom_point(size = 1.6, fill = "white", position = dodge) +
   annotate("text", x = 4, y = 5.5, hjust = 1.08, vjust = 1, size = 2.2,
            colour = "grey30", lineheight = 1.05,
-           label = "published budget\n(10 nodes, greedy,\ninteraction library)") +
+           label = "reference budget\n(10 nodes, greedy,\ninteraction library)") +
   scale_colour_manual(values = c("Interaction" = "#0072B2",
                                  "Interaction + nonlinear" = "#009E73",
                                  "Linear only" = "#D55E00"), name = "Term library") +

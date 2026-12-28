@@ -8,7 +8,7 @@ Reads shards/taskB_<traj>_*.json, writes
   taskB_per_landscape.csv, taskB_aggregate.csv, taskB_gradient_by_model.csv,
   taskB_summary.md
 
-Usage: PYTHONPATH=../analysis-base/src /usr/bin/python3 analyze_baselines.py --traj t3
+Usage: PYTHONPATH=../../src /usr/bin/python3 analyze_baselines.py --traj t3
 """
 from __future__ import annotations
 import argparse

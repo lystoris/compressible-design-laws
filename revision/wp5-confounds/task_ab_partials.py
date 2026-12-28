@@ -38,7 +38,7 @@ Both are reported. Where they disagree the permutation value is the honest one.
 equations via pinv), seed fixed in SEED.
 
 Run:
-  OMP_NUM_THREADS=1 PYTHONPATH=<analysis-base>/src /usr/bin/python3 <this file>
+  OMP_NUM_THREADS=1 PYTHONPATH=<repository-root>/src /usr/bin/python3 <this file>
 """
 from __future__ import annotations
 import os

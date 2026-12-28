@@ -24,7 +24,7 @@ Two questions are answered separately:
 One shard per landscape; resumable.
 
 Usage:
-  PYTHONPATH=../analysis-base/src:../analysis-base/scripts \
+  PYTHONPATH=../../src:../../scripts \
   /usr/bin/python3 run_baselines.py --traj t3 --subset deep [--with-blackbox]
 """
 from __future__ import annotations

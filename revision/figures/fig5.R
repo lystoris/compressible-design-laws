@@ -15,12 +15,11 @@ pa <- ggplot(low, aes(r2_law)) +
   geom_histogram(binwidth = 0.1, fill = COL_EFF, colour = "white", linewidth = 0.2) +
   geom_vline(xintercept = COMPRESS_LINE, linetype = "dashed", colour = "grey40") +
   annotate("text", x = -0.3, y = Inf, vjust = 1.4, hjust = 0, size = 2.1,
-           label = sprintf("only %d of %d low-\neff-d landscapes\nreaches 0.7",
+           label = sprintf("R² ≥ 0.70 in %d of\n%d landscapes",
                            n_full, nrow(low))) +
   labs(x = expression("compressibility (" * italic(R)[det]^2 * ")"),
        y = expression("landscapes (effective " * italic(d) * " \u2264 6)"),
-       title = expression(bold("Low effective ") * bolditalic(d) *
-                          bold(" \u2260 guaranteed law")), tag = "a") +
+       title = "Scores at low effective d", tag = "a") +
   theme_pub()
 
 oof <- read_csv(file.path(RO, "betacarotene_oof.csv"), show_col_types = FALSE) %>%
@@ -37,24 +36,24 @@ pb <- ggplot(oof, aes(observed, predicted, colour = split)) +
   annotate("text", x = -Inf, y = Inf, hjust = -0.1, vjust = 3.1, size = 2.3,
            parse = TRUE, label = sprintf("italic(R)[det]^2 == %.2f", r2det)) +
   labs(x = "observed titre", y = "predicted (out-of-fold)",
-       title = "A clean compressor", tag = "b") +
+       title = "β-carotene", tag = "b") +
   theme_pub() +
   theme(legend.position = c(0.98, 0.02), legend.justification = c(1, 0))
 
 probe <- read_csv(file.path(RO, "fig4_poelwijk_probe.csv"), show_col_types = FALSE) %>%
   mutate(transform = factor(transform, levels = transform))
-x_labs <- c("raw" = "raw", "log" = "log", "rank-normal" = "rank",
-            "interpretable (binary, linear+interaction)" = "interpretable")
+x_labs <- c("raw" = "alt. raw", "log" = "log", "rank-normal" = "rank",
+            "interpretable (binary, linear+interaction)" = "default")
 pc <- ggplot(probe, aes(transform, r2_law)) +
   geom_col(fill = COL_EFF, width = 0.6) +
   geom_hline(aes(yintercept = max(r2_bb)), linetype = "dashed", colour = COL_BB) +
   annotate("text", x = 0.6, y = max(probe$r2_bb) + 0.03, hjust = 0, size = 2,
-           label = sprintf("black-box ceiling %.2f", max(probe$r2_bb)), colour = "grey40") +
+           label = sprintf("best comparator %.2f", max(probe$r2_bb)), colour = "grey40") +
   geom_text(aes(label = sprintf("%.2f", r2_law)), vjust = -0.4, size = 2) +
   scale_x_discrete(labels = x_labs) +
   scale_y_continuous(limits = c(0, 1)) +
   labs(x = NULL, y = expression("Poelwijk law " * italic(R)[det]^2),
-       title = "A partial compressor", tag = "c") +
+       title = "Poelwijk by library", tag = "c") +
   theme_pub()
 
 save_fig((pa | pb | pc) + plot_layout(widths = c(1, 1, 1)), "figure5", 170, 60)

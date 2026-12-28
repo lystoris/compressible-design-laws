@@ -131,6 +131,7 @@ s4 = s4.drop(columns=["stage"]).rename(columns={
 # nothing may ship as a bare code identifier
 _raw = [c for c in s4.columns if re.fullmatch(r"[a-z0-9]+(_[a-z0-9]+)+", str(c))]
 assert not _raw, "Table S4 still has code-style headers: %s" % _raw
+s4.columns = [c.replace("p, ", "Parametric p, ") if c.startswith("p, ") else c for c in s4.columns]
 add(4, "dedup_before_after", s4, 9)
 
 # ---- S5  Study-level structure and pseudoreplication ----------------------

@@ -322,7 +322,7 @@ def test_rf_matches_published():
     """n_jobs does not change the fitted forest: eff_d_rf == cdl.effective_dim.effective_d."""
     import sys
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                    "..", "analysis-base", "src"))
+                                    "..", "..", "src"))
     from cdl.effective_dim import effective_d
     rng = np.random.default_rng(0)
     X = rng.random((200, 9))

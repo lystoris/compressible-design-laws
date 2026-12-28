@@ -16,7 +16,7 @@ All runs use the published library (frac_binary gate) and greedy selection, so
 each cell isolates one setting.  One shard per landscape; resumable.
 
 Usage:
-  PYTHONPATH=../analysis-base/src:../analysis-base/scripts \
+  PYTHONPATH=../../src:../../scripts \
   /usr/bin/python3 run_grid2.py --traj t3 --max-seconds 5400
 """
 from __future__ import annotations

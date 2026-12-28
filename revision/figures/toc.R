@@ -10,7 +10,7 @@ d <- read_csv(file.path(DATA_DIR, "fig4_population.csv"), show_col_types = FALSE
   mutate(domain = factor(domain, levels = c("metabolic", "protein", "simulator")))
 stopifnot(nrow(d) == 78)
 # every landscape must be inside the drawn range: a TOC panel must not clip data
-stopifnot(all(d$eff_d >= 0.9 & d$eff_d <= 130), all(d$r2_law >= -0.28 & d$r2_law <= 1.02))
+stopifnot(all(d$eff_d >= 0.9 & d$eff_d <= 130), all(d$r2_law >= -0.34 & d$r2_law <= 1.02))
 
 lab <- d |> filter(r2_law >= COMPRESS_LINE)
 stopifnot(nrow(lab) == 1)
@@ -29,12 +29,12 @@ p <- ggplot(d, aes(eff_d, r2_law)) +
   scale_x_log10(breaks = c(1, 3, 10, 30, 100), limits = c(0.9, 130)) +
   scale_fill_manual(values = PAL_DOMAIN, guide = "none") +
   annotate("text", x = 125, y = 0.985, hjust = 1, vjust = 1, size = 2.1,
-           colour = COL_EFF, fontface = "bold", label = "compresses") +
+           colour = COL_EFF, fontface = "bold", label = "R² ≥ 0.70") +
   annotate("text", x = 120, y = -0.22, hjust = 1, vjust = 0, size = 2.1,
            colour = "#555555", label = "\u03c1 = \u22120.74") +
   labs(x = expression("effective dimensionality, " * italic(d)["eff"]),
        y = expression("compressibility (" * italic(R)["det"]^2 * ")")) +
-  coord_cartesian(ylim = c(-0.28, 1.02), expand = FALSE) +
+  coord_cartesian(ylim = c(-0.34, 1.02), expand = FALSE) +
   theme_pub(base = 7) +
   theme(plot.margin = margin(2, 3, 1, 1))
 

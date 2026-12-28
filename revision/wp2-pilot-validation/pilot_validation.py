@@ -1,64 +1,5 @@
-#!/usr/bin/env python3
-"""
-WP-2 : PROSPECTIVE PILOT VALIDATION of the effective-dimensionality diagnostic
-=============================================================================
-
-Referee 1 : "The relevant test would be to estimate effective dimensionality from a small
-             pilot subset and then ask whether it predicts the compressibility of a much
-             larger, independently held-out dataset."
-Editor     : "The proposed prospective diagnostic must be validated using pilot-sized
-             subsets and independently held-out designs."
-
-This script implements exactly that test.  For every landscape and every pilot size it
-
-  1. splits the landscape's designs into a PILOT set (n_pilot designs) and a HELD-OUT set
-     (all remaining designs).  The two are disjoint by construction and the code asserts it;
-  2. estimates effective dimensionality from the PILOT DESIGNS ONLY   -> `eff_d_pilot`
-     (cdl.effective_dim.effective_d, the published RF participation-ratio estimator);
-  3. measures compressibility on the HELD-OUT DESIGNS ONLY            -> `r2_holdout`
-     (cdl.compressibility.run_anchor, the published bounded-complexity SR anchor, whose
-     nested 5-fold CV therefore runs *within* the held-out designs);
-  4. repeats over N_REPS independent random splits.
-
-Nothing is tuned to the outcome.  The protocol below was fixed and written down before any
-prospective number was inspected; see findings.md "Protocol (pre-specified)".
-
---------------------------------------------------------------------------------------
-LEAKAGE GUARANTEE  (see also findings.md)
---------------------------------------------------------------------------------------
-G1  `pilot_idx` and `hold_idx` are the two halves of one permutation of range(N_avail);
-    the code asserts  (a) empty intersection, (b) union == all indices, (c) exact sizes.
-G2  `run_anchor` is called as `run_anchor(X[hold_idx], y[hold_idx], ...)`.  No array, index
-    or statistic derived from the pilot rows is passed to it or is reachable from it.
-G3  Feature screening (`cdl.compressibility.screen`, top-k by |Spearman|) and the greedy SR
-    fit both happen *inside* `run_anchor`, on the training folds of the held-out matrix.
-    They therefore never see pilot rows either.
-G4  The design-matrix construction (`cdl.encoding.load` / `run_proteingym.load_assay`) is a
-    function of the DESIGN columns only -- the phenotype never enters column construction --
-    so sharing one encoded matrix between the two halves cannot move phenotype information
-    across the split.  Only row *slices* of that matrix are handed out.
-G5  Zero-variance columns are re-dropped INDEPENDENTLY inside each half, so the pilot's
-    column-pruning decision cannot alter the held-out design matrix.
-G6  `allow_nonlinear` (the SR term library) is fixed once per landscape from the full capped
-    matrix, i.e. it does not depend on the split, so it cannot encode split-specific
-    information.
-G7  Negative control: for replicate 0 of the smallest pilot size we additionally refit the
-    held-out SR anchor on a permuted phenotype (`r2_holdout_yperm`); it indexes how much
-    apparent R2 the search itself manufactures.
-
---------------------------------------------------------------------------------------
-Run
---------------------------------------------------------------------------------------
-    cd <analysis-base>
-    PYTHONPATH=src /usr/bin/python3 <this>/pilot_validation.py --mode smoke
-    PYTHONPATH=src /usr/bin/python3 <this>/pilot_validation.py --mode full --workers 3
-
-Outputs (written to the directory holding this script):
-    pilot_raw.csv      one row per (landscape, pilot size, replicate)
-    pilot_summary.csv  one row per (landscape, pilot size)
-    figure_data.csv    tidy, long, ready for plotting
-    excluded.csv       landscapes excluded by the size rule, with the reason
-    stats.json         all headline statistics with bootstrap CIs
+"""Simulated pilots on distinct designs. See findings.md for protocol and changes.
+Run from the repository root with python revision/wp2-pilot-validation/pilot_validation.py.
 """
 from __future__ import annotations
 
@@ -86,11 +27,9 @@ from scipy import stats                              # noqa: E402
 warnings.filterwarnings("ignore")
 
 # ---------------------------------------------------------------------------------------
-# Paths.  This script lives in .../new-work/wp2-pilot-validation and must be run from
-# .../new-work/analysis-base (so that `data/` and `PYTHONPATH=src` resolve).
-# ---------------------------------------------------------------------------------------
+# Resolve paths relative to the repository root.
 OUT_DIR = os.path.dirname(os.path.abspath(__file__))
-BASE = os.path.abspath(os.path.join(OUT_DIR, "..", "analysis-base"))
+BASE = os.path.abspath(os.path.join(OUT_DIR, "..", ".."))
 sys.path.insert(0, os.path.join(BASE, "src"))
 sys.path.insert(0, os.path.join(BASE, "scripts"))
 
@@ -103,8 +42,8 @@ from run_proteingym import load_assay                # noqa: E402
 CLEANED = os.path.join(BASE, "data", "cleaned")
 PGYM = os.path.join(BASE, "data", "proteingym")
 RESULTS_RO = os.path.join(BASE, "results")           # READ-ONLY reference results
-SHARD_DIR = os.path.join(OUT_DIR, os.environ.get("WP2_SHARDS", "shards"))  # checkpoints
-CALIB_DIR = os.path.join(OUT_DIR, "shards_calib")     # calibration-only checkpoints
+SHARD_DIR = os.path.join(OUT_DIR, os.environ.get("WP2_SHARDS", "distinct_shards"))  # checkpoints
+CALIB_DIR = os.path.join(OUT_DIR, "distinct_shards_calib")     # calibration-only checkpoints
 os.makedirs(SHARD_DIR, exist_ok=True)
 os.makedirs(CALIB_DIR, exist_ok=True)
 
@@ -114,24 +53,7 @@ os.makedirs(CALIB_DIR, exist_ok=True)
 MASTER_SEED = 20261217          # date-derived, arbitrary, fixed once
 REF_SEED = 3                    # subsample / RF seed for the full-data reference (= published t3)
 MAX_N = int(os.environ.get("WP2_MAX_N", 800))
-                                # Uniform subsample cap, panel and ProteinGym alike.  The
-                                # published pipelines use TWO caps -- 2,000 for the curated panel
-                                # (run_panel.py) and 1,500 for ProteinGym (run_proteingym.py).
-                                # [Comment corrected 2026-12-17: an earlier version of this note
-                                # said "the manuscript Methods cap is 1,500", which was true only
-                                # of ProteinGym.  Code unchanged; MAX_N was 800 for every run.]
-                                # 800 is used for the main grid purely for compute
-                                # (the SR anchor's cost is linear in the held-out row count, and
-                                # this machine is heavily contended).  At 800 the held-out sets
-                                # are 600-750 designs, i.e. still 3-15x the pilot, satisfying
-                                # R1's "much larger, independently held-out dataset".  The cap
-                                # is a *shared* constant: the full-data reference eff_d and
-                                # r2_law for a landscape are computed on exactly the same capped
-                                # rows the splits are drawn from, so retrospective and
-                                # prospective numbers stay directly comparable.  Set
-                                # WP2_MAX_N=1500 to reproduce at the manuscript cap;
-                                # shards_maxn1500/ holds a partial 1,500-cap run kept as a
-                                # cap-sensitivity check.
+# Use the same cap for the full reference and simulated pilots.
 N_REPS = 20                     # replicate random splits per (landscape, pilot size)
 PILOT_SIZES = (50, 100, 200)    # absolute pilot sizes
 PILOT_FRACTION = 0.10           # fraction-based variant: 10% of the available designs
@@ -181,7 +103,7 @@ def pgym_landscapes(n: int = N_PGYM) -> list[dict]:
     sample stratified on the PREDICTOR, which widens the predictor's spread relative to a
     random sample of assays.  That is why every prospective statistic in this study is
     compared against the retrospective statistic recomputed on *exactly the same*
-    landscapes -- a within-sample comparison that selection cannot bias.
+    landscapes -- a matched comparison still subject to selection effects.
     """
     ref = pd.read_csv(os.path.join(RESULTS_RO, "proteingym_t3.csv")).sort_values("eff_d")
     ref = ref.reset_index(drop=True)
@@ -207,7 +129,19 @@ def load_landscape(spec: dict):
     """Return (X, y, feat, groups, nom_d, n_total) for the capped dataset, or None."""
     if spec["source"] == "panel":
         n_total = sum(1 for _ in open(spec["path"])) - 1
-        X, y, feat, groups, nomd = load(spec["path"], spec["enc"], max_n=MAX_N, seed=REF_SEED)
+        if spec["landscape"] in ("tryptophan", "vanlent-pCA"):
+            # Revised analysis: average replicate phenotypes before encoding or splitting.
+            import tempfile
+            df = pd.read_csv(spec["path"])
+            cols = [c for c in df.columns if c != "phenotype"]
+            means = df.groupby(cols, as_index=False, sort=False, dropna=False).phenotype.mean()
+            n_total = len(means)
+            with tempfile.TemporaryDirectory() as temp:
+                path = os.path.join(temp, spec["landscape"] + ".csv")
+                means.to_csv(path, index=False)
+                X, y, feat, groups, nomd = load(path, spec["enc"], max_n=MAX_N, seed=REF_SEED)
+        else:
+            X, y, feat, groups, nomd = load(spec["path"], spec["enc"], max_n=MAX_N, seed=REF_SEED)
     else:
         n_total = sum(1 for _ in open(
             os.path.join(PGYM, "DMS_ProteinGym_substitutions", spec["landscape"] + ".csv"))) - 1
@@ -215,6 +149,8 @@ def load_landscape(spec: dict):
         if L is None:
             return None
         X, y, feat, groups, nomd = L
+    if len(np.unique(X, axis=0)) != len(y):
+        raise ValueError("Repeated encoded design in " + spec["landscape"])
     return X, y, list(feat), list(groups), int(nomd), int(n_total)
 
 
@@ -851,6 +787,10 @@ def main():
     print(f"[raw] {len(raw)} split rows, {raw.landscape.nunique()} landscapes, "
           f"{n_common} replicates each, in {time.time()-t0:.0f}s", flush=True)
 
+    write_summaries(raw, sfx, n_reps, n_common, len(excl), t0)
+
+
+def write_summaries(raw, sfx, n_reps, n_common, n_excluded, t0):
     summ = raw.groupby(["landscape", "cond"]).agg(
         source=("source", "first"), group=("group", "first"), encoding=("encoding", "first"),
         N_total=("N_total", "first"), N_avail=("N_avail", "first"),
@@ -873,9 +813,9 @@ def main():
     summ["r2_holdout_minus_full"] = summ.r2_holdout_median - summ.r2_law_full
     summ.to_csv(os.path.join(OUT_DIR, f"pilot_summary{sfx}.csv"), index=False)
 
-    # The 20-replicate calibration-only grid (question (a)), when it exists.
-    cal_path = os.path.join(OUT_DIR, "calibration_raw.csv")
-    calib_raw = pd.read_csv(cal_path) if os.path.exists(cal_path) else None
+    # Use the identical draws for calibration and evaluation.
+    calib_raw = raw.drop(columns=["r2_law_full", "r2_bb_full", "r2_holdout", "r2_bb_holdout"])
+    calib_raw.to_csv(os.path.join(OUT_DIR, f"calibration_raw{sfx}.csv"), index=False)
 
     build_figure_data(raw, calib_raw).to_csv(
         os.path.join(OUT_DIR, f"figure_data{sfx}.csv"), index=False)
@@ -889,8 +829,8 @@ def main():
                        n_landscapes=int(raw.landscape.nunique()),
                        n_replicates_used=int(n_common),
                        n_split_rows=int(len(raw)),
-                       n_excluded=int(len(excl)),
-                       wall_seconds=round(time.time() - t0, 1))
+                       n_excluded=int(n_excluded),
+                       distinct_designs=True)
     with open(os.path.join(OUT_DIR, f"stats{sfx}.json"), "w") as fh:
         json.dump(st, fh, indent=2, default=float)
     print(json.dumps(st, indent=2, default=float))

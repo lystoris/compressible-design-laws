@@ -1,4 +1,4 @@
-# Figure 7. The diagnostic is estimator-independent and works prospectively.
+# Figure 7. Estimator comparisons and pilot results.
 source(file.path(dirname(normalizePath(sub("^--file=", "",
   commandArgs(trailingOnly = FALSE)[grep("^--file=",
   commandArgs(trailingOnly = FALSE))][1]))), "theme_rev.R"))
@@ -43,13 +43,13 @@ pB <- ggplot(b, aes(eff_d_published, alt_value)) +
   geom_text(data = blab, aes(x = 1.1, y = 120, label = lab), parse = TRUE,
             hjust = 0, vjust = 1, size = 2.3, inherit.aes = FALSE) +
   facet_wrap(~panel, nrow = 1) +
-  scale_fill_viridis_c(option = "viridis", limits = c(0, 1), oob = scales::squish,
+  scale_fill_viridis_c(guide = guide_colourbar(display = "rectangles"), option = "viridis", limits = c(0, 1), oob = scales::squish,
                        name = expression("Sobol surrogate held-out "*italic(R)^2*"  ")) +
   scale_x_log10(breaks = c(1, 3, 10, 30, 100), labels = c("1", "3", "10", "30", "100")) +
   scale_y_log10(breaks = c(1, 3, 10, 30, 100), labels = c("1", "3", "10", "30", "100")) +
   annotation_logticks(sides = "bl", short = unit(0.4, "mm"), mid = unit(0.4, "mm"),
                       long = unit(0.9, "mm"), linewidth = 0.2, colour = "grey45") +
-  labs(x = expression("Published random-forest "*italic(d)[eff]*" (log scale)"),
+  labs(x = expression("Random-forest "*italic(d)[eff]*" (log scale)"),
        y = expression("Alternative "*italic(d)[eff])) +
   theme_pub() +
   theme(legend.position = "top", legend.key.width = unit(11, "mm"),
@@ -62,9 +62,9 @@ cdat <- read_csv(file.path(DATA_DIR, "fig7c_prospective.csv"), show_col_types = 
 cl <- bind_rows(
   cdat %>% transmute(n_pilot, estimand = "Single pilot",
                      est = single, lo = single_lo, hi = single_hi),
-  cdat %>% transmute(n_pilot, estimand = "Replicate-averaged",
+  cdat %>% transmute(n_pilot, estimand = "Across-split medians",
                      est = repavg, lo = repavg_lo, hi = repavg_hi)
-) %>% mutate(estimand = factor(estimand, levels = c("Single pilot", "Replicate-averaged")))
+) %>% mutate(estimand = factor(estimand, levels = c("Single pilot", "Across-split medians")))
 
 # The retrospective baseline is computed on each condition's own landscape set, so it
 # steps when one landscape leaves the 200-design condition.  Drawn as the set changes.
@@ -81,7 +81,7 @@ pC <- ggplot(cl, aes(n_pilot, est, colour = estimand, shape = estimand)) +
                 position = position_dodge(width = 0.045)) +
   geom_line(linewidth = 0.4, position = position_dodge(width = 0.045)) +
   geom_point(size = 1.5, position = position_dodge(width = 0.045), fill = "white") +
-  annotate("text", x = 83, y = -0.235, label = "ranks reliably, compresses the scale",
+  annotate("text", x = 83, y = -0.235, label = "",
            size = 2.1, colour = "grey30") +
   annotate("text", x = 43, y = -0.985, hjust = 0, size = 2.0, colour = COL_HL,
            lineheight = 1.05,
@@ -89,10 +89,10 @@ pC <- ggplot(cl, aes(n_pilot, est, colour = estimand, shape = estimand)) +
                           sprintf("(\u2212%.3f on %d; \u2212%.3f on the %d that reach a 200-design pilot)",
                                   abs(base$retro_matched[1]), base$n_land[1],
                                   abs(base$retro_matched[4]), base$n_land[4]))) +
-  scale_x_log10(breaks = c(50, 80, 100, 200), labels = c("50", "80", "100", "200")) +
+  scale_x_log10(breaks = c(50, 80, 100, 200), labels = c("50", "10%", "100", "200")) +
   scale_colour_manual(values = c("Single pilot" = COL_EFF,
-                                 "Replicate-averaged" = COL_NOM), name = NULL) +
-  scale_shape_manual(values = c("Single pilot" = 16, "Replicate-averaged" = 21),
+                                 "Across-split medians" = COL_NOM), name = NULL) +
+  scale_shape_manual(values = c("Single pilot" = 16, "Across-split medians" = 21),
                      name = NULL) +
   coord_cartesian(xlim = c(42, 235), ylim = c(-1.02, -0.20)) +
   labs(x = "Pilot size (designs)",

@@ -4,7 +4,7 @@
 Reads shards/taskA2_<traj>_*.json, writes taskA2_cost_prescreen.csv and appends
 a section to taskA_summary.md.
 
-Usage: PYTHONPATH=../analysis-base/src /usr/bin/python3 analyze_grid2.py --traj t3
+Usage: PYTHONPATH=../../src /usr/bin/python3 analyze_grid2.py --traj t3
 """
 from __future__ import annotations
 import argparse

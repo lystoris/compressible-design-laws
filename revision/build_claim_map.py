@@ -1,18 +1,5 @@
 #!/usr/bin/env python3
-"""build_claim_map.py -- generate revision/claim-artefact-map.csv.
-
-The Data Availability Statement promises a map giving, for every number and panel
-in the revised manuscript, the result file and the script that produced it,
-including which search engine was used where. This script writes that map.
-
-It is generated rather than hand-maintained, and it is generated from the same
-place the verification gate reads: every numeric row comes from
-`verify_revision.py`'s own check list, so the map cannot drift from the gate. A
-claim added to the gate without an entry in CLAIM_META below makes this script
-fail rather than emit an undocumented row.
-
-Run: /usr/bin/python3 revision/build_claim_map.py
-"""
+"""Link checked values and figure panels to revision files. Run from project root."""
 from __future__ import annotations
 
 import csv
@@ -32,8 +19,8 @@ ENGINES = {
               "term library, node budget L=10, 5-fold held-out R2det",
     "depth": "cdl.depth_sr -- expression-DEPTH budget rather than a node budget; "
              "used only for the phase sweep (Figure 3 and Figure S1)",
-    "grid": "cdl.compressibility.run_anchor with the gate bypassed -- used only for "
-            "the synthetic decoupling grid, where every cell's library is known",
+    "grid": "Archived synthetic trajectories, t1 reconstruction in scripts/run_decoupling.py",
+    "log": "Log-flux simulator search up to ten terms. Archived selection runs for 6B.",
     "n/a": "no symbolic search: the quantity is a correlation, count or interval "
            "computed from values the searches above already produced",
 }
@@ -42,15 +29,15 @@ ENGINES = {
 # producing script)
 CLAIM_META = {
     "audited panel size":
-        ("Results, 'The relationship holds across 78 real landscapes'; Table 1",
+        ("Results; Table 1",
          "greedy", "revision/wp1-panel-reconciliation/final_panel.py"),
-    "pooled partial rho(compressibility, effective d)":
+    "pooled raw rho(compressibility, effective d)":
         ("Abstract; Results; Figure 4A", "n/a",
          "revision/wp5-confounds/task_a_partials_n78.py"),
-    "pooled partial rho, trajectory minimum":
+    "pooled raw rho, trajectory minimum":
         ("Results, trajectory range", "n/a",
          "revision/wp5-confounds/task_a_partials_n78.py"),
-    "pooled partial rho, widest CI lower bound":
+    "pooled raw rho, widest CI lower bound":
         ("Results, 95% CI across trajectories", "n/a",
          "revision/wp5-confounds/task_a_partials_n78.py"),
     "pooled rho(compressibility, nominal d), raw":
@@ -72,16 +59,16 @@ CLAIM_META = {
         ("Results, predictability control", "n/a",
          "revision/wp5-confounds/task_a_partials_n78.py"),
     "bootstrap median relative CI width (%)":
-        ("Results, 'The relationship survives a change of estimator'; Table S3",
+        ("Results, estimator uncertainty; Table S11",
          "greedy", "revision/wp3-second-estimator/propagate_bootstrap.py"),
     "landscape pairs with non-overlapping CIs":
-        ("Results, design-resampling bootstrap", "n/a",
+        ("Results, row-resampling bootstrap", "n/a",
          "revision/wp3-second-estimator/propagate_bootstrap.py"),
     "non-overlapping pairs (%)":
-        ("Results, design-resampling bootstrap", "n/a",
+        ("Results, row-resampling bootstrap", "n/a",
          "revision/wp3-second-estimator/propagate_bootstrap.py"),
     "landscapes where design resampling dominates trajectory spread":
-        ("Results, design-resampling bootstrap", "n/a",
+        ("Results, row-resampling bootstrap", "n/a",
          "revision/wp3-second-estimator/propagate_bootstrap.py"),
     "Sobol surrogate median held-out R2det":
         ("Results, change of estimator; Table S10", "greedy",
@@ -96,46 +83,46 @@ CLAIM_META = {
         ("Results, multiplicity correction; Table S16", "n/a",
          "revision/wp5-confounds/task_c_register_n78.py"),
     "pilot replicates used":
-        ("Experimental Procedures, prospective pilot; Table S7", "greedy",
+        ("Methods, simulated pilots; Table S7", "greedy",
          "revision/wp2-pilot-validation/pilot_validation.py"),
     "pilot at 100 designs: single-pilot partial rho":
-        ("Abstract; Results, prospective pilot; Figure 7A", "greedy",
+        ("Results, simulated pilots; Figure 7C", "greedy",
          "revision/wp2-pilot-validation/pilot_validation.py"),
     "pilot at 200 designs: single-pilot partial rho":
-        ("Results, prospective pilot; Figure 7A", "greedy",
+        ("Results, simulated pilots; Figure 7C", "greedy",
          "revision/wp2-pilot-validation/pilot_validation.py"),
     "pilot at 200 designs: replicate-averaged partial rho":
-        ("Results, prospective pilot", "greedy",
+        ("Results, simulated pilots", "greedy",
          "revision/wp2-pilot-validation/pilot_validation.py"),
     "pilot landscapes at 100 designs":
-        ("Results, prospective pilot; Table S7", "n/a",
+        ("Results, simulated pilots; Table S7", "n/a",
          "revision/wp2-pilot-validation/pilot_validation.py"),
     "pilot landscapes at 200 designs":
-        ("Results, prospective pilot; Table S7", "n/a",
+        ("Results, simulated pilots; Table S7", "n/a",
          "revision/wp2-pilot-validation/pilot_validation.py"),
     "matched retrospective baseline, the 26":
-        ("Results, prospective pilot; SI S6", "greedy",
+        ("Results, simulated pilots; SI S6", "greedy",
          "revision/wp2-pilot-validation/pilot_validation.py"),
     "matched retrospective baseline, the 25":
-        ("Results, prospective pilot; SI S6", "greedy",
+        ("Results, simulated pilots; SI S6", "greedy",
          "revision/wp2-pilot-validation/pilot_validation.py"),
     "recovery at 100 designs (%)":
-        ("Abstract, 'recovering 87-91%'", "n/a",
+        ("SI S6", "n/a",
          "revision/wp2-pilot-validation/pilot_validation.py"),
     "recovery at 200 designs (%)":
-        ("Abstract, 'recovering 87-91%'", "n/a",
+        ("SI S6", "n/a",
          "revision/wp2-pilot-validation/pilot_validation.py"),
     "prospective searches run":
-        ("Results, 'independent searches'; Experimental Procedures", "greedy",
+        ("Methods and SI S6", "greedy",
          "revision/wp2-pilot-validation/pilot_validation.py"),
     "Fig 2A beta-carotene R2det":
-        ("Figure 2A; Table 1", "greedy",
+        ("Figure 2A", "greedy",
          "revision/wp4-search-sensitivity/run_fig2.py"),
     "Fig 2A limonene R2det":
-        ("Figure 2A; Table 1", "greedy",
+        ("Figure 2A", "greedy",
          "revision/wp4-search-sensitivity/run_fig2.py"),
     "Fig 2A isoprenol R2det":
-        ("Figure 2A; Table 1", "greedy",
+        ("Figure 2A", "greedy",
          "revision/wp4-search-sensitivity/run_fig2.py"),
     "Fig 2B plots the audited panel":
         ("Figure 2B", "greedy", "revision/wp4-search-sensitivity/run_fig2.py"),
@@ -147,7 +134,7 @@ CLAIM_META = {
         ("Figure 5A; Results, 'Compression is rare and usually partial'", "greedy",
          "revision/scripts/prep_figure_data.py"),
     "alternative search configurations":
-        ("Abstract, 'thirty alternative search configurations'; Table S12", "greedy",
+        ("Table S12", "greedy",
          "revision/wp4-search-sensitivity/analyze_grid.py + analyze_grid2.py"),
     "search configurations reported in Table S12":
         ("Results, 'Thirty-one search configurations'; Table S12", "greedy",
@@ -165,28 +152,28 @@ DISPLAY_ROWS = [
     ("Figure 2A, four anchor landscapes", "Figure 2A",
      "revision/figure-data/fig2a_anchors.csv",
      "revision/wp4-search-sensitivity/run_fig2.py", "greedy"),
-    ("Figure 2B, compressibility against effective d", "Figure 2B",
+    ("Figure 2B, equation versus flexible-model score", "Figure 2B",
      "revision/figure-data/fig2b_population.csv",
      "revision/wp4-search-sensitivity/run_fig2.py", "greedy"),
-    ("Figure 4A-B, partial correlation ladders", "Figure 4A-B",
+    ("Figure 4C, partial correlations", "Figure 4C",
      "revision/figure-data/fig4_partials.csv",
      "revision/scripts/prep_figure_data.py", "n/a"),
-    ("Figure 4C, pseudoreplication control", "Figure 4C",
+    ("Figure 4D, pseudoreplication control", "Figure 4D",
      "revision/figure-data/fig4_pseudorep.csv",
      "revision/scripts/prep_figure_data.py", "n/a"),
-    ("Figure 4D, per-study breakdown", "Figure 4D",
+    ("Figure 4A-B, dimensionality and accuracy", "Figure 4A-B",
      "revision/figure-data/fig4_population.csv",
      "revision/scripts/prep_figure_data.py", "greedy"),
     ("Figure 5A, low-effective-d landscapes", "Figure 5A",
      "revision/figure-data/fig5a_loweffd.csv",
      "revision/scripts/prep_figure_data.py", "greedy"),
-    ("Figure 7A, prospective recovery", "Figure 7A",
+    ("Figure 7A, synthetic estimator recovery", "Figure 7A",
      "revision/figure-data/fig7a_recovery.csv",
      "revision/scripts/prep_figure_data.py", "greedy"),
-    ("Figure 7B, pilot against full-data agreement", "Figure 7B",
+    ("Figure 7B, estimator agreement", "Figure 7B",
      "revision/figure-data/fig7b_agreement.csv",
      "revision/scripts/prep_figure_data.py", "greedy"),
-    ("Figure 7C, prospective panel composition", "Figure 7C",
+    ("Figure 7C, pilot recovery", "Figure 7C",
      "revision/figure-data/fig7c_prospective.csv",
      "revision/scripts/prep_figure_data.py", "n/a"),
     ("Figure S2A-C, curated panel, ladder, leave-one-out", "Figure S2",
@@ -198,44 +185,21 @@ DISPLAY_ROWS = [
     ("Figure S4, held-out predictions and law strings", "Figure S4",
      "revision/figure-data/figS4_heldout.csv, figS4_laws.csv",
      "revision/scripts/prep_figure_data.py", "greedy"),
-    ("Figure 3A-B and Figure S1, the phase sweep", "Figure 3A-B, S1",
-     "results/sweep_grid.csv + figures/data/fig2_effdim_pooled.csv",
-     "scripts/run_sweep.py; scripts/build_figure_data.py", "depth"),
-    ("Figure 3C-D, the synthetic decoupling grid", "Figure 3C-D",
-     "results/effdim_grid_t1.csv + figures/data/fig2_eta2.csv",
-     "scripts/run_decoupling.py (reconstruction; see REPRODUCING.md section 3)",
-     "grid"),
-    ("Figures 1 and 6", "Figures 1, 6",
-     "results/ (original-submission canon) + figures/data/",
-     "scripts/build_figure_data.py; scripts/run_simulator.py", "greedy"),
-    ("Table 1, the curated panel", "Table 1",
-     "revision/wp1-panel-reconciliation/final_panel.csv",
-     "revision/wp1-panel-reconciliation/final_panel.py", "greedy"),
-    ("Tables 2-4, estimator, model-class and search summaries", "Tables 2-4",
-     "revision/si-tables/TableS6, TableS12, TableS14",
-     "revision/scripts/build_si_tables.py", "greedy"),
+    ("3A-B and S1, sweep", "Figure 3A-B, S1", "results/sweep_grid.csv", "revision/wp5-confounds/task_d_fig3b_provenance.py", "depth"),
+    ("3C-D, archived grid", "Figure 3C-D", "figures/data/fig2_effdim_pooled.csv", "revision/scripts/check_archives.py", "grid"),
+    ("Study overview", "Figure 1", "revision/figure-data/fig4_population.csv", "revision/figures/fig1.R", "n/a"),
+    ("Carotene", "Figure 5B", "figures/data/betacarotene_oof.csv", "revision/figures/fig5.R", "greedy"),
+    ("Library and transformation", "Figure 5C", "figures/data/fig4_poelwijk_probe.csv", "revision/figures/fig5.R", "n/a"),
+    ("Simulator", "Figure 6A", "results/sim_Ncurve.csv", "scripts/run_simulator.py", "log"),
+    ("Selection", "Figure 6B", "revision/archive/selection_regime.csv", "revision/figures/fig6.R", "log"),
+    ("Sensitivity", "Figure 6C", "figures/data/fig5_enzyme_sens.csv", "revision/figures/fig6.R", "n/a"),
+    ("Curated scores", "Table 1", "revision/si-tables/TableS2_per_trajectory.csv", "revision/scripts/build_si_tables.py", "greedy"),
+    ("Correlation estimates", "Table 2", "revision/si-tables/TableS6_confound_ladder.csv", "revision/scripts/build_si_tables.py", "n/a"),
+    ("Source uncertainty", "Results and SI", "revision/wp5-confounds/source_bootstrap.csv", "revision/scripts/source_bootstrap.py", "n/a"),
+    ("Additional results", "Tables 3-4", "revision/si-tables/TableS12_search_sensitivity.csv + revision/si-tables/TableS14_model_class_comparison.csv", "revision/scripts/build_si_tables.py", "n/a"),
 ]
-
-SI_TABLE_SOURCES = {
-    1: "revision/wp6-tables/TableS1_proteingym.csv",
-    2: "revision/wp6-tables/TableS2_trajectories.csv",
-    3: "revision/wp3-second-estimator/bootstrap_ci_rf30.csv",
-    4: "revision/wp6-tables/curated_metadata.csv",
-    5: "revision/wp1-panel-reconciliation/final_panel.csv",
-    6: "revision/wp2-pilot-validation/pilot_summary.csv",
-    7: "revision/wp2-pilot-validation/pilot_summary.csv",
-    8: "revision/wp5-confounds/encoded_width.csv",
-    9: "revision/wp3-second-estimator/failure_modes_summary.csv",
-    10: "revision/wp3-second-estimator/per_landscape_estimators.csv",
-    11: "revision/wp3-second-estimator/per_landscape_estimators.csv",
-    12: "revision/wp4-search-sensitivity/taskA_r2_by_config.csv "
-        "+ taskA2_cost_prescreen.csv",
-    13: "revision/wp4-search-sensitivity/taskD_laws.csv",
-    14: "revision/wp4-search-sensitivity/taskB_per_landscape.csv",
-    15: "revision/wp4-search-sensitivity/taskD_heldout_predictions.csv",
-    16: "revision/wp5-confounds/taskC_headline_statistics_n78.csv",
-}
-
+import glob
+SI_TABLE_SOURCES = {i: os.path.relpath(glob.glob(os.path.join(HERE, "si-tables", "TableS%d_*.csv" % i))[0],REPO) for i in range(1,17)}
 
 def load_gate():
     """Import verify_revision.py and return its recorded checks."""
@@ -264,24 +228,20 @@ def main():
     with open(out, "w", newline="") as fh:
         w = csv.writer(fh)
         w.writerow(["kind", "claim_or_panel", "manuscript_location",
-                    "value_as_published", "artefact", "producing_script",
-                    "search_engine", "engine_description", "verified_by"])
+                    "target", "artefact", "producing_script",
+                    "search_engine", "engine_description", "verified_by", "computed_from_files", "tolerance", "status"])
         for claim, _got, expected, _tol, _st, artefact in gate:
             loc, eng, script = CLAIM_META[claim]
             w.writerow(["number", claim, loc, expected, artefact,
-                        script, eng, ENGINES[eng], "verify_revision.py"])
+                        script, eng, ENGINES[eng], "verify_revision.py", _got, _tol, _st])
         for panel, loc, artefact, script, eng in DISPLAY_ROWS:
             w.writerow(["panel", panel, loc, "(displayed, not a single value)",
                         artefact, script, eng, ENGINES[eng],
-                        "verify_revision.py (panel size and annotated values)"
-                        if "Figure" in loc else "build_si_tables.py"])
+                        "", "", "", "source link"])
         for n, src in sorted(SI_TABLE_SOURCES.items()):
             w.writerow(["si_table", "Table S%d" % n, "Supplementary Information",
-                        "(tabulated)",
-                        "revision/si-tables/TableS%d_*.csv" % n,
-                        "revision/scripts/build_si_tables.py <- %s" % src,
-                        "greedy", ENGINES["greedy"],
-                        "audit_si_numbers.py (34 checks)"])
+                        "tabulated", src, "revision/scripts/build_si_tables.py",
+                        "various", "see table", "", "", "", "source link"])
     n_rows = len(gate) + len(DISPLAY_ROWS) + len(SI_TABLE_SOURCES)
     print("wrote %s" % os.path.relpath(out, REPO))
     print("  %d numeric claims (every check in verify_revision.py)" % len(gate))

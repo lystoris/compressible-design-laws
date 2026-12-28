@@ -23,7 +23,7 @@ import urllib.request
 import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BASE = os.path.normpath(os.path.join(HERE, "..", "analysis-base"))
+BASE = os.path.normpath(os.path.join(HERE, "..", ".."))
 
 HEADERS = {"Accept": "application/vnd.citationstyles.csl+json",
            "User-Agent": "metadata-registry-script/1.0"}

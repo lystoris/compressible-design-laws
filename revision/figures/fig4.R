@@ -39,9 +39,9 @@ pa <- ggplot(pop, aes(eff_d, r2_law)) +
   scale_colour_manual(values = PAL_DOMAIN, name = "domain") +
   scale_size_continuous(range = c(0.6, 3.6), name = expression("nominal " * italic(d)),
                         trans = "log10", breaks = c(3, 10, 30, 120)) +
-  labs(x = "effective dimensionality (independent)",
+  labs(x = "effective dimensionality",
        y = expression("compressibility (" * italic(R)[det]^2 * ")"),
-       title = expression(bold("Effective ") * bolditalic(d) * bold(" predicts compressibility")),
+       title = expression(bold("Effective ") * bolditalic(d) * bold(" and equation accuracy")),
        tag = "a") +
   theme_pub() + theme(legend.position = "top", legend.box = "horizontal")
 
@@ -56,14 +56,14 @@ pb <- ggplot(pop, aes(nom_d, r2_law)) +
   geom_point(aes(colour = domain), size = 1.2, alpha = 0.6) +
   scale_x_log10() +
   scale_colour_manual(values = PAL_DOMAIN, guide = "none") +
-  labs(x = "nominal dimensionality (knob count)", y = expression(italic(R)[det]^2),
-       title = expression(bold("Nominal ") * bolditalic(d) * bold(" does not")), tag = "b") +
+  labs(x = "nominal dimensionality (variable count)", y = expression(italic(R)[det]^2),
+       title = expression(bold("Nominal ") * bolditalic(d) * bold(" and equation accuracy")), tag = "b") +
   theme_pub()
 
 part <- part %>% mutate(axis = factor(axis, levels = c("nominal d", "effective d")))
 pc <- ggplot(part, aes(rho, interaction(axis, stream), colour = axis)) +
   geom_vline(xintercept = 0, colour = "grey60", linewidth = 0.3) +
-  stat_summary(fun = mean, geom = "point", size = 2) +
+  stat_summary(fun = median, geom = "point", size = 2) +
   geom_point(alpha = 0.5, size = 1.1, position = position_nudge(y = 0.12)) +
   scale_colour_manual(values = c("effective d" = COL_EFF, "nominal d" = COL_NOM),
                       guide = "none") +
@@ -73,8 +73,7 @@ pc <- ggplot(part, aes(rho, interaction(axis, stream), colour = axis)) +
   }) +
   facet_grid(stream ~ ., scales = "free_y", space = "free_y", switch = "y") +
   labs(x = "partial Spearman \u03c1", y = NULL,
-       title = expression(bold("Effective ") * bolditalic(d) *
-                          bold(" beats nominal ") * bolditalic(d)), tag = "c") +
+       title = "Partial correlations", tag = "c") +
   theme_pub() +
   theme(strip.placement = "outside", strip.text.y.left = element_text(angle = 90))
 
@@ -92,7 +91,7 @@ pd <- ggplot(pseu, aes(rho, level)) +
   scale_size_continuous(range = c(1.3, 3.5), guide = "none") +
   scale_x_continuous(limits = c(-1.12, 0.15)) +
   labs(x = expression(rho * "(compress, effective " * italic(d) * ")"), y = NULL,
-       title = "Robust to pseudoreplication", tag = "d") +
+       title = "Assay and study groupings", tag = "d") +
   theme_pub()
 
 panels <- ((pa / pb) | (free(pc, side = "l") / pd)) + plot_layout(widths = c(1.2, 1))

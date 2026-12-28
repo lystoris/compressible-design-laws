@@ -7,7 +7,7 @@ Two checks per dataset:
   2. end-to-end: run_sr under the published config vs the r2_law recorded in
      WP-1's reconciled panel (which came from cdl.compressibility.run_anchor).
 
-Usage: PYTHONPATH=../analysis-base/src /usr/bin/python3 verify_engine.py
+Usage: PYTHONPATH=../../src /usr/bin/python3 verify_engine.py
 Seeds: trajectory t3 (seed 3) for subsampling; KFold random_state=0 (published).
 """
 from __future__ import annotations

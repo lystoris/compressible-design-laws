@@ -21,7 +21,7 @@ This script tests that:
       over 20 subsample seeds at each cap.
 
 Usage:
-  PYTHONPATH=../analysis-base/src:../analysis-base/scripts \
+  PYTHONPATH=../../src:../../scripts \
   /usr/bin/python3 run_gb1_subsample.py
 """
 from __future__ import annotations

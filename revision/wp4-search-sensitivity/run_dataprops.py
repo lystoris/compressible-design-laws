@@ -14,7 +14,7 @@ Per landscape:
     aggregation" would mean, versus the published r2 on unaggregated rows.
 
 Usage:
-  PYTHONPATH=../analysis-base/src:../analysis-base/scripts \
+  PYTHONPATH=../../src:../../scripts \
   /usr/bin/python3 run_dataprops.py --traj t3
 """
 from __future__ import annotations

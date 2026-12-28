@@ -24,7 +24,7 @@ import pandas as pd
 from scipy import stats
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, "..", "analysis-base", "src"))
+sys.path.insert(0, os.path.join(HERE, "..", "..", "src"))
 from cdl.stats import partial_spearman        # noqa: E402  (authors' definition, verbatim)
 
 TAB = os.path.join(HERE, "per_landscape_estimators.csv")

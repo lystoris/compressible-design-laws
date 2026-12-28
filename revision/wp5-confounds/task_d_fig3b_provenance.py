@@ -36,20 +36,7 @@ REPO = os.path.dirname(REVROOT)           # repository root
 PUBLISHED_SWEEP = os.path.join(REPO, "results", "sweep_grid.csv")
 OUT = _HERE
 
-# This script re-analyses the three pre-submission sweep runs (round-02 t1/t2/t3) to
-# establish the provenance of Figure 3B. Those raw run directories are working logs and
-# are NOT part of this deposit; its outputs (taskD_estimands_by_trajectory.csv and
-# taskD_fig3b_provenance.json) are, and are what the manuscript and the downstream
-# headline table read. To re-run it, point CDL_RESEARCH_LOOP at a copy of
-# research-loop/sr-compressible-design-laws/rounds/round-02/runs.
-RL = os.environ.get("CDL_RESEARCH_LOOP", "")
-if not RL or not os.path.isdir(RL):
-    raise SystemExit(
-        "task_d_fig3b_provenance.py needs the pre-submission round-02 run directories, "
-        "which are not part of this deposit. Set CDL_RESEARCH_LOOP to a copy of them, or "
-        "use the committed outputs in this directory."
-    )
-
+RL = os.path.join(REVROOT, "archive")
 N_PERM = 200_000      # 100x the published 3,000 -> resolution 5.0e-6
 N_BOOT = 10_000
 SEED_PERM = 1         # same seed the published run used
@@ -148,11 +135,11 @@ def main():
     # ---- 1. Which estimand does p = 3.3e-4 belong to? ----
     # Read the three round-02 trajectory grids and compute BOTH estimands on each.
     traj_files = [
-        ("t1", os.path.join(RL, "round-02-t1/work/results/sweep_cells.csv"),
+        ("t1", os.path.join(RL, "sweep_cells.csv"),
          "law_r2_Lstar", "lambda"),
-        ("t2", os.path.join(RL, "round-02-t2/work/results/sweep_results.csv"),
+        ("t2", os.path.join(RL, "sweep_results.csv"),
          "law_test_r2", "Lambda"),
-        ("t3", os.path.join(RL, "round-02-t3/work/results/sweep_grid.csv"),
+        ("t3", os.path.join(RL, "sweep_grid.csv"),
          "r2_law", "Lambda"),
     ]
     per_traj = []
@@ -189,7 +176,7 @@ def main():
     # What the published round-02 summary.json files actually recorded
     pub = {}
     for t in ["t1", "t2", "t3"]:
-        with open(os.path.join(RL, "round-02-%s/work/results/summary.json" % t)) as f:
+        with open(os.path.join(RL, "summary_%s.json" % t)) as f:
             s = json.load(f)
         pub[t] = {k: s[k] for k in ("rho", "ci_lower", "ci_upper", "p_value") if k in s}
         if "p_value_cell" in s:

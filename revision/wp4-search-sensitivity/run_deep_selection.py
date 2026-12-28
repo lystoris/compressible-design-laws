@@ -12,7 +12,7 @@ that every pair of cost-3 terms already fits), so it is run at L in {6, 10}.
 One shard per (landscape, budget); resumable.
 
 Usage:
-  PYTHONPATH=../analysis-base/src:../analysis-base/scripts \
+  PYTHONPATH=../../src:../../scripts \
   /usr/bin/python3 run_deep_selection.py --traj t3 --max-seconds 5400
 """
 from __future__ import annotations

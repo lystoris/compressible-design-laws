@@ -85,8 +85,8 @@ for cond in ["p50", "frac10", "p100", "p200"]:
         passes=J["minimum_pilot_rule"]["evaluation"][cond]["passes"],
     ))
 c = pd.DataFrame(rows)
-assert abs(c.loc[c.cond == "p100", "retro_matched"].item() - (-0.6501)) < 1e-3
-assert abs(c.loc[c.cond == "p200", "retro_matched"].item() - (-0.7279)) < 1e-3
+assert abs(c.loc[c.cond == "p100", "retro_matched"].item() - (-0.6665)) < 1e-3
+assert abs(c.loc[c.cond == "p200", "retro_matched"].item() - (-0.7376)) < 1e-3
 assert c.loc[c.cond == "p200", "n_land"].item() == 25
 out["fig7c_prospective.csv"] = c
 
@@ -95,7 +95,7 @@ t2 = pd.read_csv(SIT / "TableS2_per_trajectory.csv")
 assert len(t2) == 12, len(t2)
 sa = pd.concat([
     pd.DataFrame(dict(landscape=t2["Landscape ID"], legacy=t2["Legacy ID"],
-                      traj=f"t{i}", r2=t2[f"R2det_t{i}"], eff_d=t2[f"effd_t{i}"]))
+                      traj=f"t{i}", r2=t2[f"Compressibility, trajectory {i}"], eff_d=t2[f"Effective d, trajectory {i}"]))
     for i in (1, 2, 3)
 ], ignore_index=True)
 assert sa.r2.notna().all() and sa.eff_d.notna().all()

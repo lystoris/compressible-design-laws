@@ -16,7 +16,7 @@ encoded as a design matrix) and drop the ProteinGym copy, giving 13 + 66 = 79.
 Everything is computed BEFORE (n=82, as published) and AFTER (n=79) so the response
 letter can state exactly what moved.
 
-Reads (read-only):  ../analysis-base/results/{panel,proteingym}_t{1,2,3}.csv
+Reads (read-only):  ../../results/{panel,proteingym}_t{1,2,3}.csv
 Writes (this dir):  population_{before,after}_t{1,2,3}.csv, dedup_report.json,
                     dedup_report.md
 
@@ -34,7 +34,7 @@ import pandas as pd
 from scipy import stats
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BASE = os.path.normpath(os.path.join(HERE, "..", "analysis-base"))
+BASE = os.path.normpath(os.path.join(HERE, "..", ".."))
 RESULTS = os.path.join(BASE, "results")
 sys.path.insert(0, os.path.join(BASE, "src"))
 

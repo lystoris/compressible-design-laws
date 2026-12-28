@@ -27,7 +27,7 @@ import urllib.request
 import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BASE = os.path.normpath(os.path.join(HERE, "..", "analysis-base"))
+BASE = os.path.normpath(os.path.join(HERE, "..", ".."))
 FIELDS = "accession,id,protein_name,organism_name,organism_id,length"
 UA = {"User-Agent": "metadata-registry-script/1.0"}
 DEDUP_DROP = {"GFP_AEQVI_Sarkisyan_2016", "CAPSD_AAV2S_Sinai_2021", "SPG1_STRSG_Wu_2016"}

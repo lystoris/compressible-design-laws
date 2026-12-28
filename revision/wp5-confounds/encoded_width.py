@@ -15,7 +15,7 @@ This reproduces exactly the encoding steps of the two published drivers
 per-trajectory seeds (t1->1, t2->2, t3->3), but stops before any model fit,
 so it is cheap.
 
-Run (from analysis-base):
+Run (from the repository root):
   PYTHONPATH=src /usr/bin/python3 <this file>
 """
 from __future__ import annotations

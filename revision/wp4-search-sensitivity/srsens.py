@@ -28,7 +28,7 @@ from scipy import stats
 from sklearn.model_selection import KFold
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BASE = os.path.join(os.path.dirname(HERE), "analysis-base")
+BASE = os.path.join(os.path.dirname(HERE), "..")
 sys.path.insert(0, os.path.join(BASE, "src"))
 sys.path.insert(0, os.path.join(BASE, "scripts"))
 

@@ -22,7 +22,7 @@ Outputs
   fig2_oof_predictions.csv          held-out predictions for the anchors
 
 Usage:
-  PYTHONPATH=../analysis-base/src:../analysis-base/scripts \
+  PYTHONPATH=../../src:../../scripts \
   /usr/bin/python3 run_fig2.py
 Seed: trajectory t3 (subsample seed 3); KFold(5, shuffle=True, random_state=0).
 """

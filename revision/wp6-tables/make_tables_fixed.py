@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""WP-6 replacement for analysis-base/tables/make_tables.py.
+"""WP-6 replacement for tables/make_tables.py.
 
 The original is READ-ONLY and is left untouched; this is the corrected copy. It emits
 Table 1, Table S1 and Table S2 for the de-duplicated n=79 panel.
@@ -35,7 +35,7 @@ D-7  De-duplication.  Three ProteinGym assays duplicated curated rows; the panel
      not 82, and Table S1 has 66 rows, not 69.
 
 Reads  landscape_registry.csv  (built by build_registry.py, which reads results/ -- NO
-       number in this script is hardcoded) and analysis-base/results/*.csv for Table S2.
+       number in this script is hardcoded) and results/*.csv for Table S2.
 Writes Table1_panel.csv/.md, TableS1_proteingym.csv/.md, TableS2_trajectories.csv,
        all into wp6-tables/.
 
@@ -51,7 +51,7 @@ import numpy as np
 import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BASE = os.path.normpath(os.path.join(HERE, "..", "analysis-base"))
+BASE = os.path.normpath(os.path.join(HERE, "..", ".."))
 RESULTS = os.path.join(BASE, "results")
 TRAJ = ["t1", "t2", "t3"]
 REG = os.path.join(HERE, "landscape_registry.csv")

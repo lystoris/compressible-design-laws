@@ -12,7 +12,7 @@ Families
                       structure and weak marginal structure, which is the regime where a
                       greedy impurity-based estimator is expected to fail.
 
-The published builder (analysis-base/scripts/build_calibration_data.py) seeded each cell
+The published builder (scripts/build_calibration_data.py) seeded each cell
 with Python's built-in hash((family, d_eff, rep)), which is salted per process by
 PYTHONHASHSEED: the committed figures/data/figS_calibration.csv is therefore NOT
 bit-reproducible. This script replaces that with an explicit integer seed tuple; the

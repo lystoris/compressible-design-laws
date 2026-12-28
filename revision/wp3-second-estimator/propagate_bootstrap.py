@@ -31,7 +31,7 @@ audited = set(pan.id)
 assert len(pan) == 78, len(pan)
 missing = audited - set(ci.id)
 assert not missing, "no bootstrap interval for: %s" % sorted(missing)
-raw = raw[raw.id.isin(audited)]
+raw = raw[raw.id.isin(audited) & (raw.b >= 0)]
 draws = {k: g.eff_d.values for k, g in raw.groupby("id")}
 assert set(draws) == audited, "draw set != audited panel"
 ids = pan.id.tolist()

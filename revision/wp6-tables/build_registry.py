@@ -4,12 +4,12 @@
 One row per landscape in the de-duplicated n=79 panel (13 curated + 66 ProteinGym).
 
 Reads (never writes) :
-  analysis-base/data/cleaned/manifest.csv            curated provenance as recorded by the authors
-  analysis-base/data/cleaned/<id>.csv                curated design->phenotype tables
-  analysis-base/data/proteingym/proteingym_ref.csv   ProteinGym reference metadata
-  analysis-base/data/proteingym/DMS_ProteinGym_substitutions/<DMS_id>.csv
-  analysis-base/results/panel_t{1,2,3}.csv           curated results, three trajectories
-  analysis-base/results/proteingym_t{1,2,3}.csv      ProteinGym results, three trajectories
+  data/cleaned/manifest.csv            curated provenance as recorded by the authors
+  data/cleaned/<id>.csv                curated design->phenotype tables
+  data/proteingym/proteingym_ref.csv   ProteinGym reference metadata
+  data/proteingym/DMS_ProteinGym_substitutions/<DMS_id>.csv
+  results/panel_t{1,2,3}.csv           curated results, three trajectories
+  results/proteingym_t{1,2,3}.csv      ProteinGym results, three trajectories
   wp6-tables/curated_metadata.csv                    WP-6 verified curated metadata overlay
   wp6-tables/uniprot_resolved.json                   WP-6 UniProt accession cache (see fetch_uniprot.py)
   wp6-tables/doi_verification.csv                    WP-6 DOI resolution log (see verify_dois.py)
@@ -20,7 +20,7 @@ Writes (only into wp6-tables/):
 NOTHING is hardcoded from the submitted tables: every numeric value is read from results/.
 
 Run:  /usr/bin/python3 build_registry.py
-      (from inside wp6-tables/; PYTHONPATH=../analysis-base/src needed only for --with-encoded-cols)
+      (from inside wp6-tables/; PYTHONPATH=../../src needed only for --with-encoded-cols)
 """
 from __future__ import annotations
 
@@ -35,7 +35,7 @@ import numpy as np
 import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BASE = os.path.normpath(os.path.join(HERE, "..", "analysis-base"))
+BASE = os.path.normpath(os.path.join(HERE, "..", ".."))
 CLEANED = os.path.join(BASE, "data", "cleaned")
 PGDIR = os.path.join(BASE, "data", "proteingym")
 PGASSAY = os.path.join(PGDIR, "DMS_ProteinGym_substitutions")

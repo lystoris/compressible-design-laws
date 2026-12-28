@@ -12,7 +12,7 @@ Reads shards/taskA_<traj>_*.json, writes
 Effective and nominal dimensionality and the black-box ceiling are the WP-1
 values (they do not depend on the symbolic search).
 
-Usage: PYTHONPATH=../analysis-base/src /usr/bin/python3 analyze_grid.py --traj t3
+Usage: PYTHONPATH=../../src /usr/bin/python3 analyze_grid.py --traj t3
 """
 from __future__ import annotations
 import argparse
