@@ -70,7 +70,7 @@ paper is checkable in pure Python.
 | `revision/scripts/build_si_tables.py` | seconds |
 | `run_panel.py --traj tN` (curated datasets) | 1–2 min per trajectory |
 | `run_proteingym.py --traj tN` (DMS assays) | 20–40 min per trajectory, unloaded |
-| `revision/wp2-pilot-validation/pilot_validation.py` | hours — 2,060 independent searches |
+| `revision/wp2-pilot-validation/pilot_validation.py` | 4.4 h measured (15,883.5 s) — 2,060 independent searches; see `stats.json` `_meta` |
 
 ## 2. Two panels, two gates — *Referee 3, comment 2*
 
