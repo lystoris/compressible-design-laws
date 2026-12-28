@@ -1,189 +1,214 @@
 #!/usr/bin/env python3
-"""verify.py — headline-number reproduction gate.
-
-Runs a checklist of the paper's headline claims against the reproduced canon in
-`results/` (and, for the stats-validation decoupling check, the committed audited
-golden `tests/fixtures/golden/effdim_grid_t1.csv`). Prints a PASS/FAIL table and
-exits non-zero if any check fails.
-
-Note: `verify.py` reads the committed canonical `results/`, so `make verify` on its own
-validates the frozen canon. It becomes an end-to-end reproduction check only after
-`make reproduce` regenerates `results/` from source (and the slow golden tests in tests/
-are where the engines are actually re-run and compared to the audited outputs).
-
-Targets reflect what
-this code release ACTUALLY reproduces, not the paper's original plan placeholders.
-Notably:
-  - R-3: the reconstructed R5 decoupling grid's eta2_deff (0.647) is checked via a
-    dominance test (eta2_deff >> eta2_dnom), not against the paper's 0.73 headline
-    eta2 — only the confound-controlled partial correlation (-0.843, matching the
-    paper's -0.84) is checked as an exact target for the reconstruction. The
-    stats-validation check (against the committed audited golden t1 grid) DOES
-    check eta2_deff against 0.748, since that is real audited data, not a
-    reconstruction.
-  - R-4: Fig6B selection payoff is checked as a pooled-median dominance claim
-    (law > black box for N>=100), since the exact per-cell seeds behind the
-    original round-07 run are lost.
-
-Run: /usr/bin/python3 verify.py
+"""Compare selected revised results with targets from the analysis.
+This check uses stored values. It does not read manuscript text or rerun searches.
 """
 from __future__ import annotations
 
+import json
 import os
 import sys
 
+import numpy as np
 import pandas as pd
-from scipy import stats as scipy_stats
+
 # run from a bare checkout, with no install step
-import sys as _sys, pathlib as _pathlib
-_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parent / "src"))
-
-
-from cdl.stats import eta2, partial_spearman
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "src"))
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+REV = os.path.join(HERE, "analysis")
 RESULTS = os.path.join(HERE, "results")
-GOLDEN = os.path.join(HERE, "tests", "fixtures", "golden")
+FIGD = os.path.join(REV, "figure-data")
 
-ROWS = []  # (name, got, expected_str, tol_str, passed)
-
-
-def check(name, got, expected, tol):
-    """Numeric check: PASS if |got - expected| <= tol."""
-    passed = abs(got - expected) <= tol
-    ROWS.append((name, f"{got:.4f}", f"{expected:.4f}", f"{tol:.4f}", passed))
-    return passed
+# (claim, got, expected, tol, status, source artefact). analysis/build_claim_map.py
+# reads these, so the claim-to-artefact map cannot drift from the gate.
+rows: list[tuple[str, str, str, str, str, str]] = []
 
 
-def check_bool(name, got_value, condition_str, passed):
-    """Boolean/condition check: PASS if `passed` is True. `got_value` is shown as-is."""
-    ROWS.append((name, str(got_value), condition_str, "-", passed))
-    return passed
+def check(claim, got, expected, tol=None, source=""):
+    """Record one check. tol=None means an exact/string comparison."""
+    if tol is None:
+        ok = str(got) == str(expected)
+        g, e = str(got), str(expected)
+    else:
+        ok = abs(float(got) - float(expected)) <= tol
+        g, e = "%.4f" % float(got), "%.4f" % float(expected)
+    rows.append((claim, g, e, "-" if tol is None else "%.4g" % tol,
+                 "PASS" if ok else "FAIL", source))
+    return ok
 
 
-def main():
-    all_pass = True
-
-    # --- R1/R3 sweep falloff (results/sweep_grid.csv) ---
-    sweep = pd.read_csv(os.path.join(RESULTS, "sweep_grid.csv"))
-    med_by_d = sweep.groupby("d")["r2_law"].median()
-    for d, expected, tol in [(3, 0.977, 0.05), (9, 0.749, 0.05),
-                              (20, 0.436, 0.05), (67, 0.045, 0.05)]:
-        got = float(med_by_d.loc[d])
-        all_pass &= check(f"sweep median r2_law @ d={d}", got, expected, tol)
-
-    rho_sel, _ = scipy_stats.spearmanr(sweep["r2_law"], 1 - sweep["law_top1_regret"])
-    all_pass &= check("sweep selection: spearman(r2_law, 1-law_top1_regret)",
-                       float(rho_sel), 0.704, 0.08)
-
-    # --- R3 curated partials (results/summary_t3.json) ---
-    with open(os.path.join(RESULTS, "summary_t3.json")) as f:
-        import json
-        summary_t3 = json.load(f)
-    all_pass &= check("curated partial_effd (summary_t3)",
-                       summary_t3["partial_effd"], -0.705, 0.08)
-    all_pass &= check("curated partial_nomd (summary_t3)",
-                       summary_t3["partial_nomd"], 0.601, 0.10)
-
-    # --- R3 ProteinGym partials (results/proteingym_summary_t3.json) ---
-    with open(os.path.join(RESULTS, "proteingym_summary_t3.json")) as f:
-        pg_summary_t3 = json.load(f)
-    all_pass &= check("proteingym partial_effd (proteingym_summary_t3)",
-                       pg_summary_t3["partial_effd"], -0.80, 0.05)
-    all_pass &= check("proteingym partial_nomd (proteingym_summary_t3)",
-                       pg_summary_t3["partial_nomd"], 0.30, 0.08)
-
-    # --- R2 decoupling: stats-validation against the committed audited golden ---
-    golden_effdim = pd.read_csv(os.path.join(GOLDEN, "effdim_grid_t1.csv"))
-    eta2_deff_g, partial_deff_g = [], []
-    for _, sub in golden_effdim.groupby("family"):
-        eta2_deff_g.append(eta2(sub.r2_law, sub.d_eff))
-        partial_deff_g.append(partial_spearman(sub.r2_law, sub.d_eff, sub.d_nom))
-    eta2_deff_g = sum(eta2_deff_g) / len(eta2_deff_g)
-    partial_deff_g = sum(partial_deff_g) / len(partial_deff_g)
-    all_pass &= check("[stats-validation] golden eta2_deff (per-family-avg)",
-                       eta2_deff_g, 0.748, 0.02)
-    all_pass &= check("[stats-validation] golden partial_deff (per-family-avg)",
-                       partial_deff_g, -0.837, 0.03)
-
-    # --- R2 decoupling: reconstruction against results/effdim_grid_t1.csv ---
-    recon_effdim = pd.read_csv(os.path.join(RESULTS, "effdim_grid_t1.csv"))
-    eta2_deff_r, eta2_dnom_r, partial_deff_r = [], [], []
-    for _, sub in recon_effdim.groupby("family"):
-        eta2_deff_r.append(eta2(sub.r2_law, sub.d_eff))
-        eta2_dnom_r.append(eta2(sub.r2_law, sub.d_nom))
-        partial_deff_r.append(partial_spearman(sub.r2_law, sub.d_eff, sub.d_nom))
-    eta2_deff_r = sum(eta2_deff_r) / len(eta2_deff_r)
-    eta2_dnom_r = sum(eta2_dnom_r) / len(eta2_dnom_r)
-    partial_deff_r = sum(partial_deff_r) / len(partial_deff_r)
-    all_pass &= check("[reconstruction] partial_deff (effdim_grid_t1, per-family-avg)",
-                       partial_deff_r, -0.843, 0.06)
-    dominance = eta2_deff_r > 50 * eta2_dnom_r
-    all_pass &= check_bool(
-        "[reconstruction] dominance eta2_deff > 50*eta2_dnom",
-        f"eta2_deff={eta2_deff_r:.4f}, eta2_dnom={eta2_dnom_r:.4f}",
-        "eta2_deff > 50*eta2_dnom",
-        dominance,
-    )
-
-    # --- R4 panel headline (results/panel_t3.csv) ---
-    panel = pd.read_csv(os.path.join(RESULTS, "panel_t3.csv"))
-    bc_r2 = float(panel.loc[panel["id"] == "beta-carotene", "r2_law"].iloc[0])
-    all_pass &= check("beta-carotene r2_law (panel_t3)", bc_r2, 0.92, 0.04)
-
-    proteingym = pd.read_csv(os.path.join(RESULTS, "proteingym_t3.csv"))
-    full_compressors = pd.concat([
-        panel.loc[panel["r2_law"] >= 0.7, ["id"]],
-        proteingym.loc[proteingym["r2_law"] >= 0.7, ["id"]],
-    ])
-    n_full = len(full_compressors)
-    is_only_bc = n_full == 1 and full_compressors["id"].tolist() == ["beta-carotene"]
-    all_pass &= check_bool(
-        "full-compressor count (r2_law>=0.7 across 82 landscapes)",
-        f"n={n_full}, ids={full_compressors['id'].tolist()}",
-        "n==1 and id==beta-carotene",
-        is_only_bc,
-    )
-
-    # --- R5 simulator (results/panel_t3.csv) ---
-    vl_r2 = float(panel.loc[panel["id"] == "vanlent-simulator", "r2_law"].iloc[0])
-    all_pass &= check("vanlent-simulator r2_law (panel_t3)", vl_r2, 0.667, 0.03)
-
-    # --- Selection payoff (results/selection_regime.csv) ---
-    sel = pd.read_csv(os.path.join(RESULTS, "selection_regime.csv"))
-    sel_ge100 = sel[sel["N"] >= 100]
-    law_med = float(sel_ge100["law_ov"].median())
-    bb_med = float(sel_ge100["bb_ov"].median())
-    payoff = law_med > bb_med
-    all_pass &= check_bool(
-        "selection payoff: pooled median law_ov > bb_ov (N>=100)",
-        f"law_ov={law_med:.1f}, bb_ov={bb_med:.1f}",
-        "law_ov > bb_ov",
-        payoff,
-    )
-
-    # --- Print table ---
-    headers = ("claim", "got", "expected", "tol", "status")
-    widths = [max(len(str(r[i])) for r in ([headers] + ROWS)) for i in range(5)]
-
-    def fmt_row(r):
-        status = "PASS" if r[4] is True or r[4] == "PASS" else ("FAIL" if r[4] in (False, "FAIL") else r[4])
-        cells = [str(r[0]), str(r[1]), str(r[2]), str(r[3]), status]
-        return " | ".join(c.ljust(w) for c, w in zip(cells, widths))
-
-    print(fmt_row(headers))
-    print("-+-".join("-" * w for w in widths))
-    n_pass = 0
-    for r in ROWS:
-        status = "PASS" if r[4] else "FAIL"
-        n_pass += 1 if r[4] else 0
-        print(fmt_row((r[0], r[1], r[2], r[3], status)))
-
-    print()
-    print(f"{n_pass}/{len(ROWS)} checks passed")
-
-    return 0 if all_pass else 1
+def rd(*parts):
+    return pd.read_csv(os.path.join(*parts))
 
 
+# --------------------------------------------------------------------------
+# The audited 78-landscape panel.
+# Defined by the estimator file minus smanski-nif. Selecting the panel any other
+# way (for instance by the bootstrap file's own row set) silently analyses a
+# different 78 landscapes.
+# --------------------------------------------------------------------------
+EST_ALL = rd(REV, "wp3-second-estimator", "per_landscape_estimators.csv")
+AUDITED = set(EST_ALL.loc[EST_ALL.id != "smanski-nif", "id"])
+check("audited panel size", len(AUDITED), 78, source="analysis/wp3-second-estimator/per_landscape_estimators.csv")
+EST = EST_ALL[EST_ALL.id.isin(AUDITED)].reset_index(drop=True)
+
+A78 = rd(REV, "wp5-confounds", "taskA_partial_correlations_n78.csv")
+BOOT_ALL = rd(REV, "wp3-second-estimator", "bootstrap_ci_rf30.csv")
+BOOT = BOOT_ALL[BOOT_ALL.id.isin(AUDITED)].reset_index(drop=True)
+REG = rd(REV, "wp5-confounds", "taskC_headline_statistics_n78.csv")
+
+
+def ladder(panel, label, field="rho", how="median"):
+    g = A78[(A78.panel == panel) & (A78.label == label)]
+    assert len(g) == 3, (panel, label, len(g))
+    return {"median": np.median, "min": np.min, "max": np.max}[how](g[field].values)
+
+
+# --- 1. The population relationship (Results, "The relationship holds...") --
+S = "analysis/wp5-confounds/taskA_partial_correlations_n78.csv"
+check("pooled raw rho(compressibility, effective d)",
+      ladder("pooled_n78", "A0_raw_effd"), -0.736, 0.0015, S)
+check("pooled raw rho, trajectory minimum",
+      ladder("pooled_n78", "A0_raw_effd", how="min"), -0.763, 0.0015, S)
+check("pooled raw rho, widest CI lower bound",
+      ladder("pooled_n78", "A0_raw_effd", "ci_lo", "min"), -0.890, 0.006, S)
+check("pooled rho(compressibility, nominal d), raw",
+      ladder("pooled_n78", "A6_raw_nomd"), -0.159, 0.0015, S)
+check("nominal d partial on effective d (suppression)",
+      ladder("pooled_n78", "A7_nomd_given_effd"), 0.363, 0.0015, S)
+check("suppression partial, widest CI lower bound",
+      ladder("pooled_n78", "A7_nomd_given_effd", "ci_lo", "min"), 0.180, 0.012, S)
+check("curated panel rho, raw", ladder("curated", "A0_raw_effd"), -0.441, 0.0015, S)
+check("curated panel partial rho | nominal d",
+      ladder("curated", "A0b_effd_given_nomd"), -0.670, 0.0015, S)
+check("curated panel partial rho | black-box ceiling",
+      ladder("curated", "A3_effd_given_r2bb"), -0.158, 0.0015, S)
+
+# --- 2. Uncertainty: the design-resampling bootstrap ----------------------
+S = "analysis/wp3-second-estimator/bootstrap_ci_rf30.csv"
+check("bootstrap median relative CI width (%)",
+      100 * BOOT.ci_width_rel.median(), 24.4, 0.06, S)
+iu = np.triu_indices(len(BOOT), 1)
+lo, hi = BOOT.ci_lo.values, BOOT.ci_hi.values
+disjoint = int(((hi[iu[0]] < lo[iu[1]]) | (hi[iu[1]] < lo[iu[0]])).sum())
+check("landscape pairs with non-overlapping CIs", disjoint, 2435, 0.5, S)
+check("non-overlapping pairs (%)", 100 * disjoint / len(iu[0]), 81.1, 0.06, S)
+check("landscapes where design resampling dominates trajectory spread",
+      int((BOOT.ci_over_traj_range > 1).sum()), 73, 0.5, S)
+
+# --- 3. Change of estimator ----------------------------------------------
+check("Sobol surrogate median held-out R2det",
+      EST.sobol_surrogate_r2_holdout.median(), 0.375, 0.0015,
+      "analysis/wp3-second-estimator/per_landscape_estimators.csv")
+
+# --- 4. The confirmatory register (Holm-Bonferroni across nine estimands) --
+S = "analysis/wp5-confounds/taskC_headline_statistics_n78.csv"
+check("registered estimands", len(REG), 9, source=S)
+check("estimands surviving Holm-Bonferroni", int(REG.survives_holm.sum()), 7,
+      source=S)
+check("largest uncorrected p among survivors",
+      REG[REG.survives_holm].p_permutation_worst.max(), 0.014, 0.0006, S)
+
+# --- 5. The prospective pilot (WP-2) --------------------------------------
+S = "analysis/wp2-pilot-validation/stats.json"
+with open(os.path.join(REV, "wp2-pilot-validation", "stats.json")) as f:
+    PJ = json.load(f)
+check("pilot replicates used", PJ["_meta"]["n_replicates_used"], 20, source=S)
+check("pilot at 100 designs: single-pilot partial rho",
+      PJ["prospective"]["p100"]["partial_replicatewise_median"], -0.546, 0.0015, S)
+check("pilot at 200 designs: single-pilot partial rho",
+      PJ["prospective"]["p200"]["partial_replicatewise_median"], -0.663, 0.0015, S)
+check("pilot at 200 designs: replicate-averaged partial rho",
+      PJ["prospective"]["p200"]["partial_pooled"], -0.704, 0.0015, S)
+
+# The two pilot conditions run on different landscape sets -- 26 at 100 designs,
+# 25 at 200 -- so each has its own matched retrospective baseline. Comparing the
+# 200-design value against the 26-landscape baseline is the error this locks out.
+from scipy import stats as _st  # noqa: E402
+
+PS = rd(REV, "wp2-pilot-validation", "pilot_summary.csv")
+
+
+def partial_spearman3(a, b, c):
+    """Spearman partial correlation of a and b given c."""
+    ra, rb, rc = (_st.rankdata(v) for v in (a, b, c))
+    Z = np.column_stack([np.ones_like(rc), rc])
+    res = lambda u: u - Z @ np.linalg.lstsq(Z, u, rcond=None)[0]  # noqa: E731
+    return float(np.corrcoef(res(ra), res(rb))[0, 1])
+
+
+S = "analysis/wp2-pilot-validation/pilot_summary.csv"
+s26 = PS[PS.cond == "p100"].drop_duplicates("landscape")
+s25 = PS[PS.cond == "p200"].drop_duplicates("landscape")
+check("pilot landscapes at 100 designs", len(s26), 26, source=S)
+check("pilot landscapes at 200 designs", len(s25), 25, source=S)
+r26 = partial_spearman3(s26.r2_law_full.values, s26.eff_d_full.values,
+                        s26.nom_d_full.values)
+r25 = partial_spearman3(s25.r2_law_full.values, s25.eff_d_full.values,
+                        s25.nom_d_full.values)
+check("matched retrospective baseline, the 26", r26, -0.667, 0.0015, S)
+check("matched retrospective baseline, the 25", r25, -0.738, 0.0015, S)
+# The pilot summary gives the recovery as a percentage of each matched baseline.
+check("recovery at 100 designs (%)",
+      100 * PJ["prospective"]["p100"]["partial_replicatewise_median"] / r26,
+      81.9, 0.1, S)
+check("recovery at 200 designs (%)",
+      100 * PJ["prospective"]["p200"]["partial_replicatewise_median"] / r25,
+      89.8, 0.1, S)
+check("prospective searches run", len(rd(REV, "wp2-pilot-validation",
+                                         "pilot_raw.csv")), 2060,
+      source="analysis/wp2-pilot-validation/pilot_raw.csv")
+
+# --- 6. Figures: every annotated value traces to its figure-data file ------
+F2A = rd(FIGD, "fig2a_anchors.csv").set_index("id")
+check("Fig 2A beta-carotene R2det", F2A.loc["beta-carotene", "r2_law"], 0.92, 0.0015,
+      "analysis/figure-data/fig2a_anchors.csv")
+check("Fig 2A limonene R2det", F2A.loc["limonene", "r2_law"], 0.39, 0.0015,
+      "analysis/figure-data/fig2a_anchors.csv")
+check("Fig 2A isoprenol R2det", F2A.loc["isoprenol", "r2_law"], 0.43, 0.0025,
+      "analysis/figure-data/fig2a_anchors.csv")
+F2B = rd(FIGD, "fig2b_population.csv")
+check("Fig 2B plots the audited panel", len(F2B), 78,
+      source="analysis/figure-data/fig2b_population.csv")
+F4P = rd(FIGD, "fig4_population.csv")
+check("Fig 4 plots the audited panel", len(F4P), 78,
+      source="analysis/figure-data/fig4_population.csv")
+F5A = rd(FIGD, "fig5a_loweffd.csv")
+check("Fig 5A low-effective-d landscapes plotted", len(F5A), 18,
+      source="analysis/figure-data/fig5a_loweffd.csv")
+check("Fig 5A landscapes reaching R2det >= 0.7", int((F5A.r2_law >= 0.7).sum()), 1,
+      source="analysis/figure-data/fig5a_loweffd.csv")
+
+# --- 7. Search sensitivity: the 31-configuration grid ---------------------
+G = rd(REV, "wp4-search-sensitivity", "taskA_r2_by_config.csv")
+C = rd(REV, "wp4-search-sensitivity", "taskA2_cost_prescreen.csv")
+# The published settings appear in both files, so the alternatives number one
+# fewer than the two files' configurations added together.
+check("alternative search configurations",
+      G.config.nunique() + C.config.nunique() - 1, 30,
+      source="analysis/wp4-search-sensitivity/taskA*.csv")
+S12 = rd(REV, "si-tables", "TableS12_search_sensitivity.csv")
+check("search configurations reported in Table S12",
+      S12["Configuration"].nunique(), 31,
+      source="analysis/si-tables/TableS12_search_sensitivity.csv")
+
+# --- 8. Panel composition --------------------------------------------------
+FP = rd(REV, "wp1-panel-reconciliation", "final_panel.csv")
+PG = rd(RESULTS, "proteingym_t3.csv")
+n_pg = len(AUDITED & set(PG.id))
+check("ProteinGym assays in the audited panel", n_pg, 66,
+      source="results/proteingym_t3.csv")
+check("curated landscapes in the audited panel", len(AUDITED) - n_pg, 12,
+      source="analysis/wp1-panel-reconciliation/final_panel.csv")
+
+# --------------------------------------------------------------------------
 if __name__ == "__main__":
-    sys.exit(main())
+    hdr = ("claim", "got", "expected", "tol", "status")
+    w = [max([len(hdr[i])] + [len(str(r[i])) for r in rows]) for i in range(5)]
+    print(" | ".join(h.ljust(w[i]) for i, h in enumerate(hdr)))
+    print("-+-".join("-" * w[i] for i in range(5)))
+    for r in rows:
+        print(" | ".join(str(r[i]).ljust(w[i]) for i in range(5)))
+    n_pass = sum(1 for r in rows if r[4] == "PASS")
+    print("\n%d/%d checks passed" % (n_pass, len(rows)))
+    sys.exit(0 if n_pass == len(rows) else 1)

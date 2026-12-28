@@ -1,41 +1,63 @@
-# Reproducing the revision
+# Reproducing the analysis
 
-Use a fresh extraction of the review snapshot. Keep the archived results intact in a separate copy when rerunning searches. All paths below start at the repository root.
+Use the repository root as the working directory. The default build uses the stored fits. Run new model fits in a separate checkout to keep those inputs intact.
 
 ## Environment
 
-The reference environment uses CPython 3.9.6 and R 4.2.2 on macOS. Python analysis versions and R package versions are in requirements-lock.txt. The optional editable install is unnecessary for the commands below.
+The reference environment used CPython 3.9.6 and R 4.2.2 on macOS. [requirements-lock.txt](requirements-lock.txt) lists the Python and R package versions.
 
-```sh
+~~~sh
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements-lock.txt
-Rscript -e 'install.packages(c("ggplot2","patchwork","scales","dplyr","readr","ggrepel","jsonlite","tidyr"),repos="https://cloud.r-project.org")'
-make revised PYTHON=python
-```
+make verify PYTHON=python
+~~~
 
-The R installation command requests current packages. For the recorded environment use the listed versions. On a machine with packages installed, skip installation. No data download is needed to regenerate summaries.
+Python alone is sufficient to check the stored results. For plotting, install the following R packages. This command requests current versions. Use the versions recorded in the lock file to match the reference environment.
 
-## What is regenerated
+~~~r
+install.packages(c("ggplot2", "patchwork", "scales", "dplyr", "readr", "ggrepel", "jsonlite", "tidyr"), repos="https://cloud.r-project.org")
+~~~
 
-- `make revised` checks the original synthetic and simulator rows, repeats the Figure 3B resampling, recalculates pilot summaries from 2,060 split results, repeats uncertainty propagation, builds 16 supplementary CSVs, reruns the 25-source bootstrap, prepares plotting data, updates the claim map, draws Figures 1–7, S2–S4 and the TOC graphic and then runs both verification scripts. Outputs are in revision/si-tables, revision/figure-data and revision/figures/out. S1 is the original figures/FigS1_sweep_phase.png. Word and Excel composition are separate editorial steps.
-- `make verify` alone checks 40 revised and 17 historical targets against stored results, with tolerances where indicated. See revision/claim-artefact-map.csv for values, status and input paths. Display and table entries are source links. Neither command refits the original 78-landscape panel.
-- `make reproduce` runs the legacy drivers and figure scripts on the earlier panel. It overwrites some reference files. Use an independent copy for this target. The 82 historical entries include three duplicate ProteinGym assays and one excluded curated dataset.
+## Rebuild the results
 
-## Refitting with data
+~~~sh
+make reproduce PYTHON=python
+~~~
 
-Run `make data` or unpack the archived cleaned data into data/ as described in data/README.md. From the repository root run these commands with the environment activated.
+The build repeats the Figure 3B resampling, summarises 2,060 pilot splits, propagates estimator uncertainty and bootstraps 25 sources. It writes [16 supplementary tables](analysis/si-tables), [plotting data](analysis/figure-data) and the [results map](analysis/claim-artefact-map.csv). It renders Figures 1–7, S2–S4 and the graphical abstract in `analysis/figures/out/` and copies the archived Figure S1 there. It finishes by checking the results.
 
-```sh
-python revision/wp2-pilot-validation/audit.py
+| Command | Purpose |
+| --- | --- |
+| `make verify` | Check 40 study values, the archived Figure 3D and 6B calculations and 17 regression tests on upstream fits. |
+| `make figures` | Render figures from existing inputs. |
+| `make test` | Run the fast Python tests. |
+| `make test-all` | Include slower tests that rerun analyses. Download the data first. |
+
+To choose a Python interpreter, append `PYTHON=python` to any command above. The tabular outputs are CSV files. Document and workbook formatting are separate editorial steps.
+
+## Check or refit the pilots
+
+[Download the inputs](data/README.md) and check the assignments before refitting.
+
+~~~sh
+make data PYTHON=python
+python analysis/wp2-pilot-validation/audit.py
+~~~
+
+The audit checks that a given design never appears in both the pilot and its evaluation set. The pilot analysis averages repeat measurements before splitting. Each pilot and its matched reference use the same sample of up to 800 distinct designs.
+
+To fit the pilots again, start without checkpoints. A complete refit can take hours.
+
+~~~sh
 make pilot PYTHON=python
-make revised PYTHON=python
-```
+make reproduce PYTHON=python
+~~~
 
-The audit checks design separation and repeats the exclusion analysis. A full pilot refit can take hours. Use a fresh checkout without previous checkpoints. The revised pilot averages duplicate phenotypes before partitioning and rejects repeated encoded designs. Earlier row splits should never be used as checkpoints. The supplied results incorporate new fits for all 140 affected splits. The remaining 1,920 were retained. Main-panel row sensitivity is in revision/wp4-search-sensitivity/taskC_data_handling.csv.
+## Scope of reproduction
 
-## Provenance
+The full panel retains replicate rows. [The sensitivity analysis](analysis/wp4-search-sensitivity/taskC_data_handling.csv) compares those fits with fits that average repeated measurements. The [input guide](data/README.md) explains the exclusions.
 
-Figure 3B uses unfloored test scores for inference. The archive contains the three sweep outputs and selected fields from each original run summary. Figure 3D's nine pairs of effects can be recomputed from all 1,620 rows in figures/data/fig2_effdim_pooled.csv. The exact historical generator was unavailable. The independent t1 reconstruction in results/effdim_grid_t1.csv gives a median effective-count effect of 0.647, compared with 0.730 across the original cells grouped by trajectory and family. Figure 6A uses a separate log-flux fit. Figure 6B uses archived selection counts for 20 seeds at each size. The original selection driver is unavailable. The records permit exact recomputation of the means. Figure 6C uses archived enzyme sensitivities.
+Figure 3D uses [1,620 archived rows](results/plot-inputs/fig2_effdim_pooled.csv). Figure 6B uses [100 simulator results](analysis/archive/selection_regime.csv). The individual records reproduce all nine pairs of effect sizes and all five pairs of selection means. The original grid generator and selection driver are unavailable. The independent grid reconstruction in [results/effdim_grid_t1.csv](results/effdim_grid_t1.csv) gives 0.647 for the effective-count effect, compared with a median of 0.730 across the nine archived runs and families.
 
-The wp6 manifest records the source inventory at preparation time. Raw publication files under ../paper are external references. Readers can use the source identifiers and cleaned data archive. The manuscript tables use the final panel in revision/si-tables. Intermediate files, including early panel counts and older analyses in work package notes, document the development history.
+The [review snapshot](https://github.com/lystoris/compressible-design-laws/tree/defcb7b9fd68097bb7bb7edff43db02ca0d254ce) preserves the exact paths used in the review attachment. Its `revision/` directory is now `analysis/`. The command `make revised` remains an alias for `make reproduce`.

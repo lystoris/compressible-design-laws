@@ -1,18 +1,14 @@
-"""verify.py must exit 0 against the committed canonical results/ (the reproduction gate)."""
-import os
+"""Check the reported numbers and regression-test their upstream input fits."""
 import subprocess
 import sys
+from pathlib import Path
 
 import pytest
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = Path(__file__).resolve().parents[1]
 
 
-@pytest.mark.skipif(
-    not os.path.exists(os.path.join(ROOT, "results", "panel_t3.csv")),
-    reason="results/ not present -- run scripts/run_*.py or `make reproduce` first",
-)
-def test_verify_passes():
-    r = subprocess.run([sys.executable, os.path.join(ROOT, "verify.py")],
-                       cwd=ROOT, capture_output=True, text=True)
-    assert r.returncode == 0, f"verify.py failed:\n{r.stdout}\n{r.stderr}"
+@pytest.mark.parametrize("script", ["verify.py", "tests/check_inputs.py"])
+def test_verify_passes(script):
+    result = subprocess.run([sys.executable, script], cwd=ROOT, capture_output=True, text=True)
+    assert result.returncode == 0, result.stdout + result.stderr

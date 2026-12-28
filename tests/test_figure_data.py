@@ -1,5 +1,5 @@
 """Smoke test for the figure-data build: runs scripts/build_figure_data.py against the
-committed results/ and checks every expected figures/data/*.csv was (re)written and is
+committed results/ and checks every expected results/plot-inputs/*.csv was (re)written and is
 non-empty. Fast (only reads results/ + data/cleaned/vanlent-simulator.csv), not marked slow.
 """
 import os
@@ -10,7 +10,7 @@ import pandas as pd
 
 HERE = os.path.dirname(__file__)
 ROOT = os.path.dirname(HERE)
-FIG_DATA = os.path.join(ROOT, "figures", "data")
+FIG_DATA = os.path.join(ROOT, "results", "plot-inputs")
 
 # recomputed fresh, each run, from results/ (see scripts/build_figure_data.py provenance docstring)
 RECOMPUTED = [

@@ -1,45 +1,7 @@
-#!/usr/bin/env python3
-"""Assemble tidy CSVs for the paper figures from THIS REPO's reproduced results/.
+"""Prepare intermediate plotting inputs from stored fits before panel filtering.
 
-Ported from paper/v2/figures/data/prep_data.py. The original read from a deep
-research-loop round-08 work directory; this version reads only from this repo's own
-`results/`.
-
-Run: /usr/bin/python3 scripts/build_figure_data.py
-Writes into figures/data/.
-
-------------------------------------------------------------------------------------
-NON-DESTRUCTIVE BY DESIGN
-------------------------------------------------------------------------------------
-The committed `figures/data/*.csv` are the PAPER-CANONICAL figure inputs, so the
-committed/rendered figures match the published paper. Several panels need data from
-ALL THREE analysis trajectories (t1/t2/t3), which a default reproduction run does not
-produce (this repo reproduces trajectory t3 for the curated/ProteinGym panels and t1
-for the decoupling grid). To avoid silently
-replacing a complete canonical CSV with a partial one, each builder below only writes
-when its FULL required inputs are present in results/; otherwise it PRESERVES the
-committed canonical file and prints a [preserve] line explaining what to run to
-regenerate it.
-
-Coverage after a default run (t3 panel + t1 decoupling + simulator):
-  REGENERATED  fig3_population.csv   (panel_t3 + proteingym_t3 -- matches paper)
-               fig5_enzyme_sens.csv  (full simulator table -- matches paper)
-  PRESERVED    fig3_partials.csv     (needs summary_t{1,2,3} + proteingym_summary_t{1,2,3})
-               fig3_pseudorep.csv    (paper used proteingym_t1)
-               fig2_effdim_pooled.csv / fig2_eta2.csv (need effdim_grid_t{1,2,3})
-               fig5_selection.csv    (paper's audited round-07; run_simulator reproduces
-                                      the CLAIM -- verified by tests/test_simulator_golden.py
-                                      -- but per-cell values differ; see R-3-style note)
-  RECORDED     fig4_poelwijk_probe.csv, anchor_table.csv, betacarotene_oof.csv,
-               figS_calibration.csv  (committed audited artifacts; never written here)
-
-To FULLY regenerate the multi-trajectory panels from source, first run all trajectories
-(`run_panel --traj t1|t2|t3`, `run_proteingym --traj t1|t2|t3`, `run_decoupling --traj
-t1|t2|t3`) then re-run this script.
-
-The Poelwijk probe (fig4_poelwijk_probe.csv) closes a real honesty gap: prep_data.py
-hand-typed its four numbers inline as dict literals despite claiming "no hand-typed
-stats"; they are now a committed CSV read (never re-typed), with provenance recorded.
+The manuscript panels are built by analysis/scripts/prep_figure_data.py.
+Retain archived inputs when the required trajectories are unavailable.
 """
 from __future__ import annotations
 import os
@@ -58,7 +20,7 @@ from cdl.simulator import load_simulator, enzyme_sensitivity
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 RESULTS = os.path.join(ROOT, "results")
-FIG_DATA = os.path.join(ROOT, "figures", "data")
+FIG_DATA = os.path.join(ROOT, "results", "plot-inputs")
 CLEANED = os.path.join(ROOT, "data", "cleaned")
 
 PROTEIN_CUR = {"poelwijk", "gb1", "avgfp", "aav"}
@@ -80,7 +42,7 @@ def _have(*names):
 
 def _preserve(fig_name, needed):
     _preserved.append((fig_name, needed))
-    print(f"  [preserve] figures/data/{fig_name} (canonical) -- to regenerate, run: {needed}")
+    print(f"  [preserve] results/plot-inputs/{fig_name} (canonical) -- to regenerate, run: {needed}")
 
 
 def domain(idv, src):
@@ -205,11 +167,11 @@ def build_enzyme_sensitivity():
 
 
 def verify_recorded_artifacts():
-    """The four RECORDED AUDITED ARTIFACTS must already be committed in figures/data/."""
+    """The four RECORDED AUDITED ARTIFACTS must already be committed in results/plot-inputs/."""
     missing = [f for f in RECORDED_ARTIFACTS if not os.path.exists(os.path.join(FIG_DATA, f))]
     if missing:
         raise FileNotFoundError(
-            "Missing recorded audited artifact(s) in figures/data/: " + ", ".join(missing) +
+            "Missing recorded audited artifact(s) in results/plot-inputs/: " + ", ".join(missing) +
             ". These are committed source artifacts (see the header) -- restore them from their "
             "documented provenance rather than fabricating replacement values.")
     probe = pd.read_csv(os.path.join(FIG_DATA, "fig4_poelwijk_probe.csv"))

@@ -7,7 +7,7 @@ import pytest
 
 HERE = os.path.dirname(__file__)
 ROOT = os.path.dirname(HERE)
-FIG_DATA = os.path.join(ROOT, "figures", "data")
+FIG_DATA = os.path.join(ROOT, "results", "plot-inputs")
 
 # figure-data files build_figure_data.py regenerates from this repo's committed results/
 REGENERATED = ["fig3_population.csv", "fig5_selection.csv", "fig5_enzyme_sens.csv"]
@@ -46,9 +46,10 @@ def test_precomputed_figure_data_present():
 
 
 def test_r_scripts_present_and_repointed():
-    r_dir = os.path.join(ROOT, "figures", "R")
-    expected = ["fig2.R", "fig3.R", "fig4.R", "fig5.R", "fig6.R",
-                "figS_calibration.R", "figS_sweep_phase.R", "make_all.R", "theme_pub.R"]
+    r_dir = os.path.join(ROOT, "analysis", "figures")
+    expected = [f"fig{i}.R" for i in range(1, 8)] + [
+        "figS2.R", "figS3.R", "figS4.R", "toc.R", "theme_rev.R"]
+    assert os.path.isfile(os.path.join(r_dir, "FigureS1.png"))
     for name in expected:
         path = os.path.join(r_dir, name)
         assert os.path.exists(path), f"missing R script: {name}"

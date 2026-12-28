@@ -1,9 +1,5 @@
 # Pinned environment for Xu et al., "Effective dimensionality and the accuracy of short equations in biological design"
-# Digital Discovery DD-ART-07-2026-000490 — revision round 1.
-#
-# These are the EXACT versions under which the results in results/ were produced and
-# re-verified (verify.py, 17/17 checks passed) on 2026-12-27. Recorded in response to
-# Referee 3, major comment 1 ("provide a pinned software environment").
+# Python and R package versions used to rebuild the manuscript results.
 #
 # Interpreter: CPython 3.9.6 (macOS system interpreter, /usr/bin/python3)
 # Platform of record: macOS-26.6.2-arm64-arm-64bit

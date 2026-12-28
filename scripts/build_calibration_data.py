@@ -9,7 +9,7 @@ three functional families, then apply the identical estimator used in the popula
 estimated vs set. Fully synthetic -- no dependency on results/ or data/.
 
 Run with the system Python that has scikit-learn: /usr/bin/python3 scripts/build_calibration_data.py
-Writes: figures/data/figS_calibration.csv
+Writes: results/plot-inputs/figS_calibration.csv
 """
 import os
 
@@ -19,7 +19,7 @@ from sklearn.ensemble import RandomForestRegressor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-OUT = os.path.join(ROOT, "figures", "data", "figS_calibration.csv")
+OUT = os.path.join(ROOT, "results", "plot-inputs", "figS_calibration.csv")
 
 # --- the estimator, identical to cdl.effective_dim.effective_d / round-08 panel.py --------
 def effective_d(X, y, groups, seed=0):
